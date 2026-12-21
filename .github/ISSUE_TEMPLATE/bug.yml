@@ -1,0 +1,59 @@
+name: Bug 报告
+description: 报告可复现的问题、回归或体验缺陷
+title: '[Bug] '
+labels: ['bug', 'triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。安全漏洞请不要公开提交，请阅读 SECURITY.md。
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述
+      description: 玩家或贡献者实际看到了什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 启动 pnpm dev
+        2. 按 ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 环境
+      placeholder: 'Windows 11 / Chrome 140 / 桌面端，或 iPhone / Safari'
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 可能涉及的模块
+      options:
+        - 不确定
+        - movement
+        - dash
+        - motes
+        - hazards
+        - simulation / contracts
+        - UI / 可访问性
+        - CI / 发布 / 文档
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 截图、日志或补充信息
+      description: 可以拖入图片；请移除任何敏感信息。

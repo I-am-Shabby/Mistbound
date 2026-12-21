@@ -1,0 +1,34 @@
+{
+  "name": "open-indie-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A modular, contributor-friendly open-source indie game monorepo.",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @open-indie/game dev",
+    "build": "pnpm --filter @open-indie/game build",
+    "preview": "pnpm --filter @open-indie/game preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "boundaries": "node scripts/check-boundaries.mjs",
+    "check": "pnpm boundaries && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

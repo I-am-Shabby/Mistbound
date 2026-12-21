@@ -1,0 +1,16 @@
+## CODEOWNERS 模板
+
+确定 GitHub 团队后，把本文件复制为 `.github/CODEOWNERS`，替换团队占位符，并在分支保护中开启
+`Require review from Code Owners`。
+
+```text
+*                         @OWNER/maintainers
+/packages/contracts/      @OWNER/maintainers
+/packages/simulation/     @OWNER/maintainers
+/packages/feature-*/      @OWNER/gameplay-reviewers
+/apps/game/               @OWNER/frontend-reviewers
+/.github/                 @OWNER/release-reviewers
+/scripts/                 @OWNER/release-reviewers
+```
+
+创建团队之前不要启用该规则，否则 GitHub 可能找不到审核者。

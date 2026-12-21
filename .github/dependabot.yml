@@ -1,0 +1,38 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '03:00'
+      timezone: Asia/Shanghai
+    open-pull-requests-limit: 5
+    groups:
+      tooling:
+        patterns:
+          - '@eslint/js'
+          - '@types/node'
+          - eslint
+          - globals
+          - prettier
+          - typescript
+          - typescript-eslint
+          - vite
+          - vitest
+      game-runtime:
+        patterns:
+          - phaser
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '03:30'
+      timezone: Asia/Shanghai
+    groups:
+      actions:
+        patterns:
+          - '*'

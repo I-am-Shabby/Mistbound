@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="星芽回路：一个模块化、可协作维护的开源独立游戏纵切。" />
+    <meta name="theme-color" content="#06131d" />
+    <title>星芽回路 · Starseed Circuit</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <div class="brand">
+          <p class="brand__eyebrow">Open Indie Game / Playable Vertical Slice</p>
+          <h1>星芽回路 <span>Starseed Circuit</span></h1>
+        </div>
+        <div class="version-chip" aria-label="当前版本">
+          <span class="version-chip__dot" aria-hidden="true"></span>
+          v0.1 modular build
+        </div>
+      </header>
+
+      <main>
+        <section class="game-shell" aria-label="星芽回路游戏区域">
+          <div class="hud" aria-label="游戏状态">
+            <div class="hud__cluster hud__cluster--score">
+              <span class="hud__label">星芽能量</span>
+              <strong class="hud__value" id="score-value">0 / 600</strong>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill" id="score-progress"></span>
+              </div>
+            </div>
+
+            <div class="hud__cluster">
+              <span class="hud__label">机体完整度</span>
+              <div class="health-pips" id="health-pips" aria-label="剩余生命"></div>
+            </div>
+
+            <div class="hud__cluster">
+              <span class="hud__label">信号时间</span>
+              <strong class="hud__value hud__value--mono" id="time-value">00:00</strong>
+            </div>
+
+            <div class="hud__cluster" id="dash-panel">
+              <span class="hud__label">冲刺引擎</span>
+              <strong class="hud__value hud__value--mono" id="dash-value">就绪</strong>
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-fill progress-fill--amber" id="dash-progress"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <div id="game-canvas" aria-label="星芽回路游戏画面"></div>
+            <div class="overlay" id="game-overlay" hidden>
+              <p class="overlay__kicker" id="overlay-kicker">任务完成</p>
+              <h2 class="overlay__title" id="overlay-title">回路已点亮</h2>
+              <p class="overlay__summary" id="overlay-summary"></p>
+              <button class="primary-button" id="restart-button" type="button">
+                再来一局 <kbd>R</kbd>
+              </button>
+            </div>
+          </div>
+
+          <div class="game-meta">
+            <p id="objective">
+              <strong>目标</strong> 收集全部星芽，同时避开巡逻体。冲刺可快速脱离包围。
+            </p>
+            <p class="module-list">
+              <strong>已装载模块</strong>
+              <span id="module-list">movement · motes · hazards</span>
+            </p>
+          </div>
+        </section>
+
+        <section class="touch-controls" aria-label="触屏控制">
+          <div class="dpad" aria-label="方向控制">
+            <button class="control-key" type="button" data-direction="up" aria-label="向上">
+              ↑
+            </button>
+            <button class="control-key" type="button" data-direction="left" aria-label="向左">
+              ←
+            </button>
+            <button
+              class="control-key control-key--center"
+              type="button"
+              disabled
+              aria-hidden="true"
+            >
+              ✦
+            </button>
+            <button class="control-key" type="button" data-direction="right" aria-label="向右">
+              →
+            </button>
+            <button class="control-key" type="button" data-direction="down" aria-label="向下">
+              ↓
+            </button>
+          </div>
+          <button class="dash-button" type="button" data-action="dash" aria-label="冲刺">
+            <span>冲刺</span>
+            <small>DASH</small>
+          </button>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>Fork · Branch · Pull Request</span>
+        <span>MIT License · Built with Phaser + TypeScript</span>
+      </footer>
+
+      <div class="sr-only" id="live-region" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

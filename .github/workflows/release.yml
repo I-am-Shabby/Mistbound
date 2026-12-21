@@ -1,0 +1,54 @@
+name: Release Draft
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify and build
+        run: pnpm check
+
+      - name: Package web build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          tar -czf "release/starseed-circuit-${{ github.ref_name }}.tar.gz" -C apps/game/dist .
+          (cd apps/game/dist && zip -qr "../../../release/starseed-circuit-${{ github.ref_name }}.zip" .)
+
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" release/* \
+            --draft \
+            --verify-tag \
+            --generate-notes \
+            --title "Starseed Circuit ${{ github.ref_name }}"
