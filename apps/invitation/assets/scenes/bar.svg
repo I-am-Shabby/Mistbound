@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="0 0 400 520" fill="none">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#080d1b"/><stop offset=".55" stop-color="#111629"/><stop offset="1" stop-color="#202032"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2=".18"><stop stop-color="#271720"/><stop offset=".2" stop-color="#61332d"/><stop offset=".48" stop-color="#8c4b37"/><stop offset=".7" stop-color="#49252a"/><stop offset="1" stop-color="#291c27"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#89512e"/><stop offset=".18" stop-color="#f2c47c"/><stop offset=".38" stop-color="#9a5d37"/><stop offset=".62" stop-color="#f5d28e"/><stop offset=".82" stop-color="#a36438"/><stop offset="1" stop-color="#e9bb72"/></linearGradient>
+ <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#52302f"/><stop offset=".2" stop-color="#261c2a"/><stop offset="1" stop-color="#0b1221"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#60321e"/><stop offset=".22" stop-color="#d87332"/><stop offset=".48" stop-color="#f7c665"/><stop offset=".72" stop-color="#a94425"/><stop offset="1" stop-color="#47232a"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#ffe2a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffad49" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-.35" y="-.35" width="1.7" height="1.8"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="glow" x="-.6" y="-.6" width="2.2" height="2.2"><feGaussianBlur stdDeviation="5"/></filter>
+ <pattern id="grain" width="26" height="22" patternUnits="userSpaceOnUse"><path d="M1 5q7-3 16 0M-3 15q11-4 23-1M14 21q6-2 13 0" stroke="#edaa68" stroke-opacity=".12" stroke-width=".8"/><path d="M5 1v4m15 7v3" stroke="#160f1b" stroke-opacity=".4"/></pattern>
+ <g id="bottle"><path d="M-5 0h10v8l5 7v23q0 3-3 3h-14q-3 0-3-3V15l5-7z" fill="url(#glass)" stroke="#d9a75e" stroke-width="1.2"/><path d="M-4 2h8v5h-8z" fill="#bd8044"/><path d="M-3 17v16" stroke="#ffe3a0" stroke-opacity=".65" stroke-width="1.4"/><path d="M-6 24h12" stroke="#ffd27b" stroke-opacity=".5"/><path d="M-4-4h8v5h-8z" fill="url(#gold)" stroke="#563129" stroke-width=".8"/></g>
+ <g id="stool"><ellipse cx="0" cy="0" rx="24" ry="6" fill="#050a14" opacity=".55"/><path d="M-18-82q18-12 36 0l-3 13q-15 8-30 0z" fill="#693b3b" stroke="url(#gold)" stroke-width="2"/><path d="M-16-72l-5 46m37-46 5 46M-19-42h38M-21-27h42" stroke="url(#gold)" stroke-width="3"/><path d="M-5-67h10v38H-5z" fill="#b36b45" opacity=".45"/><path d="M-19-26h38" stroke="#d99454" stroke-width="2"/></g>
+</defs>
+<!-- transparent canvas: freestanding architectural vignette -->
+<ellipse cx="193" cy="491" rx="214" ry="18" fill="#030712" opacity=".48" filter="url(#shadow)"/>
+<!-- deep corner wall, left side receding -->
+<path d="M0 0h400v354H0z" fill="url(#wall)"/>
+<path d="M0 0h90v353H0z" fill="#080d1a" opacity=".67"/><path d="M89 0v351" stroke="#ba804c" stroke-opacity=".22" stroke-width="2"/>
+<path d="M16 0v345M378 0v344" stroke="#b58957" stroke-opacity=".13"/><path d="M0 346h400" stroke="#b47b48" stroke-opacity=".3"/>
+<!-- framed midnight wall panels -->
+<path d="M15 24h71v169H15z" fill="#111727" stroke="#493337" stroke-width="2"/><path d="M22 31h57v155H22z" fill="#0d1423" stroke="#a16c43" stroke-opacity=".5"/><path d="M29 40h43v136H29z" fill="#121b29"/>
+<path d="M104 24h273v167H104z" fill="#0c1221" stroke="#4f3734" stroke-width="2"/><path d="M111 31h259v153H111z" fill="#111928" stroke="#b7804b" stroke-opacity=".42"/>
+<!-- warm backlit bottle shelves -->
+<ellipse cx="245" cy="92" rx="151" ry="72" fill="url(#lamp)" opacity=".18"/>
+<path d="M117 73h248M117 126h248" stroke="#f4bd68" stroke-opacity=".26" stroke-width="12" filter="url(#glow)"/>
+<path d="M117 70h248M117 124h248" stroke="url(#gold)" stroke-width="3"/>
+<path d="M120 75h244M120 129h244" stroke="#ffc66d" stroke-width="1" opacity=".85"/>
+<path d="M123 74v49m55-49v49m57-49v49m57-49v49m66-49v49" stroke="#453039" stroke-width="3"/>
+<!-- bottles, varied silhouettes -->
+<g transform="translate(140 28) scale(.78)"><use href="#bottle"/></g><g transform="translate(162 38) scale(.65)"><use href="#bottle"/></g><g transform="translate(192 29) scale(.83)"><use href="#bottle"/></g><g transform="translate(222 36) scale(.7)"><use href="#bottle"/></g><g transform="translate(252 25) scale(.9)"><use href="#bottle"/></g><g transform="translate(282 34) scale(.72)"><use href="#bottle"/></g><g transform="translate(315 26) scale(.84)"><use href="#bottle"/></g><g transform="translate(344 35) scale(.67)"><use href="#bottle"/></g>
+<g transform="translate(132 81) scale(.68)"><use href="#bottle"/></g><g transform="translate(157 87) scale(.74)"><use href="#bottle"/></g><g transform="translate(185 78) scale(.82)"><use href="#bottle"/></g><g transform="translate(212 86) scale(.65)"><use href="#bottle"/></g><g transform="translate(239 77) scale(.85)"><use href="#bottle"/></g><g transform="translate(268 87) scale(.7)"><use href="#bottle"/></g><g transform="translate(296 78) scale(.8)"><use href="#bottle"/></g><g transform="translate(328 85) scale(.7)"><use href="#bottle"/></g><g transform="translate(352 78) scale(.8)"><use href="#bottle"/></g>
+<!-- lower shelf glassware -->
+<g fill="#d9a35c" fill-opacity=".27" stroke="#f1c77d" stroke-opacity=".6" stroke-width="1"><path d="M135 137h13l-2 14 6 10h-21l6-10zM169 137h13l-2 14 6 10h-21l6-10zM303 137h13l-2 14 6 10h-21l6-10zM337 137h13l-2 14 6 10h-21l6-10z"/><path d="M141 161v7m-8 0h16m26-7v7m-8 0h16m126-7v7m-8 0h16m26-7v7m-8 0h16"/></g>
+<!-- wall sconces and amber pools -->
+<ellipse cx="45" cy="224" rx="48" ry="73" fill="url(#lamp)" opacity=".45"/><path d="M25 178q20-13 40 0v7H25z" fill="url(#gold)"/><path d="M32 185h26v11H32z" fill="#e9ad58"/><path d="M31 197h28" stroke="#f8d58e" stroke-width="2"/>
+<ellipse cx="359" cy="220" rx="43" ry="65" fill="url(#lamp)" opacity=".3"/><path d="M345 177q14-10 29 0v6h-29z" fill="url(#gold)"/><path d="M350 183h20v10h-20z" fill="#d99a50"/>
+<!-- bar carcass, side depth and panelled face -->
+<path d="M-32 291l42-21 390 0 26 23-22 172H-14z" fill="#090f1c" stroke="#ad7546" stroke-width="2"/>
+<path d="M10 286l34-13h331l32 16-16 160H-1z" fill="url(#wood)" stroke="url(#gold)" stroke-width="3"/>
+<path d="M10 286l34-13h331l32 16-16 160H-1z" fill="url(#grain)" opacity=".9"/>
+<!-- face inset panels -->
+<path d="M18 304l70-7-3 121-71 4zM99 297h74v121l-74 1zM184 297h74v120h-74zM269 297h72v121h-72zM351 297l44 3-11 116-34 2z" fill="#1b1826" stroke="#bd8150" stroke-opacity=".72" stroke-width="2"/>
+<path d="M25 311l57-5v105l-57 4zM106 304h60v106h-60zM191 304h60v105h-60zM276 304h58v106h-58zM357 304l29 2-9 105-26 1z" fill="url(#wood)" opacity=".84"/>
+<path d="M26 312l55-5m26-2h59m25 0h59m26 0h57m24 0 26 2" stroke="#f0b66d" stroke-opacity=".35"/>
+<!-- kick recess and brass shoe rail -->
+<path d="M0 431l388-8-5 28-387 11z" fill="#080d17" stroke="#6a4935" stroke-width="2"/><path d="M13 442l353-10" stroke="url(#gold)" stroke-width="5"/><path d="M14 445l350-10" stroke="#f4cb80" stroke-opacity=".7" stroke-width="1"/>
+<!-- thick polished countertop -->
+<path d="M-28 274l53-27 354 5 37 28-29 20-369-8z" fill="#100f1b" stroke="#181422" stroke-width="5"/>
+<path d="M-25 269l51-26 348 4 38 27-32 19-363-7z" fill="url(#counter)" stroke="url(#gold)" stroke-width="3"/>
+<path d="M-13 268l42-19 338 4 29 21-26 14-349-7z" fill="#1d1926" stroke="#8f5b3b" stroke-width="1.5"/>
+<path d="M0 267l40-15 308 4" stroke="#f0c27c" stroke-opacity=".48" stroke-width="2"/>
+<path d="M-24 270l54 3 361 7 21-10-5 7-18 12-361-7z" fill="url(#gold)" opacity=".9"/>
+<path d="M-10 276l44 3 348 7" stroke="#ffdc98" stroke-opacity=".8" stroke-width="1.4"/>
+<!-- counter cocktail setup -->
+<ellipse cx="238" cy="253" rx="29" ry="6" fill="#030811" opacity=".6"/><path d="M223 228h29l-3 15q-1 7-11 9-11-2-12-9z" fill="#b5d5c9" fill-opacity=".2" stroke="#d5c9a3" stroke-width="1.5"/><path d="M226 237h23l-1 7q-2 6-10 6-9-1-10-7z" fill="url(#glass)" opacity=".75"/><path d="M237 252v5m-10 1h21" stroke="#dfbd79" stroke-width="1.5"/><path d="M228 231q9 3 19 0" stroke="#fff1c4" stroke-opacity=".65"/>
+<path d="M269 245q0-12 9-12t9 12v9h-18z" fill="#cb6835" stroke="#ecc078" stroke-width="1.2"/><path d="M272 240q6 4 12 0" stroke="#ffd68b" stroke-opacity=".7"/><path d="M272 229h12v5h-12z" fill="url(#gold)"/><path d="M274 248h8" stroke="#ffe5a3" stroke-width="1.2"/>
+<!-- brass-shaded task lamp -->
+<path d="M317 246v-35q0-9 8-12" stroke="url(#gold)" stroke-width="3"/><path d="M306 200q18-13 37 0l-5 9h-27z" fill="url(#gold)" stroke="#613c32" stroke-width="1.5"/><ellipse cx="325" cy="209" rx="20" ry="12" fill="url(#lamp)" opacity=".6"/><path d="M311 203q14 7 28 0" stroke="#ffe4a0" stroke-opacity=".75"/><ellipse cx="317" cy="247" rx="17" ry="4" fill="#e5aa5b" opacity=".25"/>
+<!-- two bar stools, one cropped at edge for layered depth -->
+<g transform="translate(105 479) scale(.83)"><use href="#stool"/></g>
+<g transform="translate(330 482) scale(.87)"><use href="#stool"/></g>
+<!-- feet-floor contact accents -->
+<path d="M67 462l5 11m67-14-4 14m170-13 5 12m66-15-5 15" stroke="#e8b96e" stroke-opacity=".4" stroke-width="2"/>
+</svg>

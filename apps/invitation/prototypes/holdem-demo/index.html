@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>德州扑克 · 千门牌室</title>
+  <link rel="stylesheet" href="table.css">
+  <script defer src="poker.js"></script>
+  <script defer src="table.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♠</span><span>千门牌室</span></div>
+      <div class="utilities">
+        <button class="quiet" id="open-rules"><span aria-hidden="true">ⓘ</span> 规则与牌型</button>
+        <button class="quiet" id="open-reset"><span aria-hidden="true">↻</span> 重开</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame">
+    <div class="heading">
+      <div>
+        <p class="eyebrow" lang="en">NO-LIMIT HOLD’EM</p>
+        <h1>德州扑克</h1>
+      </div>
+      <span class="practice"><i></i> 单人练习 · 虚拟筹码</span>
+    </div>
+    <div class="layout">
+      <section class="game" aria-label="德州扑克桌">
+        <div class="table-header">
+          <div class="table-number"><span class="table-icon" aria-hidden="true">◆</span><strong id="hand-number">第 01 手</strong><span class="separator"></span><span>盲注 <b>10 / 20</b></span></div>
+          <div class="street-track" id="street-track" aria-label="牌局阶段"></div>
+        </div>
+        <div class="arena">
+          <div class="felt" aria-hidden="true"></div>
+          <div class="seats" id="seats"></div>
+          <div class="middle">
+            <div class="pot"><span class="chip" aria-hidden="true"></span><span id="pot-label">底池</span><strong id="pot">30</strong></div>
+            <div class="board" id="board" aria-label="公共牌"></div>
+            <p class="board-note" id="board-note"></p>
+          </div>
+        </div>
+        <div class="action-dock">
+          <div class="action-status">
+            <span class="turn-light" id="turn-light" aria-hidden="true"></span>
+            <div><strong id="turn-status" role="status"></strong><small id="action-hint"></small></div>
+          </div>
+          <div class="action-buttons" id="action-buttons">
+            <button id="fold" class="action action-fold">弃牌</button>
+            <button id="call" class="action action-call">跟注</button>
+            <button id="raise" class="action action-raise">加注 <span aria-hidden="true">⌃</span></button>
+            <button id="next" class="action action-raise" hidden>下一手 <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="sizing" id="sizing" hidden>
+            <div class="sizing-top">
+              <label id="size-label" for="amount">加注至</label>
+              <input id="amount" type="number" step="1" inputmode="numeric">
+              <button id="commit" class="action action-raise">确认加注</button>
+            </div>
+            <input id="slider" type="range" step="1" aria-label="调整本轮投入总额">
+            <div class="presets" id="presets">
+              <button data-size="min">最小</button>
+              <button data-size="half">半池</button>
+              <button data-size="pot">一池</button>
+              <button data-size="max">全下</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="牌桌信息">
+        <section class="panel session">
+          <div class="panel-title"><h2>我的筹码</h2><span class="chip" aria-hidden="true"></span></div>
+          <div class="bankroll" id="bankroll">1,000</div>
+          <div class="session-row"><span>本场净变动</span><strong id="net">0</strong></div>
+          <div class="session-row"><span>获胜手数</span><strong id="win-count">0</strong></div>
+        </section>
+        <section class="panel history-panel">
+          <div class="panel-title"><h2>行动记录</h2><span id="history-hand"></span></div>
+          <ol class="history" id="history" aria-label="本手行动记录" tabindex="0"></ol>
+        </section>
+        <button class="help-link" id="open-rankings"><span aria-hidden="true">♧</span> 查看牌型大小 <b aria-hidden="true">↗</b></button>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="rules" class="modal" aria-labelledby="rules-title">
+    <div class="modal-header">
+      <h2 id="rules-title">规则与牌型</h2>
+      <form method="dialog"><button class="close" aria-label="关闭规则">×</button></form>
+    </div>
+    <div class="modal-body" id="rule-scroll">
+      <nav class="rule-nav" aria-label="规则章节">
+        <button data-section="how-to">一手怎么打</button>
+        <button data-section="betting">下注与结算</button>
+        <button data-section="rankings">牌型大小</button>
+      </nav>
+      <section id="how-to">
+        <h3>一手怎么打</h3>
+        <p>使用一副标准 52 张牌。每人两张底牌，桌面最多五张公共牌。你可以用零张、一张或两张底牌组成最强的五张牌。其他人全弃牌时，最后一人直接拿走底池。</p>
+        <p>本桌一名玩家对三名电脑，每人起始 1,000 筹码，盲注固定为 10 / 20。筹码归零的座位出局，你出局或赢下全桌时结束练习。所有筹码为虚拟积分。</p>
+        <ol>
+          <li><b>翻前</b> · 庄家左边下小盲，再左边下大盲。每人拿两张底牌，大盲左边先行动，大盲尚未被加注时仍可过牌或加注。</li>
+          <li><b>翻牌</b> · 烧一张牌，发三张公共牌。庄家左边第一位能行动的玩家先行动。</li>
+          <li><b>转牌、河牌</b> · 各烧一张牌、各发一张公共牌。行动顺序同翻牌。</li>
+          <li><b>摊牌</b> · 河牌下注结束后比较最强五张牌。若无人能继续互相下注，且该跟的筹码已跟，则亮出在局底牌并发完公共牌。</li>
+        </ol>
+        <p>每手结束后，大盲顺时针移到下一位在座玩家。有人出局时，庄家标记或小盲可落到空座，小盲落空时本手只下大盲。两人对打时，庄家下小盲，翻前先行动，翻牌后由大盲先行动。</p>
+      </section>
+      <section id="betting">
+        <h3>下注与结算</h3>
+        <ul>
+          <li><b>弃牌</b> · 放弃本手及已投入的筹码。<b>过牌</b> · 无需补筹码时跳过行动，保留底牌。<b>跟注</b> · 补足差额，筹码不足时用剩余筹码全下跟注。</li>
+          <li><b>下注 / 加注</b> · 最小开注为 1 个大盲。加注的增量至少等于本轮上一笔完整开注或加注的增量。例如对手下注 20，另一人加到 60，下一次至少加到 100。面板输入的是你本轮投入的总额。</li>
+          <li><b>短码全下</b> · 允许用全部剩余筹码做不足最低额的开注或加注。已行动过的人，再次面对的累计加注达到一笔完整加注时，才重新获得加注权。如果大盲短码全下，翻前仍按完整大盲跟注。只剩一名有筹码的玩家时，只需跟到对手实际投入的最高额。</li>
+          <li><b>结束下注</b> · 能行动的玩家都已有机会行动并跟齐本轮下注后进入下一轮。无人跟到的超额筹码退还给原下注者。</li>
+          <li><b>主池与边池</b> · 全下者最多赢取与自己投入相匹配的筹码。其他玩家额外匹配的筹码组成一个或多个边池。弃牌者的投入留在池内，各池仅由符合资格且未弃牌的玩家争夺。</li>
+          <li><b>平局</b> · 最强五张牌完全同值的玩家平分对应底池。最小单位的余筹码按庄家左侧起的顺时针座位顺序分配，花色无大小。</li>
+        </ul>
+      </section>
+      <section id="rankings">
+        <h3>牌型大小 <small>由强到弱</small></h3>
+        <table class="rankings">
+          <tbody>
+            <tr><th scope="row">皇家同花顺</th><td>同花色的 A、K、Q、J、10。</td></tr>
+            <tr><th scope="row">同花顺</th><td>同花色的五张连续牌，比较最高张。</td></tr>
+            <tr><th scope="row">四条</th><td>四张同点数牌，先比四条，再比单张。</td></tr>
+            <tr><th scope="row">葫芦</th><td>三条加一对，先比三条，再比对子。</td></tr>
+            <tr><th scope="row">同花</th><td>五张同花色牌，从最高张开始逐张比点数。</td></tr>
+            <tr><th scope="row">顺子</th><td>五张连续牌，比较最高张。A 可作 A–2–3–4–5 的低牌，这组顺子按 5 高计算。</td></tr>
+            <tr><th scope="row">三条</th><td>三张同点数牌，先比三条，再依次比其余单张。</td></tr>
+            <tr><th scope="row">两对</th><td>先比大对，再比小对，最后比单张。</td></tr>
+            <tr><th scope="row">一对</th><td>先比对子，其余单张从大到小依次比。</td></tr>
+            <tr><th scope="row">高牌</th><td>从最高张开始逐张比点数。</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <div class="rule-sources">
+        <strong>规则原文</strong>
+        <a href="https://www.pokerstars.com/poker/games/texas-holdem/" target="_blank" rel="noopener">PokerStars 德州扑克 ↗</a>
+        <a href="https://www.pokerstars.com/poker/games/rules/hand-rankings/" target="_blank" rel="noopener">PokerStars 牌型 ↗</a>
+        <a href="https://www.pokertda.com/view-poker-tda-rules/" target="_blank" rel="noopener">Poker TDA 竞赛细则 ↗</a>
+        <a href="https://wsop.gg-global-cdn.com/wsop/pdfs/2026-WSOP-Tournament-Rules.pdf#page=29" target="_blank" rel="noopener">WSOP 官方规则 ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="reset" class="modal reset" aria-labelledby="reset-title">
+    <div class="modal-header"><h2 id="reset-title">重开练习</h2></div>
+    <div class="modal-body">
+      <p>所有座位将恢复到 1,000 筹码，当前手牌和本场记录将清空。</p>
+      <form method="dialog" class="confirm-row">
+        <button class="action action-call" value="cancel" autofocus>继续本场</button>
+        <button class="action action-raise" value="reset">重开</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

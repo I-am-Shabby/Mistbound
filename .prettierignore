@@ -5,3 +5,10 @@ coverage
 .vite
 pnpm-lock.yaml
 *.tsbuildinfo
+
+# Archived design drafts, preserved prototype and generated drawing data
+apps/invitation/docs/design/*/
+apps/invitation/prototypes/
+apps/invitation/src/art/npc-art.js
+apps/invitation/assets/character-art-manifest.json
+work/

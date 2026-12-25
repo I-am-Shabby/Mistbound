@@ -10,6 +10,8 @@ export default tseslint.config(
       '**/coverage/**',
       '.pnpm-store/**',
       'pnpm-lock.yaml',
+      'work/**',
+      'apps/invitation/prototypes/**',
     ],
   },
   eslint.configs.recommended,
@@ -43,6 +45,44 @@ export default tseslint.config(
     ...tseslint.configs.disableTypeChecked,
     languageOptions: {
       globals: globals.node,
+    },
+  },
+  {
+    files: ['apps/invitation/**/*.cjs'],
+    ...tseslint.configs.disableTypeChecked,
+    languageOptions: { sourceType: 'commonjs', globals: globals.node },
+    rules: {
+      ...tseslint.configs.disableTypeChecked.rules,
+      '@typescript-eslint/no-require-imports': 'off',
+    },
+  },
+  {
+    files: ['apps/invitation/qa/**/*.cjs'],
+    languageOptions: { globals: { ...globals.browser, Story: 'readonly', Game: 'readonly' } },
+  },
+  {
+    files: ['apps/invitation/src/**/*.js'],
+    languageOptions: {
+      sourceType: 'script',
+      globals: {
+        ...globals.browser,
+        ...Object.fromEntries(
+          [
+            'module',
+            'Game',
+            'Bonds',
+            'Econ',
+            'Balance',
+            'Story',
+            'Wallet',
+            'Save',
+            'NPCArt',
+            'SeatedArt',
+            'Cards',
+            'seatedPortraits',
+          ].map((name) => [name, 'readonly']),
+        ),
+      },
     },
   },
 );

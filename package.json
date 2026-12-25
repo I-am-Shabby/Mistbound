@@ -10,9 +10,9 @@
   },
   "scripts": {
     "dev": "pnpm --filter @open-indie/game dev",
-    "build": "pnpm --filter @open-indie/game build",
+    "build": "pnpm --filter @open-indie/game build && pnpm --filter @open-indie/invitation build",
     "preview": "pnpm --filter @open-indie/game preview",
-    "test": "vitest run",
+    "test": "vitest run && pnpm --filter @open-indie/invitation test",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

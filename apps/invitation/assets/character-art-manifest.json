@@ -1,0 +1,140 @@
+{
+  "version": 4,
+  "canvas": [
+    360,
+    560
+  ],
+  "anchor": "center-bottom",
+  "pipeline": "original high-detail SVG -> mature anatomy pass -> head/eye proportion normalization -> game-scale validation",
+  "style": "mature semi-realistic modern harbor casino; warm-gold key light + cyan-blue rim light",
+  "bodyProportion": "target 7–7.5 heads; portrait cropped at waist",
+  "facialDirection": "smaller eyes; clearer nasal bridge, cheekbone plane and jaw silhouette; restrained adult expression",
+  "special": {
+    "陈遇": {
+      "age": 36,
+      "role": "老对手",
+      "headScale": 0.72,
+      "eyeScale": 0.8,
+      "verticalOffset": 69,
+      "pose": "forward",
+      "characterNote": "克制、疲惫、观察感强",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "阿绮": {
+      "age": 29,
+      "role": "排班协调",
+      "headScale": 0.73,
+      "eyeScale": 0.82,
+      "verticalOffset": 67,
+      "pose": "upright",
+      "characterNote": "利落、亲切、长期疲劳",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "叶岚": {
+      "age": 34,
+      "role": "高水平常客",
+      "headScale": 0.73,
+      "eyeScale": 0.81,
+      "verticalOffset": 68,
+      "pose": "relaxed",
+      "characterNote": "自信、社交感强、警惕",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "陆小满": {
+      "age": 24,
+      "role": "年轻常客",
+      "headScale": 0.72,
+      "eyeScale": 0.82,
+      "verticalOffset": 70,
+      "pose": "listening",
+      "characterNote": "热情、冲动、注意力跳跃",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "邱工": {
+      "age": 47,
+      "role": "工程技术人员",
+      "headScale": 0.7,
+      "eyeScale": 0.79,
+      "verticalOffset": 68,
+      "pose": "forward",
+      "characterNote": "谨慎、拘谨、计算习惯明显",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "许算盘": {
+      "age": 43,
+      "role": "老牌客",
+      "headScale": 0.71,
+      "eyeScale": 0.79,
+      "verticalOffset": 68,
+      "pose": "upright",
+      "characterNote": "保守、克制、精打细算",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "季禾": {
+      "age": 31,
+      "role": "夜班常客",
+      "headScale": 0.73,
+      "eyeScale": 0.81,
+      "verticalOffset": 67,
+      "pose": "relaxed",
+      "characterNote": "温和、敏锐、习惯留退路",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "梁祺": {
+      "age": 38,
+      "role": "商务客",
+      "headScale": 0.71,
+      "eyeScale": 0.79,
+      "verticalOffset": 68,
+      "pose": "listening",
+      "characterNote": "体面、控制欲强、隐藏意图",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "程夏": {
+      "age": 32,
+      "role": "观察型常客",
+      "headScale": 0.73,
+      "eyeScale": 0.8,
+      "verticalOffset": 67,
+      "pose": "upright",
+      "characterNote": "冷静、疏离、语言留白多",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "周岑": {
+      "age": 40,
+      "role": "强势熟客",
+      "headScale": 0.7,
+      "eyeScale": 0.78,
+      "verticalOffset": 68,
+      "pose": "forward",
+      "characterNote": "压迫感强、好胜、守规矩",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    },
+    "范叔": {
+      "age": 63,
+      "role": "年长常客",
+      "headScale": 0.69,
+      "eyeScale": 0.78,
+      "verticalOffset": 70,
+      "pose": "relaxed",
+      "characterNote": "温和、病后虚弱、不愿被特殊照顾",
+      "source": "existing project portrait; mature semi-realistic anatomy refinement"
+    }
+  },
+  "ordinaryGenerator": {
+    "module": "src/art/npc-art.js",
+    "dimensions": [
+      "face",
+      "skin",
+      "age",
+      "hair",
+      "hairColor",
+      "accessory",
+      "clothes",
+      "palette",
+      "body",
+      "pose"
+    ],
+    "deterministicBySeed": true
+  }
+}

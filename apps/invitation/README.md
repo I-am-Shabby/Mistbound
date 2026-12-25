@@ -1,0 +1,37 @@
+# 老对手的邀约
+
+[在线试玩](https://i-am-shabby.github.io/Mistbound/invitation/) · [玩法与主线剧情（含剧透）](docs/design/core/老对手的邀约_完整玩法与主线剧情.md) · [设计归档](docs/design/README.md) · [发布与回滚](docs/release/README.md)
+
+![第一晚的港湾牌厅](docs/media/packed-lobby.jpg)
+
+从港湾牌厅带着 **60 枚筹码**开局。点一张桌子，先看对手的习惯、可能出现的手法和最大亏损，再决定是否入座。每晚有 **10 点体力**，普通桌用 1 点，重点场次用 2 点。三种牌都能遇到老熟人：21 点要留意点片，百家乐要权衡哪一侧的消息可信，德州扑克要分清下注诈唬与违规手法。
+
+筹码不足时，点右上角的筹码盒取出留存，或在委托簿做免费回本练习。跟随手记前往天幕，完成陈遇的三手邀约，输、赢、和都能继续游戏。只使用虚拟筹码。进度保存在当前浏览器，在线版和本地文件不共享存档。
+
+[牌桌截图](docs/media/packed-play.jpg) · [手机截图](docs/media/packed-mobile.jpg)
+
+## 本地试玩与开发
+
+打开本目录的 [index.html](index.html) 就能在本地启动。若只想带走一个文件，在仓库根目录用 Node.js 24+ 运行：
+
+```sh
+npm --prefix apps/invitation run verify
+```
+
+测试通过后，打开 `apps/invitation/dist/index.html`。打包和规则测试无需安装第三方依赖。浏览器验收与仓库级检查见[发布说明](docs/release/README.md)。
+
+## 代码地图
+
+| 想修改的内容                       | 入口                                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------ |
+| 发牌、NPC 决策、手法与结算         | [cards.js](src/cards.js)                                                                   |
+| 两厅桌位、牌局生命周期、跨系统协调 | [game.js](src/game.js)                                                                     |
+| 体力、解锁、委托、长期成长         | [balance.js](src/balance.js)、[economy.js](src/economy.js)                                 |
+| 主线、复战约定、人物关系           | [story.js](src/story.js)、[bonds.js](src/bonds.js)                                         |
+| 钱匣与断点恢复                     | [wallet.js](src/wallet.js)、[save.js](src/save.js)、[接入说明](docs/engineering/wallet.md) |
+| 画面、交互和响应式样式             | [src/ui](src/ui/)、[styles](styles/)                                                       |
+| 人物生成、立绘原稿、坐姿与场景     | [src/art](src/art/)、[assets](assets/)、[美术说明](assets/README.md)                       |
+| 构建、规则回归、浏览器验收         | [scripts](scripts/)、[tests](tests/)、[qa](qa/)                                            |
+| 早期独立德州原型（不参与正式构建） | [prototypes/holdem-demo](prototypes/holdem-demo/)                                          |
+
+游戏在独立页面运行，不依赖星芽回路的 Phaser 场景或模拟内核。`index.html` 定义浏览器加载顺序；调整模块时同步检查源码入口和离线包，不直接修改 `dist`。

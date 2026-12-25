@@ -21,3 +21,8 @@ Thumbs.db
 # Test and tool caches
 .playwright/
 .eslintcache
+
+# Local captures and integration scratch files
+/work/
+/apps/invitation/qa/shots/
+/apps/invitation/qa/character-art/contact-sheet.png

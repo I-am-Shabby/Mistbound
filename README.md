@@ -1,4 +1,18 @@
-# 星芽回路 · Starseed Circuit
+# Mistbound · 独立游戏合集
+
+## 老对手的邀约
+
+[直接试玩](https://i-am-shabby.github.io/Mistbound/invitation/) · [工程目录](apps/invitation/) · [玩法与剧情归档](apps/invitation/docs/design/README.md)
+
+在港湾与天幕两座牌厅之间，读懂对手的手法，攒下筹码，赴一场没有冠军的约局。单人 PvE，支持桌面与手机。运行 `npm --prefix apps/invitation run verify` 生成可离线游玩的单文件。
+
+[![港湾牌厅](apps/invitation/docs/media/packed-lobby.jpg)](https://i-am-shabby.github.io/Mistbound/invitation/)
+
+## 星芽回路 · Starseed Circuit
+
+[试玩原型](https://i-am-shabby.github.io/Mistbound/) · [工程目录](apps/game/)
+
+以下说明介绍星芽回路与仓库的模块化开发流程。
 
 一个可运行、可测试、可长期协作的开源独立游戏仓库骨架。当前版本是一个小型 2D 纵切：收集星芽、躲避巡逻体、在失联前达到目标分数。
 

@@ -1,0 +1,12 @@
+{
+  "name": "@open-indie/invitation",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/build.cjs",
+    "verify": "npm test && npm run build",
+    "art": "node scripts/build_portraits.cjs",
+    "qa": "npm run build && node qa/preview.cjs && node qa/viewport.cjs && node qa/playthrough.cjs && node qa/character-art/preview.cjs && node qa/seated.cjs"
+  }
+}
