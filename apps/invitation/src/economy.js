@@ -24,7 +24,6 @@
       cashboxAutoSaveAmount: 1,
     },
     unlocks: {
-      skyPortHands: 10,
       cashboxHands: 6,
       cashboxPeople: 2,
       lightsRegular: 34,
@@ -60,6 +59,7 @@
       recoveryUsedDay: 0,
       recoveryCount: 0,
       dailyDay: 0,
+      ferryDone: false,
       urgent: null,
       misses: 0,
       rotationAt: 0,
@@ -73,6 +73,29 @@
       tried: [],
       pinned: '',
     };
+  }
+
+  const ferryPay = `${BE.dailyCoins[0]} 枚＋试打邀请 1 张`;
+  // 只看营业日，不要求旧档补看收摊对白。接下后和普通委托共用跨日工作台。
+  function ferryOffered(s) {
+    return s.day === 2 && !s.story.unlocked && !s.econ.ferryDone && s.econ.active?.kind !== 'ferry';
+  }
+
+  function ferryReady(s) {
+    return ferryOffered(s) && !s.econ.active && s.energy >= B.energy.commission && !s.match;
+  }
+
+  // 结束一天确认前读取；取消、重开不会改档。
+  function night(s) {
+    if (s.story.unlocked) return '';
+    if (s.day === 1)
+      return `邱工把一把椅子留在窗边。「明晚我得去码头接人。替我看一班？有个小伙子下了工，赶末班船前只够打一手。」\n明天去委托簿接《靠窗桌的末班船》 · ${B.energy.commission} 体力 · ${ferryPay}，不占每日委托名额。`;
+    if (s.day !== 2) return '';
+    if (s.econ.ferryDone)
+      return '邱工指了指窗边收好的椅子。「赶上船了。那小子还托我问你，下回能不能再陪他打一手？」';
+    if (s.econ.active?.kind === 'ferry')
+      return '邱工把练习盒留在了窗边。「这班算你接了。明天从委托簿接着来，不用从头练。」';
+    return '邱工解下围裙。「要收摊了？那我自己看靠窗桌，码头那边我找人去。」\n过了今晚，《靠窗桌的末班船》不再接单。';
   }
 
   function remember(s) {
@@ -130,6 +153,18 @@
 
   // 每一步都是一个桌面决定。错误动作仅给提示，不重扣体力或重发牌。
   const steps = {
+    whistle: [
+      '「离开船还有八分钟，走到码头要五分钟。练一手要两分钟，来得及吗？」',
+      ['能打两手，打完再走', '只够一手，打完就走'],
+      1,
+      '扣掉走路的五分钟，桌上只剩三分钟。',
+    ],
+    decide: [
+      '对面加了一枚。旁边有人催他赶船，伸手就要收牌。小伙子按住牌角：「等等，我还在算。」离出发还有一分钟。',
+      ['拦下收牌的手，报个时，让他自己选', '替他弃牌，催他去码头'],
+      0,
+      '他还有一分钟。看好时间就行，这手牌是他的。',
+    ],
     deal: [
       '邱工把白筹码推过来。请给两边各发两张起手牌。',
       ['各发一张', '各发两张'],
@@ -211,6 +246,12 @@
     ],
   };
   const tasks = {
+    ferry: [
+      '邱工 · 靠窗桌的末班船',
+      '邱工去码头接人。替他陪晚班的小伙子练一手，别让他误了船。',
+      'whistle',
+      'decide',
+    ],
     rescue: ['邱工 · 发牌与收牌', '用白筹码走一轮，不押本金。', 'deal', 'collect'],
     stop: ['邱工 · 两次停牌', '先演示软 18，再守住硬 19。', 'soft', 'hard'],
     count: ['叶岚 · A 的两种点数', '先报点，再对着明牌停牌。', 'ace', 'open'],
@@ -220,6 +261,12 @@
     probe: ['周岑 · 谁先开价', '先跟注，再主动试探。', 'call', 'lead'],
     show: ['陆小满 · 临时表演桌', '演示软点数停牌，再给观众指窗。', 'soft', 'window'],
     raise: ['许算盘 · 缺一位陪练', '先控池，换一手主动开注。', 'small', 'lead'],
+  };
+  // 题面和报酬不变，未赴约前不在委托标题中点名天幕来客。
+  const taskFor = (s, key) => {
+    return key === 'probe' && !s.story.unlocked
+      ? ['德州 · 谁先开价', ...tasks[key].slice(1)]
+      : tasks[key];
   };
   const wages = [
     `${BE.dailyCoins[0]} 枚`,
@@ -246,7 +293,12 @@
     const { kind, slot, item } = e.active;
     let coins = kind === 'recovery' ? Math.max(0, BE.recoveryTarget - s.chips) : 5;
     let label = kind === 'recovery' ? `${coins} 枚（补到 ${BE.recoveryTarget} 枚本金）` : '5 枚';
-    if (kind === 'daily') {
+    if (kind === 'ferry') {
+      coins = BE.dailyCoins[0];
+      e.invites++;
+      e.ferryDone = true;
+      label = ferryPay;
+    } else if (kind === 'daily') {
       coins = BE.dailyCoins[slot];
       if (slot === 1) e.invites++;
       if (slot === 2) e.tickets++;
@@ -263,6 +315,7 @@
       e.recovery = false;
     }
     e.active = null;
+    if (kind === 'ferry') return `他自己跟了注，笑着往码头跑去。收到 ${label}。`;
     return `委托完成，收到 ${label}。`;
   }
 
@@ -274,7 +327,7 @@
   function workbench(s, button) {
     const e = s.econ;
     const a = e.active;
-    const [title, , ...sequence] = tasks[a.task];
+    const [title, , ...sequence] = taskFor(s, a.task);
     const key = `do:${a.id}:${a.step}:`;
     if (a.step === sequence.length) {
       const keep = canKeep(e, a.item);
@@ -293,15 +346,20 @@
       );
     }
     const [prompt, options, answer, hint] = steps[sequence[a.step]];
+    const opening = a.step === 0 && window.Openings?.line(s, a);
     const reward =
-      a.kind === 'daily'
-        ? wages[a.slot]
-        : a.kind === 'urgent'
-          ? urgentPay(a.item)
-          : `${BE.recoveryTarget} 枚`;
+      a.kind === 'ferry'
+        ? ferryPay
+        : a.kind === 'daily'
+          ? wages[a.slot]
+          : a.kind === 'urgent'
+            ? urgentPay(a.item)
+            : `${BE.recoveryTarget} 枚`;
     return box(
       title,
-      `<small>练习 ${a.step + 1} / ${sequence.length} · ${reward}</small><p>${prompt}</p>` +
+      `<small>练习 ${a.step + 1} / ${sequence.length} · ${reward}</small>` +
+        (opening ? `<p>${opening}</p>` : '') +
+        `<p>${prompt}</p>` +
         row(
           options
             .map((label, i) =>
@@ -338,6 +396,20 @@
       html += box('本金还在钱匣里', `<p>可取回 ${s.reserve} 枚。</p>` + withdrawToFive(s, button));
     }
     if (!free) html += '<p>先完成桌上的练习，再接下一单。</p>';
+    if (ferryOffered(s)) {
+      const [title, info] = tasks.ferry;
+      html += box(
+        title,
+        `<p>${info}</p><p>${gold(ferryPay)} · 仅今日可接，不占每日委托名额。</p>` +
+          '<small>接下后可跨日继续，答错可免费重试。</small>' +
+          button(
+            'ferry',
+            `替他看一班 · ${B.energy.commission} 体力`,
+            ferryReady(s) && (() => accept(s, 'ferry', 'ferry')),
+            true,
+          ),
+      );
+    }
     if (e.urgent) {
       const { task, item } = e.urgent;
       const [title, info] = tasks[task];
@@ -361,14 +433,14 @@
         ? '可选一单'
         : `还差 ${BE.dailyUnlockHands - s.today} 手常规`;
     html += `<h3>今日委托 · ${gold(status)}</h3>`;
-    if (s.energy < B.energy.commission && (!taken || e.urgent))
+    if (s.energy < B.energy.commission && (!taken || e.urgent || ferryOffered(s)))
       html += `<p>体力不足 ${B.energy.commission} 点，暂时不能接有薪单。</p>`;
     if (!taken) {
       const list = s.day % 2 ? ['stop', 'hint', 'pot'] : ['count', 'side', 'probe'];
       html += grid(
         list
           .map((task, slot) => {
-            const [title, info] = tasks[task];
+            const [title, info] = taskFor(s, task);
             return box(
               title,
               `<p>${info}</p><p>${gold(wages[slot])}</p>` +
@@ -429,19 +501,16 @@
       BM.cashbox,
       s.regular >= BU.cashboxHands && people >= BU.cashboxPeople,
     );
-    if (s.story.known || trained(s)) {
+    // 长单是交牌后的回执，不是第二个解锁入口，也不预报交牌条件。
+    if (s.story.unlocked) {
       cards += claim(
         'seat',
         '留给对面的人',
-        s.story.unlocked
-          ? '双面座牌已到手，天幕开放。'
-          : `港湾 ${count(s.port, BU.skyPortHands)} · ${trained(s) ? '陪练完成，去找阿绮' : '与陈遇完成两手陪练'}`,
+        '双面座牌已到手，天幕开放。',
         '双面座牌',
         BM.seat,
-        s.story.unlocked,
+        true,
       );
-    }
-    if (s.story.unlocked) {
       cards += claim(
         'signed',
         '下一手，由你先挑',
@@ -453,7 +522,7 @@
         s.story.ended,
       );
     }
-    if (s.story.ended) {
+    if (s.story.unlocked && s.story.ended) {
       cards += claim(
         'lights',
         '两处灯光',
@@ -466,7 +535,7 @@
           special >= BU.lightsSpecials,
       );
     }
-    if (e.lights) {
+    if (s.story.unlocked && e.lights) {
       cards += claim(
         'table',
         '今晚由你留座',
@@ -546,7 +615,7 @@
           return e.auto ? '已开启自动留存。' : '已关闭自动留存。';
         });
     } else body += '<small>完成《把靠窗那张坐熟》后可开启自动留存。</small>';
-    return box('两厅共用钱匣', body);
+    return box(s.story.unlocked ? '两厅共用钱匣' : '钱匣', body);
   }
 
   const moves = {
@@ -620,12 +689,12 @@
         );
       })
       .join('');
-    function pass(flag, title, price, available) {
+    function pass(flag, title, price) {
       return box(
         title,
         e[flag]
           ? gold('已开放 · 到当班牌桌入座')
-          : buy(flag, price, '永久开放', available, () => {
+          : buy(flag, price, '永久开放', true, () => {
               e[flag] = true;
             }),
       );
@@ -633,15 +702,15 @@
     return (
       bank(s, button) +
       `<p>随身道具 ${e.items.length} / 3 · ${e.items.join('、') || '暂无'}。限兼容的 5／10 枚手法桌。</p>` +
-      (open ? '' : '<p>和陈遇完成港湾两手陪练，再来学手法和练检定。</p>') +
+      (open ? '' : '<p>先在港湾认识牌友，跟着靠窗桌的故事学习手法和检定。</p>') +
       `<h3>永久手法 · ${BG.move.join(' / ')} 枚</h3><p>每场限一招，限兼容的 5 枚手法桌。用后再打 3 手兼容正式局充满，三级只需 2 手。</p>` +
       grid(moveCards) +
       `<h3>D16 训练 · ${BG.skill.join(' / ')} 枚</h3><p>稳手提高暗招执行，识局提高读局与叫穿，交涉提高反叫穿；都只提高检定，不保证成功。</p>` +
       grid(training) +
       '<h3>新桌资格 · 一次买断</h3>' +
       grid(
-        pass('characters', '港湾 · 角色专场', BG.characters, true) +
-          pass('rotation', '天幕 · 轮换专项', BG.rotation, s.story.unlocked),
+        pass('characters', '港湾 · 角色专场', BG.characters) +
+          (s.story.unlocked ? pass('rotation', '天幕 · 轮换专项', BG.rotation) : ''),
       )
     );
   }
@@ -668,14 +737,15 @@
 
   function extras(s, button) {
     const e = s.econ;
+    const visible = (name) => name !== '周岑' || s.story.unlocked;
     let html = '';
-    if (e.booking)
+    if (e.booking && visible(e.booking))
       html += box(
         '已留座',
         `<p>${e.booking} · 再打 ${BE.rotationHands - (s.regular % BE.rotationHands)} 手常规后到场。</p>`,
       );
-    else if (e.tickets) {
-      const names = unique([...e.seen, s.visitor]).filter((n) => guests.includes(n));
+    else if (e.tickets && !e.booking) {
+      const names = unique([...e.seen, s.visitor]).filter((n) => guests.includes(n) && visible(n));
       html += box(
         `换桌预约签 × ${e.tickets}`,
         '<p>约一位见过的来客参加下一班，消耗一张。</p>' +
@@ -692,7 +762,7 @@
           ),
       );
     }
-    if (e.table) {
+    if (s.story.unlocked && e.table) {
       const choices = e.choices
         .map((n) =>
           button(`guest:${e.rotationAt}:${n}`, n, () => {
@@ -710,13 +780,14 @@
           : '<small>换班时可二选一，已有预约则优先赴约。</small>',
       );
     }
-    const available = !e.active && !s.match && s.energy >= 1 && window.Game;
+    const available = !e.active && !s.match && s.energy >= B.energy.trial && window.Game;
     if (e.invites) {
       html += box(
         `试打邀请 × ${e.invites}`,
         `<p>选一种变体试打一手 · ${B.energy.trial} 体力＋1 张邀请</p>` +
           row(
             Object.keys(variants)
+              .filter((g) => visible(variants[g][0]))
               .map((g) =>
                 button('try:' + g, variants[g][1], available && (() => trial(s, g, true))),
               )
@@ -726,7 +797,7 @@
     }
     if (e.lights) {
       const pins = Object.keys(variants)
-        .filter((g) => e.tried.includes(g))
+        .filter((g) => e.tried.includes(g) && visible(variants[g][0]))
         .map((g) =>
           button(
             'pin:' + g,
@@ -739,18 +810,16 @@
           ),
         )
         .join('');
-      const play = e.pinned
-        ? button(
-            'practice:' + e.pinned,
-            `试打${variants[e.pinned][1]} · ${B.energy.trial} 体力`,
-            available && (() => trial(s, e.pinned, false)),
-            true,
-          )
-        : '';
-      html += box(
-        '常驻试桌牌',
-        play + (pins ? row(pins) : '<p>先用试打邀请或去天幕体验一种变体。</p>'),
-      );
+      const play =
+        e.pinned && visible(variants[e.pinned][0])
+          ? button(
+              'practice:' + e.pinned,
+              `试打${variants[e.pinned][1]} · ${B.energy.trial} 体力`,
+              available && (() => trial(s, e.pinned, false)),
+              true,
+            )
+          : '';
+      html += box('常驻试桌牌', play + (pins ? row(pins) : '<p>先用试打邀请体验一种变体。</p>'));
     }
     return html ? '<h3>试桌与留座</h3>' + grid(html) : '';
   }
@@ -780,5 +849,5 @@
     return result;
   }
 
-  window.Econ = { init, after, day, render, click };
+  window.Econ = { init, after, day, night, ferryReady, render, click };
 })(window);

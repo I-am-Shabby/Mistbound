@@ -69,6 +69,12 @@ export default tseslint.config(
         ...Object.fromEntries(
           [
             'module',
+            'Openings',
+            'Passage',
+            'Dialogue',
+            'Bookmarks',
+            'Reading',
+            'Prologue',
             'Game',
             'Bonds',
             'Econ',

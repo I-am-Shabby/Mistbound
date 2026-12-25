@@ -21,6 +21,8 @@ const { chromium } = require('playwright'),
       });
       await p.addInitScript(() => localStorage.setItem('invitation.seated-art.1', '15'));
       await p.goto(pathToFileURL(path.resolve(__dirname, f)).href);
+      if (await p.locator('[data-act="skip-tutorial"]').count())
+        await p.locator('[data-act="skip-tutorial"]').click();
       const snap = async (n) => {
         await p.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
         await p.screenshot({ path: path.resolve(__dirname, `shots/${tag}-${n}.png`) });
@@ -37,6 +39,8 @@ const { chromium } = require('playwright'),
         localStorage.setItem('invitation.pve.1', JSON.stringify(s));
       });
       await p.reload();
+      if (await p.locator('[data-act="skip-tutorial"]').count())
+        await p.locator('[data-act="skip-tutorial"]').click();
       await click('bonds');
       await snap('album');
       const images = await p
@@ -52,11 +56,15 @@ const { chromium } = require('playwright'),
       await snap('play');
       assert.equal(await url('.dealer img'), a);
       await p.reload();
+      if (await p.locator('[data-act="skip-tutorial"]').count())
+        await p.locator('[data-act="skip-tutorial"]').click();
       assert.equal(await url('.dealer img'), a);
       await p.setViewportSize({ width: 390, height: 844 });
       await snap('mobile-hand');
       await p.evaluate(() => localStorage.removeItem('invitation.pve.1'));
       await p.reload();
+      if (await p.locator('[data-act="skip-tutorial"]').count())
+        await p.locator('[data-act="skip-tutorial"]').click();
       await snap('mobile');
       await click('seat:1');
       await snap('mobile-buy');
@@ -69,6 +77,8 @@ const { chromium } = require('playwright'),
         localStorage.setItem('invitation.pve.1', JSON.stringify(s));
       });
       await p.reload();
+      if (await p.locator('[data-act="skip-tutorial"]').count())
+        await p.locator('[data-act="skip-tutorial"]').click();
       await snap('sky');
       await p.close();
     }

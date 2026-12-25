@@ -1,0 +1,389 @@
+/* The ferry in harbor.svg is centred at 65% of the image width, with the
+   waterline 17.2% of that width below the top. Frame it in the right bay. */
+.playing[data-hall='港湾'] #vista {
+  --bay: min(90vw, 175dvh);
+  --horizon: 18dvh;
+  --ferry: 66.7vw;
+  background-color: #111329;
+  background-size:
+    100% 100%,
+    100% 100%,
+    var(--bay) auto;
+  background-position:
+    center,
+    center,
+    calc(var(--ferry) - var(--bay) * 0.65) calc(var(--horizon) - var(--bay) * 0.172);
+}
+.playing #vista::before,
+.playing #vista::after {
+  display: none;
+}
+.play > .parlor {
+  position: absolute;
+  pointer-events: none;
+  inset: 0 0 auto;
+  height: 40%;
+  background: url('../assets/scenes/parlor.svg') center/100% 100% no-repeat;
+}
+.play > .parlor::before,
+.play > .parlor::after {
+  content: '';
+  position: absolute;
+  top: -11%;
+  left: 25.44%;
+  width: 13%;
+  height: 58%;
+  transform: translateX(-50%);
+  background: url('../assets/scenes/sconce.svg') center top/contain no-repeat;
+  filter: drop-shadow(0 5px 13px #ff9c4c66);
+}
+.play > .parlor::after {
+  left: 74.56%;
+}
+.playing header {
+  padding-top: max(2.3dvh, env(safe-area-inset-top));
+}
+.playing .hud {
+  margin-right: 0;
+  gap: 1vw;
+}
+.play .extras {
+  right: var(--pad);
+  gap: 0.5vw;
+}
+.play .matchInfo,
+.play .extras {
+  top: 12%;
+}
+.play .dealer {
+  top: auto;
+  bottom: calc(96% - var(--rim));
+  height: min(34%, 35vw);
+}
+.play {
+  --rim: 31%;
+  padding: 37dvh 3vw max(2dvh, env(safe-area-inset-bottom));
+}
+/* Keep the leather lip narrow; fade only the cloth onto the full-depth felt. */
+.play .surface {
+  inset: var(--rim) -12% auto;
+  height: 41%;
+  mask-image: linear-gradient(black 48%, #000b 66%, transparent 82%);
+  filter: brightness(0.92);
+}
+.play::before,
+.play::after {
+  top: 42%;
+}
+.play::before {
+  background: radial-gradient(ellipse 64% 114% at 50% 0, #1c585b, #0d333f 51%, #061324);
+}
+.play .stakes {
+  inset: auto -1.2% -3% auto;
+  width: min(17vw, 29dvh);
+  transform: rotate(-7deg);
+}
+.play .wager {
+  top: 50%;
+  left: 14%;
+  transform: translate(-50%, -45%);
+}
+.play .wager::before {
+  content: '';
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 106px;
+  aspect-ratio: 1;
+  border: 1px solid #e2bd7359;
+  outline: 1px dashed #e2bd7359;
+  outline-offset: -6px;
+  border-radius: 50%;
+  mask-image: linear-gradient(black 80%, transparent 94%);
+}
+/* Size against the space left after the log and actions, not the whole screen. */
+.play .felt {
+  container-type: size;
+  min-height: 0;
+  gap: 1.3dvh;
+}
+.play .zone {
+  gap: 0.45dvh;
+  line-height: 1.35;
+}
+.play .hand .poker {
+  height: min(16dvh, calc(50cqh - 4.5dvh), calc(104vw / var(--n)));
+  font-size: clamp(15px, min(3.4dvh, 8cqh, 6vw), 40px);
+}
+.play .felt.tx {
+  gap: 0.65dvh;
+}
+.play .tx .hand .poker {
+  height: min(11dvh, calc(33cqh - 3.8dvh), 21vw);
+  font-size: clamp(13px, min(2.3dvh, 5cqh, 5vw), 28px);
+}
+.play .console {
+  margin-top: 1.1dvh;
+  flex: none;
+  max-height: 32dvh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 2px;
+}
+.play .history:empty {
+  margin: 0 0 1dvh;
+}
+@media (max-aspect-ratio: 10/11), (max-width: 620px) and (orientation: portrait) {
+  .playing[data-hall='港湾'] #vista {
+    --bay: max(114vw, 67dvh);
+    --ferry: 68.5vw;
+    --horizon: 17dvh;
+  }
+  .play {
+    --rim: 28%;
+    padding-top: 34dvh;
+  }
+  .play .dealer {
+    height: min(26%, 44vw);
+  }
+  .play .surface {
+    left: -44%;
+    right: -44%;
+  }
+  .play > .parlor {
+    height: 36%;
+    background-size:
+      100% 100%,
+      100% 100%,
+      109% 100%;
+    background-image:
+      linear-gradient(90deg, #080e21cc, transparent 34% 66%, #080e21cc),
+      linear-gradient(#080e21, transparent 43%), url('../assets/scenes/parlor.svg');
+  }
+  .play > .parlor::before,
+  .play > .parlor::after {
+    top: 0;
+    height: 36%;
+    width: 11%;
+    background-position: center bottom;
+  }
+  .play .matchInfo {
+    top: 11%;
+    max-width: 27vw;
+  }
+  .play .extras {
+    top: 11%;
+    gap: 0;
+  }
+  .play .extras .bare {
+    font-size: 14px;
+    padding: 5px 0;
+  }
+  .play .matchInfo small {
+    display: block;
+    line-height: 1.4;
+  }
+  .play .actions button {
+    min-width: 76px;
+    padding: 10px 14px;
+  }
+  .play .history {
+    line-height: 1.4;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  .playing #app,
+  .playing #vista {
+    min-height: 0;
+  }
+  .playing {
+    --pad: max(2.5vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .playing header {
+    padding-top: max(1dvh, env(safe-area-inset-top));
+  }
+  .playing .hud {
+    font-size: 15px;
+    gap: 1vw;
+  }
+  .playing .energy small {
+    display: none;
+  }
+  .playing .logo {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .play .matchInfo,
+  .play .extras {
+    top: max(12%, 36px);
+    max-width: 25vw;
+  }
+  .play .matchInfo h2 {
+    font-size: 15px;
+  }
+  .play .matchInfo small {
+    display: block;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+  .play .matchInfo h2 b,
+  .play .matchInfo span {
+    display: inline;
+  }
+  .play .matchInfo small b {
+    display: block;
+  }
+  .play .extras {
+    flex-direction: row;
+    gap: 0;
+  }
+  .play .extras .bare {
+    font-size: 13px;
+    min-height: 34px;
+    padding: 4px;
+  }
+  .play {
+    padding: 37dvh var(--pad) max(1.5dvh, env(safe-area-inset-bottom));
+  }
+  .play .surface {
+    left: -25%;
+    right: -25%;
+  }
+  .play .felt,
+  .play .felt.tx {
+    flex-direction: row;
+    gap: 5vw;
+  }
+  .play .zone {
+    max-width: 42vw;
+    font-size: 12px;
+  }
+  .play .tx .zone {
+    max-width: 24vw;
+  }
+  .play .tx .community {
+    max-width: 36vw;
+  }
+  .play .hand {
+    gap: 3px;
+  }
+  .play .hand .poker,
+  .play .tx .hand .poker {
+    height: min(24dvh, calc(100cqh - 25px), calc(50vw / var(--n)));
+    font-size: clamp(13px, min(4.4dvh, 14cqh), 23px);
+  }
+  .play .tx .hand .poker {
+    height: min(18dvh, calc(100cqh - 25px), 8.7vw);
+  }
+  .play .console {
+    max-width: 100%;
+    max-height: max(98px, calc(60dvh - 86px));
+    margin-top: 1dvh;
+    line-height: 1.35;
+  }
+  .play .feedback {
+    font-size: 14px;
+  }
+  .play .roll,
+  .play .history {
+    font-size: 12px;
+    margin: 0 auto 1dvh;
+  }
+  .play .settlement {
+    margin-top: 2px;
+    gap: 2px 10px;
+  }
+  .play .actions button {
+    padding: 7px 14px;
+    min-height: 39px;
+    min-width: 72px;
+  }
+}
+@media (min-aspect-ratio: 10/11) and (min-width: 621px) {
+  .play .matchInfo h2 {
+    font-size: clamp(15px, 1.68vw, 24px);
+  }
+  .play .matchInfo small {
+    font-size: clamp(11px, 1.2vw, 14px);
+  }
+  .play .extras .bare {
+    font-size: clamp(13px, 1.32vw, 19px);
+    padding-inline: 0.5vw;
+  }
+  .playing .logo {
+    font-size: clamp(16px, 2vw, 36px);
+  }
+}
+@media (max-width: 1000px) {
+  .play .stakes {
+    display: none;
+  }
+}
+@media (min-height: 581px) and (max-width: 1000px) and (min-aspect-ratio: 10/11) {
+  .play .matchInfo small b {
+    display: block;
+  }
+  .play .extras {
+    flex-direction: column;
+    align-items: end;
+    gap: 0;
+  }
+  .play .extras .bare {
+    padding-block: 6px;
+  }
+  .playing .hud {
+    font-size: 15px;
+  }
+  .playing .energy small {
+    display: none;
+  }
+  .play .wager {
+    left: 10%;
+  }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .play .matchInfo h2 {
+    font-size: 14px;
+    line-height: 1.22;
+    letter-spacing: 0;
+  }
+  .play .matchInfo h2 b {
+    display: block;
+  }
+  .play .matchInfo span {
+    display: none;
+  }
+  .play .matchInfo small {
+    font-size: 11px;
+  }
+  .play .matchInfo small b {
+    display: block;
+  }
+  .play .extras .bare {
+    gap: 3px;
+  }
+  .playing .hud {
+    gap: 4px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) and (orientation: portrait) {
+  .playing .logo {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .play .matchInfo h2 {
+    font-size: 15px;
+  }
+  .play .console {
+    max-height: max(142px, calc(64dvh - 184px));
+  }
+  .play .feedback {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .play .actions button {
+    font-size: 14px;
+  }
+}

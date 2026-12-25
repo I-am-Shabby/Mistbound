@@ -1,0 +1,482 @@
+/* 港湾序幕：远岸、渡船与近处窗框各自运动，进教学后保留窗外的景色。 */
+body:has(> .iv-prologue[open]) {
+  overflow: hidden;
+}
+dialog.iv-prologue[open] {
+  --iv-top: max(12px, env(safe-area-inset-top));
+  --iv-edge: max(4vw, env(safe-area-inset-left), env(safe-area-inset-right));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: #0d1329;
+  color: var(--paper);
+  isolation: isolate;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  animation: none;
+}
+dialog.iv-prologue.iv-teaching[open] {
+  overflow-y: auto;
+}
+.iv-prologue::backdrop {
+  background: #0d1329;
+  backdrop-filter: none;
+}
+.iv-harbor,
+.iv-film,
+.iv-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.iv-harbor {
+  animation: iv-pullback 12s ease-out both;
+}
+.iv-film {
+  background:
+    linear-gradient(#0b0f2e70, transparent 35% 60%, #090d24ed),
+    linear-gradient(90deg, #0a0d22a6, transparent 55%);
+}
+.iv-frame {
+  box-shadow:
+    inset 0 0 0 1.1vmin #101328,
+    inset 0 0 0 1.3vmin #c59264,
+    inset 0 0 0 2vmin #191729,
+    inset 0 0 18vmin 4vmin #090b25;
+  animation: iv-window 12s ease-out both;
+}
+.iv-frame::before,
+.iv-frame::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 7%;
+  width: 1.6vmin;
+  background: linear-gradient(90deg, #070b20, #4c3440 77%, #e5b579 80%, #151326 92%);
+  box-shadow: 1vmin 0 2vmin #0b0e2866;
+}
+.iv-frame::after {
+  left: auto;
+  right: 7%;
+  transform: scaleX(-1);
+}
+.iv-lamp {
+  position: absolute;
+  left: 80%;
+  top: 0;
+  height: min(28dvh, 17vw);
+  filter: drop-shadow(0 0 14px #ffb54d99);
+  transform-origin: center top;
+  animation: iv-lamp 12s ease-in-out both;
+}
+@keyframes iv-lamp {
+  0%,
+  51% {
+    transform: translateY(-112%);
+  }
+  75% {
+    transform: rotate(-4deg);
+  }
+  89% {
+    transform: rotate(2deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+.iv-ferry {
+  animation: iv-cross 12s linear both;
+}
+.iv-glints {
+  animation: iv-tide 2.2s ease-in-out infinite alternate;
+}
+.iv-clouds {
+  animation: iv-drift 12s linear both;
+}
+.iv-gulls {
+  animation: iv-flight 12s ease-in-out both;
+}
+@keyframes iv-pullback {
+  0% {
+    transform: scale(1.24) translate(-4%, -3%);
+  }
+  45% {
+    transform: scale(1.15) translate(-1%, 0);
+  }
+  80%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes iv-window {
+  0%,
+  40% {
+    transform: scale(1.6);
+  }
+  79%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes iv-cross {
+  0% {
+    transform: translate(var(--iv-x1, 1140px), 512px) scale(0.58);
+  }
+  32% {
+    transform: translate(var(--iv-x2, 959px), 545px) scale(0.76);
+  }
+  68% {
+    transform: translate(var(--iv-x3, 744px), 585px) scale(0.92);
+  }
+  100% {
+    transform: translate(var(--iv-x4, 547px), 632px) scale(1.06);
+  }
+}
+@keyframes iv-tide {
+  from {
+    opacity: 0.83;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 0.42;
+    transform: translateX(12px);
+  }
+}
+@keyframes iv-flight {
+  0% {
+    transform: translate(270px, 39px);
+  }
+  45% {
+    transform: translate(40px, -29px);
+  }
+  100% {
+    transform: translate(-228px, 14px);
+  }
+}
+@keyframes iv-drift {
+  to {
+    transform: translateX(72px);
+  }
+}
+.iv-title,
+.iv-caption {
+  position: absolute;
+  font-family: var(--serif);
+  text-shadow:
+    0 2px 4px #24152a,
+    0 0 20px #110c26;
+}
+.iv-title {
+  top: 18%;
+  left: 12%;
+  font-size: min(6.4vw, 12dvh);
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  color: #fff0c9;
+}
+.iv-title small {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: max(13px, 0.23em);
+  margin-bottom: 1em;
+  color: #ffda93;
+  animation: iv-appear 1s 7.1s both;
+}
+.iv-title small::before,
+.iv-title small::after {
+  content: '';
+  width: 2.4em;
+  height: 1px;
+  background: currentColor;
+}
+.iv-title span {
+  display: inline-block;
+  animation: iv-appear 0.84s calc(7.5s + var(--i) * 0.15s) both;
+}
+@keyframes iv-appear {
+  from {
+    opacity: 0;
+    transform: translateY(0.24em);
+  }
+}
+.iv-caption {
+  inset: auto 9% 12%;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  font-size: clamp(17px, 2.05vw, 36px);
+  animation: iv-caption 3.55s 0.15s both;
+}
+.iv-caption + .iv-caption {
+  animation-delay: 3.8s;
+}
+.iv-caption:last-child {
+  animation-delay: 8.4s;
+  color: #ffe5ac;
+}
+@keyframes iv-caption {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  87% {
+    opacity: 1;
+  }
+}
+dialog.iv-prologue[open] button.iv-skip {
+  position: absolute;
+  z-index: 2;
+  top: var(--iv-top);
+  right: var(--iv-edge);
+  min-height: 44px;
+  background: #0a1229bd;
+  border: 1px solid #e2b97885;
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.iv-skip::after {
+  content: '»';
+  color: var(--gold);
+}
+.iv-teaching .iv-harbor {
+  height: 42%;
+  opacity: 0.77;
+  animation: none;
+}
+.iv-teaching .iv-harbor * {
+  animation: none;
+}
+.iv-teaching .iv-ferry {
+  transform: translate(820px, 536px) scale(0.7);
+}
+.iv-seat {
+  position: relative;
+  height: 100%;
+  min-height: 510px;
+  background: linear-gradient(90deg, #090d24, transparent 52%, #090d2496);
+  animation: iv-enter 0.45s ease-out;
+}
+@keyframes iv-enter {
+  from {
+    opacity: 0.4;
+  }
+}
+.iv-heading {
+  position: absolute;
+  z-index: 1;
+  top: var(--iv-top);
+  left: var(--iv-edge);
+  font-size: clamp(12px, 1.15vw, 19px);
+  text-shadow: 0 1px 4px #0a1027;
+}
+.iv-heading strong {
+  display: block;
+  color: var(--gold);
+  font: 700 clamp(19px, 2.1vw, 36px)/1.45 var(--serif);
+}
+.iv-dealer {
+  position: absolute;
+  inset: 1% 0 auto;
+  height: 29%;
+  text-align: center;
+}
+.iv-dealer img {
+  height: 100%;
+  width: auto;
+}
+.iv-felt {
+  position: absolute;
+  inset: 23% 0 0;
+  overflow: hidden;
+}
+.iv-felt::before {
+  content: '';
+  position: absolute;
+  inset: 0 -20% -50%;
+  border-radius: 50% 50% 0 0 / 16% 16% 0 0;
+  border-top: 2px solid #fad391;
+  box-shadow:
+    inset 0 5px #532934,
+    inset 0 7px #b7875d,
+    inset 0 16px #301c2a,
+    inset 0 18px #ce925d,
+    inset 0 22px #142834,
+    inset 0 23px #d5ad69a6;
+  background:
+    repeating-linear-gradient(50deg, transparent 0 3px, #04142829 3px 4px),
+    radial-gradient(ellipse 50% 43% at 50% 0, #20736b, #0e434c 54%, #0a2536 94%, transparent),
+    #080f23;
+}
+.iv-round {
+  position: absolute;
+  inset: 23% 0 0;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  grid-template-rows: 1fr 1fr auto auto;
+  gap: clamp(6px, 1.2dvh, 20px);
+  padding: max(29px, 4dvh) var(--iv-edge) max(2.8dvh, env(safe-area-inset-bottom));
+}
+.iv-row {
+  text-align: center;
+  font-size: clamp(14px, 1.8dvh, 24px);
+  color: #fff0d2;
+}
+.iv-row .hand {
+  gap: 9px;
+  margin-top: 6px;
+}
+.iv-round .hand .poker {
+  height: clamp(65px, 15dvh, min(24vw, 184px));
+  font-size: clamp(15px, 3.35dvh, min(5.3vw, 42px));
+  animation: none;
+}
+.iv-row:nth-child(2) .poker:last-child,
+.iv-round:has([data-act='prologue-done']) .iv-row:first-child .poker:not(:first-child) {
+  animation: iv-deal 0.27s ease-out both;
+}
+@keyframes iv-deal {
+  from {
+    opacity: 0.1;
+    translate: 30% -20%;
+    rotate: 9deg;
+  }
+}
+.iv-words {
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.55;
+  font-size: clamp(16px, 2.2dvh, 27px);
+  max-width: 36em;
+}
+.iv-words strong {
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 1.14em;
+}
+.iv-next {
+  color: #b6e4e0;
+  font-size: 0.9em;
+}
+.iv-actions {
+  display: flex;
+  gap: 12px;
+}
+dialog.iv-prologue[open] .iv-actions button {
+  min-height: 46px;
+  min-width: min(35vw, 9.6em);
+  font-size: clamp(16px, 2dvh, 24px);
+  border-width: 1px;
+  border-color: #e8c389a6;
+}
+@media (max-aspect-ratio: 1) {
+  .iv-coast {
+    --iv-x1: 1070px;
+    --iv-x2: 1000px;
+    --iv-x3: 920px;
+    --iv-x4: 850px;
+    transform: translateX(-160px);
+  }
+  .iv-title {
+    inset: 19% 7% auto;
+    text-align: center;
+    font-size: 11vw;
+  }
+  .iv-title small {
+    justify-content: center;
+  }
+  .iv-caption {
+    bottom: 14%;
+  }
+  .iv-lamp,
+  .iv-frame::before,
+  .iv-frame::after {
+    display: none;
+  }
+  .iv-teaching .iv-harbor {
+    height: 55%;
+  }
+  .iv-seat {
+    background: linear-gradient(#080d25c9, transparent 25%);
+  }
+  .iv-dealer {
+    top: 6%;
+    height: 22%;
+  }
+  .iv-round {
+    padding-inline: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .iv-words {
+    font-size: clamp(15px, 4vw, 21px);
+  }
+}
+@media (max-width: 480px) {
+  .iv-row .hand {
+    gap: 5px;
+  }
+  .iv-dealer {
+    top: max(60px, 7%);
+    height: calc(28% - max(60px, 7%));
+  }
+  .iv-round .hand .poker {
+    height: min(13dvh, 24vw);
+    font-size: min(3dvh, 5.3vw);
+  }
+}
+@media (max-height: 585px) and (min-aspect-ratio: 1) {
+  .iv-seat {
+    min-height: 320px;
+  }
+  .iv-heading {
+    font-size: 12px;
+  }
+  .iv-heading strong {
+    font-size: 17px;
+  }
+  .iv-dealer {
+    height: 31%;
+  }
+  .iv-round {
+    grid-template: 1fr auto auto / 1fr 1fr;
+    gap: 6px;
+    padding-block: 26px max(9px, env(safe-area-inset-bottom));
+  }
+  .iv-row {
+    font-size: 13px;
+  }
+  .iv-round .hand .poker {
+    height: min(20dvh, 12vw);
+    font-size: min(4.4dvh, 2.7vw);
+  }
+  .iv-words,
+  .iv-actions {
+    grid-column: 1 / -1;
+  }
+  .iv-words {
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iv-prologue *,
+  .iv-prologue {
+    animation: none !important;
+    transition: none !important;
+  }
+}

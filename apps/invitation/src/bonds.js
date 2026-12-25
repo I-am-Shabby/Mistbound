@@ -3,149 +3,58 @@
   'use strict';
   const B = window.Balance || { energy: { focused: 2, commission: 2 } };
 
-  // 第七节各档 A 案。只作预览，不替牌桌装备、发动或扣充能。
+  // 只有入座面板能装备的档位才附带帮助。其余数字只是好感里程碑。
   const aid = {
     陈遇: [
-      [
-        25,
-        '看平常怎么下',
-        '面对一笔开注，告诉你这笔比这位牌客在同一街的惯用尺寸偏小、相当还是偏大；不推断牌力。',
-      ],
-      [
-        50,
-        '反拍拆解',
-        '对手做出刻意快慢的动作后，确认这个信号是否来自桌卡上的「反拍」，再决定跟、弃或加注。',
-      ],
-      [
-        75,
-        '小注放个钩子',
-        '翻牌第一次开注时可用桌卡允许的最低档并加上犹豫提示；易受诱导的对手把本来弃牌的权重最多 5 个百分点转到跟注。可能多拿一笔，也可能让对手低价看转牌。',
-      ],
-      [
-        100,
-        '借半拍',
-        '给一次合法开注标上「急」或「缓」。对节奏敏感的 NPC 按其公开牌风，将这次跟注和弃牌的权重相互转移最多 10 个百分点；加注权重不变。',
-      ],
+      [25, '看平常怎么下', '对手开注后，比较这笔注和他平时的出价，不判断牌力。'],
+      [50],
+      [75],
+      [100],
     ],
     邱工: [
-      [20, '看停牌灯', '指出灯亮前后是否还有操作。亮后有动作只是线索，可能是收起了未用的点片。'],
+      [20],
       [
         40,
         '盯住那一格',
-        '对一次指向改点的模糊痕迹叫穿，获得本次 识局 +1 临场加值；猜错也会耗掉叫穿。',
+        '仅限有暗招的 21 点桌，季禾除外。叫穿改点时，若只有模糊痕迹，本次识局 +1。',
       ],
-      [
-        100,
-        '按住记分笔',
-        '对手停牌后、结算前查点片生效记录。有确证便可用现有次数直接叫穿；本手对手没改点，查了仍耗帮助。',
-      ],
+      [100],
     ],
     陆小满: [
-      [25, '问一条补牌线', '选边前指定一边，得知这边按规则会不会补牌。'],
-      [
-        50,
-        '先定问题',
-        '指定一侧，在「会不会补牌」和「暗牌是否为 0 点」里只问一个；确认问题才显示答案。',
-      ],
-      [75, '两边各问半句', '同时看庄、闲各自会不会补牌，不给暗牌点数及补牌牌面。'],
-      [
-        100,
-        '一面完整的窗',
-        '选边前翻开指定一侧的起手暗牌；另一侧仍遮住。已全明或已有固定翻牌福利的桌不提供此项。',
-      ],
+      [25, '问一条补牌线', '选边前问庄或闲会不会补牌。'],
+      [50],
+      [75],
+      [100, '一面完整的窗', '选边前翻开一侧的起手暗牌。已有暗牌翻开时不能用。'],
     ],
     许算盘: [
-      [
-        20,
-        '多留一格小注',
-        '加一个桌卡原本允许但默认不提供的较小开注档，例如原来只有 2／4 枚时加 1 枚，前提是达到本桌合法最小开注。',
-      ],
+      [20],
       [
         40,
         '先说今晚打多大',
-        '发底牌前把双方投入上限一起压低：5 枚档降到 4，10 枚档降到 7。仍要符合原桌入座本金；赢与输的上限一起变小。',
+        '第一手自动生效。双方投入上限从 5 枚降到 4 枚，或从 10 枚降到 7 枚。入座本金要求不变。',
       ],
     ],
     阿绮: [
-      [
-        25,
-        '留个候补',
-        '本手发牌前，在已公示的候补中换一位同牌型、同筹码档的 NPC；先看公开牌风再确认。',
-      ],
-      [
-        50,
-        '第二手换张牌型卡',
-        '第一手正常结算，第二手从两张事先公布的桌卡里选一张；可换牌型，筹码档和总计 2 点体力不变。第二手只能继续一局，不退或重发第一手。',
-      ],
-      [
-        75,
-        '这一手先讲明',
-        '发牌前选公开版桌规；对手照样能用招牌动作，但发动必定说明自己动了什么。例：对手仍能加点，却要当面摆出来。',
-      ],
-      [
-        100,
-        '配一组双场',
-        '开打前从三个同档候选桌卡里选两张并排顺序，至少涉及两种牌型；可比较玩法与对手，仍用 ${B.energy.focused} 体力结两手。占第一手出招位，不额外补手法次数。',
-      ],
+      [25],
+      [50],
+      [75, '这一手先讲明', '仅限暗招桌。第一手自动改用公开手法，对手仍能出招，但必须亮明。'],
+      [100],
     ],
     叶岚: [
-      [50, '验大牌', '自己第一次行动前，查荷官起手暗牌是否为 10 点牌，不显示具体牌。'],
-      [
-        100,
-        '借一点',
-        '公开停在 18 或 19 时，点片加 1，最高 20。无需掷骰，不能和自己的改点手法同手使用。',
-      ],
+      [50, '验大牌', '第一次行动前，查荷官暗牌是不是 10 点牌。'],
+      [100, '借一点', '停在 18 或 19 时公开加 1 点，不能再用自己的改点手法。'],
     ],
     季禾: [
-      [
-        25,
-        '看一次退路',
-        '硬 12–16、还没补牌时，查原牌序下一张到手会不会立刻爆。不爆也不表示能赢。',
-      ],
-      [
-        50,
-        '换走没走远的一张',
-        '首次补牌若没爆且有效总点 低于 18，移出刚抽的牌并接原牌序下一张。必须留下新牌。',
-      ],
-      [
-        75,
-        '先选才有退路',
-        '第一次拿牌前先声明要用换牌帮助；抽到牌后允许在「保留」与「取下一张」中选一项。即使首张会爆也能换；提前声明就耗充能，即使抽到好牌没换也不退回。',
-      ],
-      [
-        100,
-        '爆牌前留一格',
-        '第一张补牌已到手，点数 低于 18 或即将爆牌时才决定是否换；新牌一定保留。比 75A 灵活，但仍只能用在第一张补牌，也不能和「再抽一次」同手。',
-      ],
+      [25, '看一次退路', '硬 12–16 点、还没补牌时，查下一张到手会不会爆牌。'],
+      [50],
+      [75],
+      [100],
     ],
-    梁祺: [
-      [20, '找错位', '选边前指定一侧，查这一侧本手是否改过展示位置；不看被折回去的牌。'],
-      [
-        40,
-        '在这里锁窗',
-        '对手行动前预先锁一侧。对手不能交换这一侧的展示，可以改选另一侧；被锁的原明牌仍照初始规则可见。',
-      ],
-    ],
-    程夏: [
-      [20, '有看过，还是只说过', '听到倾向后查对手是否用过查看机会；不说查看侧。'],
-      [40, '对一下说法', '对手查看后若报了倾向，标明查看侧和推荐侧是否一致。一致不代表牌更好。'],
-      [
-        100,
-        '看她看过的半张',
-        '可共享观察的桌上，对手查看后查查看侧以及暗牌是 0 点还是非 0 点。对手没查看就不出现按钮。',
-      ],
-    ],
+    梁祺: [[20, '找错位', '选边前查一侧是否挪过展示位置，不翻暗牌。'], [40]],
+    程夏: [[20, '有看过，还是只说过', '选边前查对手是否看过暗牌，不透露看的是哪边。'], [40], [100]],
     周岑: [
-      [
-        50,
-        '放出一张',
-        '翻牌下注前，随机公开自己一张底牌；NPC 会按看到的真牌重新判断，不靠额外弃牌加成。',
-      ],
-      [
-        100,
-        '只亮想说的',
-        '翻牌下注前自选一张底牌亮给对手，可以亮出对子的一角，也可以亮出跟成牌无关的一张。其他下注规则不变。',
-      ],
+      [50, '放出一张', '翻牌下注前，随机亮出自己一张底牌给对手看。'],
+      [100, '只亮想说的', '翻牌下注前，自己挑一张底牌亮给对手看。'],
     ],
   };
 
@@ -159,17 +68,18 @@
         '跟他一起把牌推回客人手边',
         '我又差点把人家的牌弃了。',
       ],
+      brief: '他想试一种轮流选牌的规矩。陪他走两手，再核对停牌记录。',
       job: [
         '留给对面的人',
         [
-          '他把三张牌型卡推来。「第一手，谁先挑？」',
+          '陈遇推来三张牌型卡。「一人挑一手，你先。想打什么？」',
           '我挑德州，留下一手给他',
           '替两边都挑好',
           0,
           '你挑自己的。还给对面留一手。',
         ],
         [
-          '第二手他挑了 21 点，嘴里说停，手上却捏着点片。',
+          '第二手是 21 点。他喊了停，手里还捏着点片。要记下最后的点数，怎么核实？',
           '凭那句话断定没动点',
           '等收牌，对照停牌记录',
           1,
@@ -201,6 +111,7 @@
         '留下问问那只杯子',
         '给等船的人。……先搁我手边，免得碰翻。',
       ],
+      brief: '新客总按错键。邱工想请你演示一次停牌，再看看他自己按时卡在哪儿。',
       job: [
         '让新客先按',
         [
@@ -211,19 +122,19 @@
           '两张已经是 19。先让他认清这盏灯。',
         ],
         [
-          '轮到新客。他把补牌键当成了停牌键，正犹豫。',
+          '新客想停牌，手却伸向了补牌键。邱工想弄清他为什么会认错。',
           '替他按停牌',
-          '记下位置，让他对照提示自己按',
+          '请他读出键名，自己按停牌',
           1,
-          '咱们在试按钮的位置，不是在替他拿主意。',
+          '让他指一指，咱们才知道哪儿看不清。',
         ],
-        '他指错那一格，我把牌架挪低点试试。',
+        '原来是牌架挡住了字。我把它挪低点。',
       ],
       choice: [
         '剩下的椅子',
-        '他抬起靠窗的折凳。「这班要是留下来，老客和新人怎么坐？」',
-        ['留一班，先问常客愿不愿拼桌', '行，凳子搁这儿，我挨个去问。'],
-        ['只留凳子，桌子照排', '也成。等船的人总有个坐处。'],
+        '邱工抬起靠窗的折凳。「晚班的客人也想打牌，可常客已经坐满一桌。怎么安排？」',
+        ['先问常客愿不愿意拼桌', '行，凳子搁这儿，我挨个去问。'],
+        ['给等船的人添把凳子，不动原来的座位', '也成。等船的人总有个坐处。'],
         ['答应先问，却直接写上常客的名字', '人家说来等船，没说来打牌。'],
       ],
       repair: ['我没问就排了座', '擦掉名字，逐个去问要不要拼桌', '椅子能并，人得自己过来。'],
@@ -242,6 +153,7 @@
         '坐到客人的位置，指给她看闪灯的顺序',
         '哎，真是灯抢跑！我还催人家快点看。',
       ],
+      brief: '她想试试翻牌灯该等多久。你坐客席，看清两边再给她信号。',
       job: [
         '替他接一手',
         [
@@ -288,6 +200,7 @@
         '这么好的牌，怎么肯放？',
         '我舍得出两枚看下一张。三枚？那我不看。',
       ],
+      brief: '他要教新客算看下一张牌的价钱。请你用一小一大两个底池做示范。',
       job: [
         '两种大小的底池',
         [
@@ -334,17 +247,18 @@
         '把两张班表并到一起',
         '呀。就算一路跑过去，我也只有一个人。',
       ],
+      brief: '你八点收班，交接还要五分钟。阿绮缺人发牌，请你只签赶得上的那桌。',
       job: [
         '替一班，不是替两班',
         [
-          '同厅试排。原班到八点才收牌，第一桌七点五十就得发牌。',
+          '你八点才收班。第一桌七点五十就得发牌，阿绮问你能不能接。',
           '我能接',
           '标记撞班，先找候补',
           1,
           '差十分钟也不能让第一桌干等。',
         ],
         [
-          '第二桌八点十分开始，交班要五分钟。把你真能接的那场告诉她。',
+          '你八点收班，交接要五分钟。第一桌七点五十开始，第二桌八点十分开始。你能签哪桌？',
           '只接第二桌',
           '两场都签',
           0,
@@ -380,6 +294,7 @@
         '把两个数分开抄下来',
         '对，十八是我停的，十九是算上它的。差一点也得分两栏。',
       ],
+      brief: '新来的学徒分不清停牌点数和加点后的分数。她请你把两手分别记给他看。',
       job: [
         '教他在十八停',
         [
@@ -423,6 +338,7 @@
         '指指伞，陪她走到门外',
         '啊。在这儿呢。还好你没替我留位。',
       ],
+      brief: '她想试试自己能不能按时收手。说好第一手只换一次牌，第二手不换，打完就走。',
       job: [
         '两手就是两手',
         [
@@ -433,7 +349,7 @@
           '先前那张已经放下了。这手就用新的。',
         ],
         [
-          '第二手还没动用换牌。她把手放在开关上，又问你要不要多试一次。',
+          '说好第二手不换牌，打完就走。收牌时她却摸了摸开关：「再开一手试试？」',
           '再开一手试',
           '放弃换牌，两手收桌',
           1,
@@ -469,6 +385,7 @@
         '请他过来，从这边指一次',
         '……我画了三遍箭头，居然没下来坐过。',
       ],
+      brief: '第一次来的客人看不懂换窗演示。他想让你坐到客席，帮他追踪最先发的牌。',
       job: [
         '给第一次来的看',
         [
@@ -479,7 +396,7 @@
           '别看我站哪边。就看你面前的 3。',
         ],
         [
-          '再试一次，发牌次序不变，两扇展示窗互换了。现在第一张在哪儿？',
+          '原来先发的 3 在客席左窗，后发的 7 在右窗。现在两扇展示窗互换了，第一张在哪儿？',
           '客席右窗，仍先发 3',
           '客席左窗，先发 7',
           0,
@@ -511,6 +428,7 @@
         '问她刚才到底看了哪边',
         '我看了。可我没说我看的是我押的那边。',
       ],
+      brief: '播报常把她的猜测说成结论。帮她把看到的、说过的和开牌结果分开记。',
       job: [
         '原话留一张',
         [
@@ -558,6 +476,7 @@
         '只问为什么亮这一张',
         '因为这张是真的。剩下的，你不必告诉我怎么猜。',
       ],
+      brief: '他想知道一张明牌会让人猜出多少故事。轮流亮一张，分清哪句是猜的。',
       job: [
         '各亮各的',
         [
@@ -568,11 +487,11 @@
           '你只看见一张。另一张还扣着。',
         ],
         [
-          '换你先亮。你亮出 8，他说「我猜你还有一张」。拿什么来复盘？',
-          '比较各自信了哪句暗示',
-          '只看底池归谁',
+          '你亮出一张 8。周岑笑说：「那另一张也是 8 吧？」复盘时，这句话怎么记？',
+          '一张 8 是明牌，另一张是他猜的',
+          '他看到了我手里的一对 8',
           0,
-          '先别数筹码。我们说好对一对各自猜了什么。',
+          '另一张还扣着。他只能猜，不能确定。',
         ],
         '你看，一张真牌，够人编两种故事。',
       ],
@@ -631,10 +550,13 @@
   // 主线拥有的幕只读投影：不能在打开熟人录时再加分或预先替玩家作答。
   function known(s, name) {
     const t = s.story;
-    const third = t.known || t.practiced || t.unlocked || t.ended || t.items.includes('缺角点片');
+    const third =
+      t.unlocked ||
+      t.ended ||
+      (s.day >= 3 && (t.known || t.practiced || t.items.includes('缺角点片')));
     if (name === '陈遇' || name === '阿绮') return !!third;
     if (name === '陆小满' && third) return true;
-    if (name === '周岑' && !t.unlocked && !t.ended) return false;
+    if (name === '周岑' && !t.unlocked) return false;
     return s.met.includes(name);
   }
 
@@ -659,9 +581,9 @@
       if (t.node) {
         // 节目单的两种答复都把决定权还给了客人，具体分数已由主线记入。
         if (t.unlocked || t.ended || ['blank', 'ticket'].includes(t.node)) a.choice = 'program';
-        else a.choiceHint = '等港湾的节目单摊开，再和她聊。';
+        else a.choiceHint = '她还在调试翻牌灯。';
       }
-      if (!t.unlocked && !t.ended) a.jobHint = '她的新桌还没摆好。';
+      if (!t.unlocked) a.jobHint = a.choiceHint || '她还在调试翻牌灯。';
       else if (s.hall !== '天幕') a.jobHint = '去天幕找她试桌。';
       else if (['sky', 'demoOne', 'demoTwo', 'note'].includes(t.node)) {
         a.jobHint = '在天幕的当班剧情里和她试两手，结单后自动记下。';
@@ -688,7 +610,7 @@
 
   function appointments(s, a) {
     return [s.day, s.day + 1]
-      .filter((day) => a.bookings[day])
+      .filter((day) => a.bookings[day] && (s.story.unlocked || a.bookings[day] === '港湾'))
       .map((day) => `<p>${gold(`约在第 ${day} 天 · ${a.bookings[day]}`)}</p>`)
       .join('');
   }
@@ -697,21 +619,26 @@
     if (a.lastAct === s.day) return '下个营业日再来聊聊。';
     const t = s.story;
     if (name === '陈遇' || name === '陆小满' || name === '阿绮') {
-      if (!t.ended) return '还有些话，等你们的约定告一段落再聊。';
+      if (!t.ended || !t.unlocked) return '还有些话，等你们的约定告一段落再聊。';
       const hall = name === '陈遇' ? t.rematch : '港湾';
       if (hall && hall !== s.hall) return `下次在${hall}碰面。`;
     }
-    if (name === '邱工' && !t.unlocked && !t.ended) return '等新厅开门，他还想再试一手。';
+    if (name === '邱工' && !t.unlocked) return '邱工正忙着收桌，等他忙完再来。';
     if (['叶岚', '梁祺'].includes(name) && s.hall !== '港湾') return '下次在港湾见。';
     return '';
   }
 
+  function gain(s, name, amount) {
+    const before = s.affinity[name] || 0;
+    return Math.min(100, Math.max(0, before + amount)) - before;
+  }
+
   function grant(s, name, amount) {
     const before = s.affinity[name] || 0;
-    const after = Math.min(100, Math.max(0, before + amount));
+    const after = before + gain(s, name, amount);
     s.affinity[name] = after;
-    const tier = aid[name].find(([n]) => before < n && n <= after);
-    return `${name}好感 ${points(after - before)}${tier ? ` · 达到 ${tier[0]} 档` : ''}`;
+    const tier = aid[name].find(([n, title]) => title && before < n && n <= after);
+    return `${name}好感 ${points(after - before)}${tier ? ` · 学会「${tier[1]}」` : ''}`;
   }
 
   function complete(s, name, key, gain, reply) {
@@ -726,51 +653,46 @@
     const score = s.affinity[name] || 0,
       c = cast[name];
     const tiers = aid[name].map(([n]) => (score >= n ? gold(`✓ ${n}`) : n)).join(' ／ ');
-    const next = aid[name].find(([n]) => n > score);
+    const next = aid[name].find(([n, title]) => title && n > score);
     const acts = count([a.intro, a.job, a.choice !== null, a.end]);
     const head = `<img src="${globalThis.portraits?.[name] || `assets/portraits/${name}.svg`}" alt="" width="62" height="72">
       <div><h3>${name}\u3000${gold(`${score} / 100`)}</h3><small>${c.games ? '跨牌型' : games[c.game]} · ${location(s, name, a)}</small></div>`;
     return (
       row(head) +
       `<p>好感档位\u3000${tiers}</p><small>来往 ${acts}/4 幕 · 约练 ${count(a.drills)}/4 场</small>
-      <p>${next ? `下一档 ${next[0]} · ${next[1]}（待选）` : '援助档位已全达成，仍可继续来往。'}</p>`
+      <p>${next ? `好感到 ${next[0]} 可用「${next[1]}」` : '已学会全部牌桌帮助。'}</p>`
     );
   }
 
-  const playable = new Set([
-    '看平常怎么下',
-    '验大牌',
-    '借一点',
-    '看一次退路',
-    '问一条补牌线',
-    '一面完整的窗',
-    '找错位',
-    '有看过，还是只说过',
-    '放出一张',
-    '只亮想说的',
-    '盯住那一格',
-    '先说今晚打多大',
-    '这一手先讲明',
-  ]);
   const describe = (title) =>
     Object.values(aid)
       .flat()
       .find((row) => row[1] === title)?.[2] || '';
   function preview(s, name) {
-    const id = String(names.indexOf(name) + 1).padStart(2, '0');
-    const list = aid[name].map(([n, title, body]) => {
-      const label = `${id}-${n}A · ${title}`;
-      return `<p>${s.affinity[name] >= n ? gold('✓ ' + label) : label} · 待选${playable.has(title) ? gold(' ／ 可试玩') : ''}<br><small>${body}</small></p>`;
-    });
-    return `<details><summary>援助预览 · A 方案待选</summary><small>标有「可试玩」的帮助，达到好感档位后可在适用的手法桌装备。两厅共用一格，用后再结算 4 手手法牌恢复。</small>${list.join('')}</details>`;
+    const list = aid[name]
+      .filter(([, title]) => title)
+      .map(([n, title, body]) => {
+        const left = n - (s.affinity[name] || 0);
+        const status =
+          left > 0 ? `还差 ${left} 好感` : s.helpWait ? `充能还差 ${s.helpWait} 手` : '已学会';
+        return `<p>${n} · ${title} · ${gold(status)}<br><small>${body}</small></p>`;
+      });
+    return `<details><summary>牌桌帮助 · ${cast[name].games ? '各牌型' : games[cast[name].game]}</summary><small>在 5／10 枚手法桌入座前选一项，不能请对手本人帮忙。用后再打 4 手手法牌，所有帮助一起恢复。</small>${list.join('')}</details>`;
   }
 
-  function memories(name, a) {
+  function memories(s, name, a) {
     const c = cast[name],
       lines = [];
     if (a.intro) lines.push(`《${c.intro[0]}》${c.intro[1]}`);
     if (a.job) lines.push(`《${c.job[0]}》「${c.job[3]}」`);
-    if (a.choice !== null) {
+    if (s.story.roster && (name === '陈遇' || name === '阿绮')) {
+      const record = {
+        撤名: '你请陈遇撤下自己的名字。',
+        留空: '你答应来港湾，城里那场先留空。',
+        代填: '你没问过许算盘，就填上了他的名字。',
+      }[s.story.roster];
+      if (record) lines.push('《班表》' + record);
+    } else if (a.choice !== null) {
       const decision = a.choice === 'program' ? null : c.choice[a.choice + 2];
       const record = decision ? `${decision[0]}。「${decision[1]}」` : '你让对面自己选第一手。';
       lines.push(`《${c.choice[0]}》${record}`);
@@ -799,7 +721,7 @@
         const a = progress(s, n);
         const open = button(
           `open:${n}`,
-          a.step ? '继续委托' : a.intro ? '查看来往' : '认识一下',
+          a.step ? '继续委托' : a.intro ? '查看来往' : onDuty(s, n, a) ? '认识一下' : '查看行程',
           () => {
             b.focus = n;
             b.scene = '';
@@ -810,7 +732,7 @@
         return box(portrait(s, n, a) + appointments(s, a) + row(open) + preview(s, n));
       });
       return (
-        '<p>普通输赢不影响好感。委托用 ${B.energy.commission} 体力，约练用 ${B.energy.focused} 体力，错过见面可以再约。</p>' +
+        `<p>聊天免费，委托 ${B.energy.commission} 体力，约练 ${B.energy.focused} 体力。牌局输赢不影响好感。</p>` +
         `<div class="grid">${cards.join('')}</div>`
       );
     }
@@ -819,13 +741,17 @@
       c = cast[name],
       p = b.people[name],
       a = progress(s, name);
+    const effect = (amount, who = name) => {
+      const delta = gain(s, who, amount);
+      return delta ? `好感 ${points(delta)}` : amount > 0 ? '好感已满' : '好感不变';
+    };
     const act = (id, ...args) => button(`${id}:${name}`, ...args);
     const back = act('back', '返回熟人录', () => {
       b.focus = b.scene = '';
       return '';
     });
     const header = row(back) + portrait(s, name, a);
-    const archive = memories(name, a) + preview(s, name);
+    const archive = memories(s, name, a) + preview(s, name);
     const jobCost = B.energy.commission,
       drillCost = B.energy.focused;
     const cannotPayJob = s.energy < jobCost,
@@ -852,19 +778,20 @@
       return (
         header +
         box(
-          `<h3>《${c.job[0]}》 · ${p.step}/2 手</h3><p>${question}</p>` +
+          `<h3>《${c.job[0]}》 · ${p.step}/2 步</h3><p>${question}</p>` +
             row(options.join('')) +
-            `<small>练习筹码 · 已扣 ${jobCost} 体力，答错可以重试。</small>`,
+            `<small>已扣 ${jobCost} 体力 · 可免费重试或稍后继续 · 完成后${effect(20)}</small>`,
         )
       );
     }
 
     let booking = appointments(s, a);
     if (c.guest && (b.scene !== 'choice' || !onDuty(s, name, a))) {
-      const hall = c.hall || (name === '叶岚' || name === '梁祺' ? '港湾' : s.hall);
+      const hall =
+        c.hall || (!s.story.unlocked || name === '叶岚' || name === '梁祺' ? '港湾' : s.hall);
       if (!a.bookings[s.day + 1] && (count(a.drills) < 4 || (a.choice === 2 && !a.repaired))) {
         booking += row(
-          act('book', `约明天在${hall}见`, () => {
+          act('book', `免费约第 ${s.day + 1} 天 · ${hall}熟人录见`, () => {
             p.bookings = { [s.day]: a.bookings[s.day] || '', [s.day + 1]: hall };
             return `和${name}约在第 ${s.day + 1} 天 · ${hall}，到熟人录赴约。`;
           }),
@@ -872,14 +799,28 @@
       }
     }
     if (!onDuty(s, name, a))
-      return header + box('<p>这班碰不上，已开的场景会留着。</p>' + booking) + archive;
+      return (
+        header +
+        box(
+          `<p>${c.hall && c.hall !== s.hall ? `去${c.hall}的熟人录找${name}。` : '等下次来访，或提前约好在熟人录见面。'}</p>` +
+            booking,
+        ) +
+        archive
+      );
     if (!a.intro) {
       const [title, line, text, reply] = c.intro;
       return (
         header +
         box(
           `<h3>相识 · ${title}</h3><p>${line}</p>` +
-            row(act('intro', text, () => complete(s, name, 'intro', 15, reply), true)),
+            row(
+              act(
+                'intro',
+                `${text} · ${effect(15)}`,
+                () => complete(s, name, 'intro', 15, reply),
+                true,
+              ),
+            ),
         ) +
         booking +
         archive
@@ -888,33 +829,41 @@
 
     const [title, line, ...choices] = c.choice;
     if (b.scene === 'choice' && a.choice === null && !a.choiceHint) {
-      const cancel = act('later', '下回再说', () => {
+      const cancel = act('later', '暂不回答 · 好感不变', () => {
         b.scene = '';
         return '';
       });
       const options = choices.map(([text, reply], i) =>
-        act(`pick${i}`, text, () => {
+        act(`pick${i}`, `${text} · ${effect(choicePoints[i])}`, () => {
           p.choice = i;
           p.lastAct = s.day;
           b.scene = '';
           return `「${reply}」${grant(s, name, choicePoints[i])}`;
         }),
       );
-      return header + box(`<h3>${title}</h3><p>${line}</p>` + row(options.join('')) + row(cancel));
+      return (
+        header +
+        box(
+          `<h3>${title}</h3><p>${line}</p><small>不花体力，回答后不能重选。失信后可以当面补救。</small>` +
+            row(options.join('')) +
+            row(cancel),
+        )
+      );
     }
 
     let events = '';
     if (!a.job) {
       events += a.jobHint
         ? `<p><small>委托 · ${a.jobHint}</small></p>`
-        : row(
+        : `<p>${c.brief}</p><small>两步练习，不动本金。答错可重试，完成后${effect(20)}。</small>` +
+          row(
             act(
               'job',
               `委托 · ${c.job[0]} · ${jobCostText}`,
               () => {
                 s.energy -= jobCost;
                 p.step = 1;
-                return '两手练习，不计输赢。';
+                return '已接下委托，离开后可在熟人录继续。';
               },
               true,
               cannotPayJob,
@@ -923,9 +872,11 @@
     }
     if (a.choice === null) {
       events += a.choiceHint
-        ? `<p><small>${a.choiceHint}</small></p>`
+        ? !a.job && a.choiceHint === a.jobHint
+          ? ''
+          : `<p><small>${a.choiceHint}</small></p>`
         : row(
-            act('choice', `聊聊 · ${title}`, () => {
+            act('choice', `聊聊 · ${title} · 免费`, () => {
               b.scene = 'choice';
               return '';
             }),
@@ -934,22 +885,28 @@
     if (a.choice === 2 && !a.repaired) {
       const joint = s.story.roster === '代填' && (name === '陈遇' || name === '阿绮');
       const [confess, fix, reply] = c.repair;
+      const reward = joint ? `陈遇${effect(18, '陈遇')}，阿绮${effect(18, '阿绮')}` : effect(18);
       if (a.lastAct === s.day || (joint && !s.story.practiced)) {
-        events += '<p>那次约定还没说清。下次见面，可以亲自补救。</p>';
+        events +=
+          joint && !s.story.practiced
+            ? '<p>先陪陈遇练完牌，再来当面撤名。</p>'
+            : '<p>明天起再来见面，可以当面补救。</p>';
       } else if (!a.confessed) {
-        events += row(
-          act('confess', `补救 · ${confess}`, () => {
-            p.confessed = true;
-            return '「那现在，怎么把这事办妥？」';
-          }),
-        );
+        events +=
+          `<p>道歉后还要兑现承诺，完成后${reward}。</p>` +
+          row(
+            act('confess', `先道歉 · ${confess} · 免费`, () => {
+              p.confessed = true;
+              return '「那现在，怎么把这事办妥？」';
+            }),
+          );
       } else {
         events +=
           `<p>你说：「${confess}。」</p>` +
           row(
             act(
               'repair',
-              fix,
+              `${fix} · ${reward}`,
               () => {
                 if (joint) {
                   // 同一张班表、同一次代填，撤名后双边只结算一次。
@@ -970,7 +927,7 @@
         : row(
             act(
               'end',
-              `再见面 · ${c.end[0]}`,
+              `再见面 · ${c.end[0]} · 免费 · ${effect(20)}`,
               () => {
                 return complete(s, name, 'end', 20, c.end[2]);
               },
@@ -990,7 +947,7 @@
         const game = c.games ? c.games[i] : c.game;
         drills += act(
           `drill${i}`,
-          `${text} · ${games[game]} +${practicePoints[i]}`,
+          `${text} · ${games[game]} · ${effect(practicePoints[i])}`,
           () => {
             b.pending = { npc: name, index: i, day: s.day };
             return { npc: name, game };
@@ -1000,7 +957,7 @@
         );
       });
       drills = drills
-        ? `<p>两手练习 · ${drillCostText} · 每人每天一场</p>` + row(drills)
+        ? `<p>${drillCostText} · 每人每天一场。打完两手就算完成，不动本金。</p>` + row(drills)
         : '完成更多来往后再约。';
     }
     return (

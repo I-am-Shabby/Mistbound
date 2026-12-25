@@ -1,0 +1,100 @@
+/* 双面座牌擦过镜头：窗面向左退，灯面向右退；人和窗外的景分两层落位。 */
+:root[data-passage] {
+  --passage-dir: 1;
+  --passage-glow: #8ce9ee;
+  --passage-ink: #112143;
+  --passage-ease: cubic-bezier(0.18, 0.7, 0.24, 1);
+}
+:root[data-passage='port'] {
+  --passage-dir: -1;
+  --passage-glow: #ffc481;
+  --passage-ink: #302135;
+}
+.hall-passage {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--passage-ink), #080e20 90%, var(--passage-ink));
+  transform-origin: center;
+  animation: passage-depart 310ms var(--passage-ease) both;
+}
+.hall-passage::before,
+.hall-passage::after {
+  content: '';
+  position: absolute;
+}
+.hall-passage::before {
+  inset: 0 8px 0 0;
+  border-right: 2px solid #ffe4a7;
+  box-shadow:
+    3px 0 18px var(--passage-glow),
+    inset -9px 0 32px #ffde9729;
+  background:
+    linear-gradient(90deg, transparent 95%, #ffd79026),
+    repeating-linear-gradient(45deg, #ffd59510 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(-45deg, #ffd59510 0 1px, transparent 1px 12px);
+}
+.hall-passage::after {
+  top: 50%;
+  right: 24px;
+  width: 22px;
+  height: 22px;
+  transform: translateY(-50%) rotate(45deg);
+  border: 1px solid #ffe4a7;
+  background: var(--passage-glow);
+  box-shadow:
+    inset 0 0 0 6px var(--passage-ink),
+    0 0 18px var(--passage-glow);
+}
+@keyframes passage-depart {
+  from {
+    transform: translateX(0) scaleX(var(--passage-dir));
+  }
+  to {
+    transform: translateX(calc(-103% * var(--passage-dir))) scaleX(var(--passage-dir));
+  }
+}
+:root[data-passage] #vista {
+  animation: passage-view 300ms var(--passage-ease) both;
+}
+:root[data-passage] #app .lobby,
+:root[data-passage] #panel.talk[open] .vn {
+  animation: passage-arrive 300ms var(--passage-ease) both;
+}
+/* 剧情首访只演一次入场；保留 dialog 原动画名，避免清场时重播。 */
+:root[data-passage] #panel.talk[open] {
+  animation-duration: 0s;
+}
+:root[data-passage] :is([data-act='hall'], [data-act^='go:']) {
+  pointer-events: none;
+}
+@keyframes passage-view {
+  from {
+    transform: translateX(calc(2% * var(--passage-dir))) scale(1.05);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes passage-arrive {
+  from {
+    transform: translateX(calc(7% * var(--passage-dir)));
+    opacity: 0.25;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hall-passage {
+    display: none;
+  }
+  :root[data-passage] #vista,
+  :root[data-passage] #app .lobby,
+  :root[data-passage] #panel.talk[open] .vn {
+    animation: none;
+  }
+}

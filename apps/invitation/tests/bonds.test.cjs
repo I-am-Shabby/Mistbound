@@ -26,7 +26,7 @@ function read(s) {
   const html = B.render(s);
   assert.equal(JSON.stringify(s), before);
   assert.equal(B.render(JSON.parse(before)), html);
-  assert.doesNotMatch(html, /undefined|NaN|\[object Object\]/);
+  assert.doesNotMatch(html, /undefined|NaN|\[object Object\]|\$\{|待选|A 方案/);
   return html;
 }
 function act(s, key, name = s.bonds.focus) {
@@ -93,7 +93,7 @@ function drill(s, index) {
   assert.doesNotMatch(read(s), /data-bond="drill/);
 }
 
-test('初见不泄露身份；进度只展示本人档位，30 项均为待选 A 案', () => {
+test('初见不泄露身份；进度只展示本人档位和 13 项实际可用的牌桌帮助', () => {
   const s = fresh();
   s.met = ['陈遇', '邱工'];
   s.visitor = '叶岚';
@@ -105,9 +105,9 @@ test('初见不泄露身份；进度只展示本人档位，30 项均为待选 A
   s.met = names;
   s.story.unlocked = true;
   const html = read(s);
-  const ids = [...html.matchAll(/(\d\d-\d+A) · [^<]+? · 待选/g)].map((m) => m[1]);
-  assert.equal(new Set(ids).size, 30);
-  assert.ok(ids.includes('07-75A') && !ids.includes('04-100A'));
+  assert.equal((html.match(/还差 \d+ 好感/g) || []).length, 13);
+  assert.match(html, /这一手先讲明/);
+  assert.doesNotMatch(html, /配一组双场|留个候补|借半拍/);
   assert.doesNotMatch(html, /戴诚|病逝|约战座牌|复战|他不是路过/);
 });
 
@@ -229,4 +229,58 @@ test('主线已入账的三人不重领；同一张班表只撤一次，折角�
   s.hall = '天幕';
   act(s, 'end');
   assert.equal(s.affinity.陈遇, 65);
+});
+
+test('未开放时不透露厅名、预约或专属人物；旧焦点不能越过名单', () => {
+  const s = fresh();
+  s.met = names;
+  s.visitor = '周岑';
+  s.bonds.focus = '周岑';
+  s.bonds.people.叶岚.bookings[2] = '天幕';
+  s.story.node = 'closing';
+  assert.doesNotMatch(read(s), /天幕|周岑|两厅|新厅|座牌/);
+  denied(s, 'open:周岑');
+  denied(s, 'book:周岑');
+  act(s, 'open', '陆小满');
+  act(s, 'intro');
+  assert.doesNotMatch(read(s), /天幕|节目单|座牌/);
+  denied(s, 'choice:陆小满');
+  denied(s, 'job:陆小满');
+});
+
+test('按实际配置显示费用，结算预览与好感上下限、冷却一致，暂不回答不扣费', () => {
+  const window = { Balance: { energy: { commission: 3, focused: 4 } } };
+  vm.runInNewContext(readFileSync(require.resolve('../src/bonds.js'), 'utf8'), { window });
+  const api = window.Bonds;
+  const s = fresh();
+  s.met = ['邱工'];
+  s.affinity.邱工 = 98;
+  s.helpWait = 2;
+  const page = () => api.render(s);
+  assert.match(page(), /委托 3 体力，约练 4 体力/);
+  assert.match(page(), /充能还差 2 手/);
+  const choose = (key) => api.click(s, key + ':邱工');
+  choose('open');
+  assert.match(page(), /好感 \+2/);
+  choose('intro');
+  assert.match(page(), /新客总按错键/);
+  assert.match(page(), /好感已满/);
+  assert.match(page(), /4 体力/);
+  choose('choice');
+  assert.match(page(), /好感 -8/);
+  assert.match(page(), /不能重选/);
+  choose('later');
+  assert.equal(s.affinity.邱工, 100);
+  assert.equal(s.energy, 10);
+  assert.equal(s.bonds.people.邱工.choice, null);
+  s.affinity.邱工 = 3;
+  choose('choice');
+  assert.match(page(), /好感 -3/);
+  choose('pick2');
+  assert.equal(s.affinity.邱工, 0);
+  s.day++;
+  assert.match(page(), /完成后好感 \+18/);
+  choose('job');
+  assert.match(page(), /已扣 3 体力.*免费重试.*好感 \+20/);
+  assert.equal(s.energy, 7);
 });

@@ -10,6 +10,8 @@
 
 [牌桌截图](docs/media/packed-play.jpg) · [手机截图](docs/media/packed-mobile.jpg)
 
+右上角菜单可以继续游戏、保存进度、加载存档或开始新游戏。重开前自动保留一次离席记录，另有三个独立书签。详见[开场、首夜委托与存读档](docs/design/沉浸叙事与存档.md)。
+
 ## 本地试玩与开发
 
 打开本目录的 [index.html](index.html) 就能在本地启动。若只想带走一个文件，在仓库根目录用 Node.js 24+ 运行：

@@ -1,0 +1,412 @@
+/* 共用牌厅的窗景、立绘和 .poker；直接挂在牌桌的演出为顶部菜单留空，弹窗内沿用普通对话布局。 */
+dialog.talk:has(.vn) {
+  display: block;
+  padding: 0;
+  background: none;
+  overflow: hidden;
+}
+dialog.talk:has(.vn):not([open]) {
+  display: none;
+}
+.vn {
+  --vn-gilt: #ffdb97;
+  --vn-card: clamp(48px, 4.8vw, 82px);
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 44% minmax(0, 1fr);
+  color: var(--paper);
+  background:
+    linear-gradient(90deg, transparent 16%, #07132980 35%, #091326f5 52%, #080f21 100%),
+    linear-gradient(0deg, #060e21, transparent 40%);
+  cursor: pointer;
+  isolation: isolate;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #74644b transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+#app .vn-checkpoint {
+  padding-top: max(72px, 11dvh);
+  height: 100dvh;
+}
+.vn[data-role='player'] {
+  --vn-gilt: #8de4e4;
+}
+.vn[data-role='narrator'] {
+  --vn-gilt: #bfccdf;
+}
+.vn [hidden] {
+  display: none;
+}
+.vn-actor {
+  position: sticky;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(black 78%, transparent 100%);
+}
+.vn-actor img {
+  position: absolute;
+  bottom: 0;
+  left: 3%;
+  width: 100%;
+  height: 93%;
+  margin: 0;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 0 26px #080f21a8);
+}
+.vn-script {
+  width: min(100%, 880px);
+  align-self: safe center;
+  padding: max(4dvh, 22px) 6vw max(4dvh, 22px) 3vw;
+}
+.vn-heading,
+.vn-caption,
+.vn-name,
+.vn-cards > div,
+.vn-types,
+.vn-group > div {
+  display: flex;
+  align-items: center;
+}
+.vn-heading {
+  justify-content: space-between;
+  gap: 12px;
+  color: #eac58a;
+  font-size: clamp(14px, 1.1vw, 20px);
+  letter-spacing: 0.08em;
+  padding-bottom: 0.85em;
+  border-bottom: 1px solid #eac58a52;
+}
+.vn-count {
+  flex: none;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.vn-name {
+  gap: 0.55em;
+  margin: clamp(18px, 3.2dvh, 44px) 0 0.35em;
+  font: 700 clamp(26px, 2.35vw, 44px)/1.35 var(--serif);
+  color: var(--vn-gilt);
+}
+.vn-name::before {
+  content: '';
+  width: 0.32em;
+  height: 0.32em;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+.vn[data-role='player'] .vn-name::after {
+  content: '玩家';
+  padding: 3px 6px;
+  border: 1px solid;
+  font: 13px/1.2 sans-serif;
+  letter-spacing: 0.12em;
+}
+.vn[data-role='narrator'] .vn-name {
+  font-size: clamp(18px, 1.45vw, 26px);
+  font-weight: 400;
+}
+.vn-text {
+  font: clamp(20px, 1.65vw, 32px)/1.85 var(--serif);
+  color: var(--paper);
+  letter-spacing: 0.04em;
+  margin: 0;
+  min-height: 5.55em;
+  overflow-wrap: anywhere;
+}
+.vn-next {
+  display: flex;
+  min-height: 46px;
+  margin: 12px 0 0 auto;
+  color: var(--vn-gilt);
+  background: none;
+  border: none;
+  letter-spacing: 0.1em;
+}
+.vn-next::after {
+  content: '▸';
+}
+.vn .vn-choices {
+  margin: 12px 0 0;
+  gap: 8px;
+}
+.vn .vn-choices button {
+  min-height: 46px;
+  border-left: 2px solid #dcb471aa;
+  padding: 10px 14px;
+}
+.vn-choices button:disabled {
+  opacity: 0.58;
+}
+.vn:has(.vn-next[hidden]) {
+  cursor: default;
+}
+
+/* 同一行可并排放下五张公共牌、两副底牌。 */
+.vn-prop:not(:empty) {
+  margin-top: clamp(14px, 3dvh, 36px);
+}
+.vn-object,
+.vn-types span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65em;
+  min-height: 46px;
+  color: #f4d59e;
+  font-size: clamp(14px, 1.1vw, 20px);
+  padding: 0.65em 1em;
+  background: linear-gradient(115deg, #e7ce9a22, #edc67b09);
+  border-block: 1px solid #e8cb8c66;
+  overflow-wrap: anywhere;
+}
+.vn-slip {
+  border-left: 3px double #e8cb8c99;
+}
+.vn-seat {
+  border: 1px solid #e8cb8c88;
+  box-shadow: inset 0 0 0 3px #0a1223;
+}
+.vn-chip::before,
+.vn-white::before {
+  content: '＋1';
+  display: inline-grid;
+  place-items: center;
+  width: 2.65em;
+  aspect-ratio: 1;
+  font:
+    bold 0.9em/1 Georgia,
+    serif;
+  color: #492d1e;
+  border-radius: 50%;
+  border: 2px dashed #93552e;
+  background: radial-gradient(circle, #ffe5aa 55%, #b77b40 58%, #f2bd71 61%);
+  clip-path: polygon(0 0, 65% 0, 61% 27%, 100% 21%, 100% 100%, 0 100%);
+}
+.vn-white::before {
+  content: '';
+  clip-path: none;
+  background: #f5eddb;
+  border-color: #bbad9b;
+}
+.vn-types {
+  gap: 0.65em;
+}
+.vn-types span {
+  justify-content: center;
+  min-width: 4.4em;
+  min-height: 5.6em;
+  border: 1px solid #e8cb8c88;
+  border-radius: 4px;
+  font-family: var(--serif);
+  box-shadow:
+    inset 0 0 0 3px #0a1223,
+    inset 0 0 0 4px #e8cb8c44;
+}
+.vn-cards > div {
+  gap: clamp(10px, 1.4vw, 24px);
+  flex-wrap: wrap;
+  font-size: clamp(13px, 1vw, 18px);
+  color: var(--soft);
+  text-align: center;
+}
+.vn-group > div {
+  gap: 3px;
+  margin-bottom: 6px;
+}
+.vn-group .poker {
+  width: var(--vn-card);
+  height: auto;
+  border-radius: 4px;
+  font-size: calc(var(--vn-card) * 0.32);
+  animation: none;
+}
+.vn-group .poker b {
+  font-size: 0.84em;
+}
+.vn-cards .vn-caption {
+  margin-top: 8px;
+  color: var(--gold);
+}
+.vn-caption .vn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.vn-caption .vn-chip::before {
+  font-size: 0.7em;
+}
+@media (max-aspect-ratio: 10/11), (max-width: 760px) {
+  .vn {
+    --vn-card: clamp(42px, 11vw, 66px);
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(0deg, #080f21 4%, #0a142976 69%, transparent);
+  }
+  #app .vn-checkpoint {
+    padding-top: max(58px, 9dvh);
+  }
+  .vn-actor {
+    position: relative;
+    flex: 1 0 clamp(112px, 26dvh, 320px);
+    height: auto;
+  }
+  .vn-actor img {
+    left: 0;
+    height: 100%;
+  }
+  .vn-actor:empty {
+    flex-basis: 4dvh;
+  }
+  .vn-script {
+    width: 100%;
+    flex: none;
+    padding: 16px max(5vw, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom))
+      max(5vw, env(safe-area-inset-left));
+    background: linear-gradient(180deg, #091427eb, #090f21);
+    border-top: 1px solid #e8cb8c88;
+  }
+  .vn-heading {
+    font-size: 13px;
+    padding-bottom: 9px;
+  }
+  .vn-name {
+    font-size: 24px;
+    margin-top: 14px;
+  }
+  .vn-text {
+    font-size: clamp(18px, 4.6vw, 22px);
+    min-height: 4.95em;
+    line-height: 1.65;
+  }
+  .vn-prop:not(:empty) {
+    margin-top: 12px;
+  }
+  .vn-cards > div {
+    justify-content: center;
+    gap: 8px 16px;
+  }
+  .vn-cards .vn-caption {
+    margin-top: 4px;
+  }
+  .vn-group:has(:nth-child(5)) {
+    flex-basis: 100%;
+  }
+  .vn-group > div {
+    justify-content: center;
+    margin-bottom: 3px;
+  }
+  .vn .vn-choices button {
+    padding: 9px 11px;
+    font-size: 16px;
+  }
+  .vn-next {
+    margin-top: 0;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .vn {
+    --vn-card: 40px;
+    display: grid;
+    grid-template-columns: 31% minmax(0, 1fr);
+    background: linear-gradient(90deg, transparent, #091427f7 32%);
+  }
+  #app .vn-checkpoint {
+    padding-top: 54px;
+  }
+  .vn-actor {
+    position: sticky;
+    min-height: 220px;
+  }
+  .vn-script {
+    padding: 14px 4vw 18px 2vw;
+  }
+  .vn-name {
+    font-size: 22px;
+    margin-top: 9px;
+  }
+  .vn-text {
+    font-size: 17px;
+    min-height: 3.2em;
+    line-height: 1.6;
+  }
+  .vn-heading {
+    padding-bottom: 6px;
+  }
+  .vn-group:has(:nth-child(5)) {
+    flex-basis: auto;
+  }
+  .vn-prop:not(:empty) {
+    margin-top: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.talk:has(.vn),
+  .vn *,
+  .vn *::before,
+  .vn *::after {
+    animation: none;
+    transition: none;
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .vn {
+    --vn-card: 38px;
+  }
+  .vn-actor {
+    flex-basis: 16dvh;
+  }
+  .vn-script {
+    padding-block: 10px max(10px, env(safe-area-inset-bottom));
+  }
+  .vn-name {
+    font-size: 21px;
+    margin-top: 9px;
+  }
+  .vn-text {
+    min-height: 3.1em;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .vn-group > div {
+    margin-bottom: 1px;
+  }
+  .vn-cards > div {
+    row-gap: 4px;
+  }
+  .vn .vn-choices {
+    margin-top: 6px;
+    gap: 5px;
+  }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  .vn-script {
+    padding-block: 8px;
+  }
+  .vn .vn-choices {
+    margin-top: 6px;
+    gap: 4px;
+  }
+  .vn .vn-choices button {
+    min-height: 44px;
+    padding-block: 6px;
+  }
+  .vn-types span {
+    min-height: 3.4em;
+  }
+}
+.vn-group {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.vn-group > div {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.vn-caption {
+  text-align: start;
+  overflow-wrap: anywhere;
+}

@@ -191,7 +191,7 @@
     closing: talk(
       '最后一手谁陪他打',
       '邱工',
-      '港湾要提前打烊了。邱工把钟往前拨了一格，陆小满从桌下抱出要带去天幕的练习盒。\n「你们搬走以后，最后一手谁陪他打？」老客指的是邱工，大家却都看向陈遇。',
+      '港湾要提前打烊了。邱工把钟往前拨了一格，陆小满抱起练习盒，盒盖上多了张新签：城里 · 天幕牌厅。\n「你们搬走以后，最后一手谁陪他打？」老客指的是邱工，大家却都看向陈遇。',
       go('听听陈遇怎么答', 'bench'),
     ),
     bench: talk(
@@ -207,9 +207,9 @@
     roster: talk(
       '灯牌多了一个名字',
       '陈遇',
-      '阿绮同一晚得跑两家店。天幕的开场名单上，你名字后面还有个勾。\n「不报齐人，他们就把桌给别家了。我说你会来。」陈遇按住那张纸。「我都给你留了靠窗的位子。」',
+      '阿绮同一晚得跑两家店。城里那张开场名单上，你名字后面还有个勾。\n「不报齐人，他们就把桌给别家了。我说你会来。」陈遇按住那张纸。「我都给你留了靠窗的位子。」',
       option('remove', '请先撤下我的名字，两边都别排我', 'shifts', signUp('撤名', 15, 10)),
-      option('wait', '港湾我能来，天幕还没想好，先空着', 'shifts', signUp('留空', 10, 15)),
+      option('wait', '港湾我能来，城里那场先空着', 'shifts', signUp('留空', 10, 15)),
       option('replace', '嘴上说留空，私下填上许算盘', 'shifts', signUp('代填', -8, -8)),
     ),
     shifts: talk(
@@ -218,10 +218,10 @@
       (s) => {
         const answer = {
           撤名: '「好，划掉。两边都等你亲口答应。」',
-          留空: '「记下了，港湾有你。天幕只留椅子。」',
+          留空: '「记下了，港湾有你。那边只留椅子。」',
           代填: '「许算盘没答应啊。你也要替人做主？」',
         };
-        return `${answer[s.story.roster]}要帮她对一下两厅的时间吗？\n${odds(s, false)}`;
+        return `${answer[s.story.roster]}要帮她对一下两张班表吗？\n${odds(s, false)}`;
       },
       option('skip', '让她按原来的班次排', 'boxes'),
       option('roll', '现在交涉 · D16', 'shiftResult', negotiate(false)),
@@ -231,7 +231,7 @@
       '各问一句',
       '陆小满',
       (s) =>
-        `「我去天幕做玩法。可我愿意去，跟别人该不该去是两回事。」邱工只肯留港湾周末那一晚。\n${odds(s, true)}`,
+        `「我进城做新玩法。可我愿意去，跟别人该不该去是两回事。」邱工只肯留港湾周末那一晚。\n${odds(s, true)}`,
       option('roll', '带着两人的答复交涉 · 双骰', 'shiftResult', negotiate(true)),
       option('skip', '把答复留给阿绮', 'boxes'),
     ),
@@ -242,8 +242,8 @@
         const r = s.story.check;
         const roll = r.dice.length === 1 ? r.dice[0] : `取高（${r.dice.join('、')}）`;
         const response = r.passed
-          ? '「说定了，周末留港湾，天幕开场另排一晚。我不用跑两头了。」'
-          : '「我先圈出港湾这晚。天幕那边，明天我再回你。陪练桌照开。」';
+          ? '「说定了，周末留港湾，开场另排一晚。我不用跑两头了。」'
+          : '「我先圈出港湾这晚。城里那场，明天我再回你。陪练桌照开。」';
         return `D16 ${roll} + 交涉 ${r.bonus} = ${r.total}，${r.passed ? '通过' : '未通过'}。\n${response}`;
       },
       go('把班表还给她', 'boxes'),
@@ -307,7 +307,7 @@
         } else {
           line = '「我想用，得先问你。行不行？」等对面点了头，范叔才借了一点。';
         }
-        return `${line}\n散场他把缺角点片塞给你：「带去天幕。那里灯亮，看得清我缺哪个角。等我有力气再去拿。」`;
+        return `${line}\n散场他把缺角点片塞给你：「带去城里。那里灯亮，看得清我缺哪个角。等我有力气再去拿。」`;
       },
       go('翻过来，收好缺角点片', 'program', (s) => keep(s, tokens.chip)),
     ),
@@ -327,7 +327,7 @@
     ticket: talk(
       '下一手，由你先挑',
       '阿绮',
-      `「港湾${B.unlocks.skyPortHands}手，两手陪练，都齐了。」阿绮把双面座牌的窗面交给你。陈遇已经带着灯面去了城里。\n「天幕三手桌备好了。陈遇在，第一手空着。想去的时候再去。」`,
+      `「这回，名字得你自己填。」阿绮把双面座牌的窗面交给你。陈遇已经带着灯面去了城里。\n「天幕三手桌备好了。陈遇在，第一手空着。想去的时候再去。」`,
       go('接过双面座牌 · 开放天幕', 'sky', (s) => {
         keep(s, tokens.seat);
         s.story.unlocked = true;
@@ -764,14 +764,28 @@
   const reply = talk(
     '阿绮的回信',
     '阿绮',
-    '「两边都回话了。周末那晚留港湾，天幕另排。两张桌都有人接，不用谁赶两头了。」',
+    '「两边都回话了。周末那晚留港湾，城里另排。两张桌都有人接，不用谁赶两头了。」',
     go('收起班表', null, (s) => {
       s.story.replyDay = 0;
     }),
   );
 
+  // 新班表从第三天起才出现。旧档不退节点、不重放决策，也不能卡住已付费的牌局。
+  const early = ['first', 'again', 'fog', 'river', 'white', 'oldHand'];
+  function beforeSchedule(s) {
+    return s.day < 3 && !s.story.unlocked && !early.includes(s.story.node);
+  }
+
   function waiting(s) {
     const t = s.story;
+    if (beforeSchedule(s)) {
+      if (s.day === 1) return '收摊时，听听邱工的嘱托';
+      if (s.econ?.active?.kind === 'ferry') return '委托簿 · 接着照看靠窗桌';
+      if (window.Econ?.ferryReady?.(s)) return '委托簿 · 邱工托你照看靠窗桌';
+      return s.port < 5 ? `港湾常规 ${s.port}/5` : '明天回港湾看看';
+    }
+    // 只有 ticket.go 交牌后才能展示赴约；旧存档里的厅名或节点本身不算门票。
+    if (!port[t.node] && (!sky[t.node] || !t.unlocked)) return '回港湾，看看靠窗桌';
     const hall = port[t.node] ? '港湾' : '天幕';
     if (s.hall !== hall) return hall === '港湾' ? '回港湾，看看靠窗桌' : '带双面座牌去天幕赴约';
     switch (t.node) {
@@ -782,8 +796,8 @@
         if (s.port < 3) return `港湾常规 ${s.port}/3 · 等末班船`;
         break;
       case 'closing':
-        if (s.port < 5) return `港湾常规 ${s.port}/5 · 留意新班表`;
-        if (s.day <= t.firstDay) return '下个营业日回港湾看新班表';
+        if (s.port < 5) return `港湾常规 ${s.port}/5`;
+        if (s.day <= t.firstDay) return '明天回港湾看看';
         break;
       case 'program':
         if (s.port < 7) return `陆小满在试开场牌型 · 港湾常规 ${s.port}/7`;
@@ -792,8 +806,8 @@
         if (s.port < 9) return `等陈遇带回节目单 · 港湾常规 ${s.port}/9`;
         break;
       case 'ticket':
-        if (s.port < B.unlocks.skyPortHands)
-          return `阿绮在备双面座牌 · 港湾常规 ${s.port}/${B.unlocks.skyPortHands}`;
+        if (!Number.isFinite(s.port) || s.port < B.unlocks.skyPortHands)
+          return '在港湾打常规牌，等阿绮回来';
         break;
       case 'sky':
         if (t.stroll && s.regular <= t.stroll.regular && s.day <= t.stroll.day)
@@ -806,8 +820,17 @@
   function current(s) {
     const t = s.story;
     if (t.ended) return null;
-    if (t.replyDay && s.day >= t.replyDay) return reply;
+    // 旧档已入座的牌局先结算；回信留在队列里，不能替掉桌上的那一手。
     if (t.node === 'fan' && s.match?.kind === 'fan') return legacyFan;
+    if (t.node === 'practice' && s.match?.kind === 'practice') return port.practice;
+    if (beforeSchedule(s)) return null;
+    if (
+      t.replyDay &&
+      s.day >= t.replyDay &&
+      !early.includes(t.node) &&
+      !['closing', 'bench', 'roster'].includes(t.node)
+    )
+      return reply;
     if (
       s.hall === '港湾' &&
       (t.node === 'program' || t.node === 'ticket') &&
@@ -867,6 +890,7 @@
 
   function objective(s) {
     if (s.story.ended) {
+      if (!s.story.unlocked) return '回港湾，看看靠窗桌';
       const pact = s.story.tablePact;
       return `主线已完成 · 下次约在${s.story.rematch}${pact ? ` · ${pact.name}` : ''}`;
     }

@@ -2,6 +2,17 @@
 (function (window) {
   'use strict';
   const Balance = {
+    // 仅用于正式常规基础桌。参数是行为概率/跟注容差，不是目标胜率。
+    opponents: {
+      earlyDays: 3,
+      early: { stand16: 0.82, misdirect: 0.08, caution: 0.036 },
+      later: { stand16: 0.56, misdirect: 0.18, caution: 0.022 },
+      hints: {
+        bj: '庄家硬 16 可能停牌，其余不足 17 必补，软 17 停牌。',
+        bac: '普通客多半说出自己的判断，也可能反着说。口风不代表暗牌。',
+        tx: '普通客面对小注，边缘牌也可能弃牌。合法诈唬不能叫穿。',
+      },
+    },
     energy: {
       daily: 10,
       regular: 1,

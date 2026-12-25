@@ -105,7 +105,7 @@ function finish(api, s, kind, games, results) {
   Object.assign(s, clone(s));
 }
 
-test('港湾 1、3、5 手与初见次日；7 手复盘和节目单、9 手留空、10 手领牌', () => {
+test('港湾 1、3、5 手、第三天起且晚于初见日；7 手复盘和节目单、9 手留空、10 手领牌', () => {
   const api = load(),
     s = fresh(api);
   assert.equal(read(api, s), null);
@@ -122,9 +122,13 @@ test('港湾 1、3、5 手与初见次日；7 手复盘和节目单、9 手留�
   assert.equal(read(api, s), null);
   s.regular = s.port = 5;
   assert.equal(read(api, s), null);
-  assert.match(api.objective(s), /营业日/);
+  assert.match(api.objective(s), /邱工/);
   assert.equal(s.story.known, false);
   s.day++;
+  assert.equal(read(api, s), null);
+  assert.equal(api.choose(s, 'closing.go'), false);
+  s.day++;
+  assert.match(read(api, s).body, /天幕牌厅/);
   until(api, s, 'practice');
   assert.equal(s.story.known, true);
   assert.equal(s.affinity.陈遇, 30);
@@ -155,7 +159,8 @@ test('港湾 1、3、5 手与初见次日；7 手复盘和节目单、9 手留�
   assert.equal(read(api, s).person, '陈遇');
   select(api, s, 'blank.go');
   assert.equal(read(api, s), null);
-  assert.match(api.objective(s), /阿绮.*9\/10/);
+  assert.match(api.objective(s), /阿绮/);
+  assert.doesNotMatch(api.objective(s), /天幕|座牌|10/);
   assert.equal(api.choose(s, 'ticket.go'), false);
   assert.equal(s.story.unlocked, false);
   s.port = 10;
@@ -275,7 +280,7 @@ test('对话图逐选项遍历：每条路径有出口且没有失效选项', ()
     const key = t.node + ':' + t.items.includes('折角手记');
     if (seen.has(key)) continue;
     seen.add(key);
-    if (t.node === 'closing') s.day++;
+    if (t.node === 'closing') s.day = 3;
     if (t.unlocked) s.hall = '天幕';
     const event = read(api, s);
     assert.ok(event, key);
@@ -319,6 +324,7 @@ test('三种开场牌型都强制经过一次可操作核对，并把约桌习�
   const api = load();
   for (const game of ['bj', 'bac', 'tx']) {
     const s = fresh(api);
+    s.story.unlocked = true;
     s.story.node = 'final';
     s.hall = '天幕';
     const others = ['bj', 'bac', 'tx'].filter((g) => g !== game);
@@ -382,6 +388,7 @@ test('赢输和都能完成赴约，且已定规矩会进入记分、结尾目�
     [1, 0, -1],
   ]) {
     const s = fresh(api);
+    s.story.unlocked = true;
     s.story.node = 'final';
     s.hall = '天幕';
     const match = { kind: 'final', npc: '陈遇', games: ['tx', 'bj', 'bac'], results: [results[0]] };
@@ -429,6 +436,7 @@ for (const [id, result, memory] of [
       history: [],
       match: null,
     });
+    s.day = 3;
     s.story.node = 'fan';
     s.story.practiceGames = ['tx', 'bj'];
     const { story, ...outside } = clone(s);
@@ -464,6 +472,7 @@ test('旧档缺少范叔字段：可收点片、领座牌，不编造玩家的�
     s = fresh(api);
   for (const key of ['fanConsent', 'fanResult', 'progressMarks', 'midbeatSeen'])
     delete s.story[key];
+  s.day = 3;
   s.story.node = 'chip';
   s.port = s.regular = 10;
   assert.match(read(api, s).body, /等对面点了头/);
@@ -495,8 +504,11 @@ test('旧档已经入座范叔短局：保留三种回应和真实输赢，不�
     s.match = null;
     assert.deepEqual(clone(s.story.fanResult), { game: 'tx', delta: result, consent: choice });
     assert.equal(s.story.node, 'chip');
+    assert.equal(read(api, s), null);
+    s.day = 3;
     assert.match(read(api, s).body, text);
     s.hall = '天幕';
+    s.story.unlocked = true;
     s.story.node = 'ready';
     assert.doesNotMatch(read(api, s).body, /十八改成十九|十八原样/);
   }
@@ -505,6 +517,7 @@ test('旧档已经入座范叔短局：保留三种回应和真实输赢，不�
 test('旧档已到 ticket：七手复盘不回退，过期复盘按钮不能代领座牌', () => {
   const api = load(),
     s = fresh(api);
+  s.day = 3;
   s.story.node = 'ticket';
   s.port = s.regular = 7;
   api.markProgress(s, '第一次识破手法');

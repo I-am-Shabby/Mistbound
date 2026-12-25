@@ -29,8 +29,9 @@ test('HUD 筹码点击始终打开筹码盒', () => {
 });
 test('陈遇 checkpoint 与 show 都在牌桌 UI 并通过 Game.respond', () => {
   const a = read('src/ui/app.js');
-  assert.match(a, /audit\.choices\.map\(\(?c\)?\s*=>\s*btn\('audit:'/);
-  assert.match(a, /btn\('show:'/);
+  assert.match(a, /Dialogue\.checkpoint\(s\)/);
+  assert.match(a, /Dialogue\.mount\(panel,\s*ev,\s*s\)/);
+  assert.match(read('src/ui/dialogue.js'), /action: 'show'/);
   assert.match(a, /Game\.respond\(s,\s*a,\s*v\)/);
 });
 test('普通 NPC 使用 deterministic npcSeed，特殊 NPC 保留专属立绘', () => {
@@ -64,5 +65,5 @@ test('桌卡与手后反馈展示风险、规则和真实净变化', () => {
     '实际净变化',
   ])
     assert.ok(a.includes(x), x);
-  assert.match(a, /desc\[t\.npc\]/);
+  assert.match(a, /Game\.publicAbility\(t\)/);
 });
