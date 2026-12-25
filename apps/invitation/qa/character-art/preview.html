@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #08101d;
+        color: #ead8b4;
+        font-family: system-ui, sans-serif;
+      }
+      .wrap {
+        padding: 28px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+      }
+      .card {
+        height: 395px;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #7e6544;
+        background: radial-gradient(circle at 50% 20%, #24364f, #0b1220 58%, #070b13);
+        border-radius: 10px;
+      }
+      .card img {
+        display: block;
+        height: 88%;
+        width: 100%;
+        object-fit: contain;
+        object-position: center bottom;
+        position: absolute;
+        bottom: 0;
+      }
+      .name {
+        position: absolute;
+        left: 14px;
+        top: 12px;
+        z-index: 2;
+        font-size: 16px;
+      }
+      .meta {
+        position: absolute;
+        left: 14px;
+        top: 34px;
+        z-index: 2;
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      .random {
+        margin-top: 28px;
+      }
+      .small .card {
+        height: 395px;
+      }
+      .small .name {
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>特殊 NPC 立绘 QA</h1>
+      <div id="special" class="grid"></div>
+      <h1 class="random">普通 NPC 随机组合 QA</h1>
+      <div id="random" class="grid small"></div>
+    </div>
+    <script src="../../src/art/npc-art.js"></script>
+    <script>
+      const names = [...NPCArt.special];
+      const special = document.querySelector('#special');
+      special.innerHTML = names
+        .map(
+          (n) =>
+            `<div class="card"><span class="name">${n}</span><img src="../../assets/portraits/${n}.svg"></div>`,
+        )
+        .join('');
+      const random = document.querySelector('#random');
+      random.innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const seed = '普通牌客-' + String(i + 1).padStart(2, '0'),
+          p = NPCArt.profile(seed);
+        return `<div class="card"><span class="name">${seed}</span><span class="meta">${p.age} · ${p.body} · ${p.hair} · ${p.accessory}</span><img src="${NPCArt.dataUri(seed)}"></div>`;
+      }).join('');
+    </script>
+  </body>
+</html>

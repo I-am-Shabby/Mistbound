@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 500" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="brass"><stop stop-color="#98522c"/><stop offset=".09" stop-color="#ffcb83"/><stop offset=".26" stop-color="#ad6037"/><stop offset=".44" stop-color="#ffcd85"/><stop offset=".66" stop-color="#fff5cf"/><stop offset=".8" stop-color="#d48247"/><stop offset=".92" stop-color="#ffe6a2"/><stop offset="1" stop-color="#a96040"/></linearGradient>
+ <linearGradient id="wood"><stop stop-color="#281828"/><stop offset=".17" stop-color="#6e3c35"/><stop offset=".38" stop-color="#522733"/><stop offset=".68" stop-color="#bc6943"/><stop offset="1" stop-color="#3e222c"/></linearGradient>
+ <linearGradient id="leather" x2="0" y2="1"><stop stop-color="#643845"/><stop offset=".28" stop-color="#392238"/><stop offset=".9" stop-color="#101324"/></linearGradient>
+ <radialGradient id="felt" cy="0" r="92%"><stop stop-color="#297475"/><stop offset=".23" stop-color="#205d60"/><stop offset=".51" stop-color="#103c49"/><stop offset=".8" stop-color="#0a2434"/><stop offset="1" stop-color="#081523"/></radialGradient>
+ <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#081927" stop-opacity="0"/><stop offset=".65" stop-color="#041121" stop-opacity=".12"/><stop offset="1" stop-color="#060e1e" stop-opacity=".87"/></linearGradient>
+ <pattern id="nap" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0l5 5M-3 2l5 5M2-3l5 5" stroke="#a3ddbc" opacity=".07" stroke-width=".9"/><path d="M-1 5l6-6" stroke="#000919" stroke-opacity=".1"/></pattern>
+ <path id="cloth" d="M-4 216 Q800 -100 1604 216V510H-4Z"/>
+ <g id="gem" fill="url(#brass)"><path d="M-32 0l19-2 5 2-5 2zm64 0L13 2 8 0l5-2zM-8 0L0-5 8 0 0 5Z"/></g>
+ <g id="end"><path d="M0 393Q296 260 589 292Q642 298 676 322L613 322Q299 294 0 436" fill="none" stroke="#b59a67" stroke-width="1.6"/><path d="M0 404Q417 232 652 315Q266 286 0 426" fill="#bf9a58" opacity=".36"/><path d="M0 451Q327 290 663 336L582 406H622L691 335" stroke="#f1bf81" fill="none"/></g>
+</defs>
+<path d="M-5 160Q800 -146 1605 160V520H-5Z" fill="#110e1c" stroke="#281725" stroke-width="6"/>
+<path d="M-5 156Q800 -150 1605 156V520H-5Z" fill="url(#wood)" stroke="url(#brass)" stroke-width="3"/>
+<path d="M-5 171Q800 -140 1605 171V520H-5Z" fill="url(#leather)" stroke="#1a1021" stroke-width="4"/>
+<g fill="none">
+ <path d="M-5 173Q800 -138 1605 173" stroke="url(#brass)" stroke-width="2"/>
+ <path d="M-5 180Q800 -131 1605 180" stroke="#edb693" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>
+ <path d="M-5 192Q800 -121 1605 192" stroke="#110f1c" stroke-width="12" opacity=".42"/>
+ <path d="M-5 200Q800 -114 1605 200" stroke="url(#brass)" stroke-width="5"/>
+ <path d="M-5 210Q800 -104 1605 210" stroke="url(#wood)" stroke-width="14"/>
+</g>
+<use href="#cloth" fill="url(#felt)" stroke="#0c0f20" stroke-width="5"/><use href="#cloth" fill="url(#nap)"/>
+<g fill="none" stroke="url(#brass)"><path d="M-5 216Q800 -103 1605 216" stroke-width="2"/><path d="M-5 233Q800 -88 1605 233" stroke-width="2" opacity=".62"/><path d="M-5 239Q800 -82 1605 239" opacity=".45"/></g>
+<use href="#gem" transform="translate(800 30)"/><use href="#gem" transform="translate(411 67) rotate(-11)"/><use href="#gem" transform="translate(1189 67) rotate(11)"/>
+<g opacity=".47"><use href="#end"/><use href="#end" transform="translate(1600 0)scale(-1 1)"/><ellipse cx="800" cy="318" rx="118" ry="51" stroke="#eaca9a" fill="none"/><ellipse cx="800" cy="318" rx="109" ry="46" stroke="#eaca9a" stroke-width="3" fill="none"/><path d="M716 316h168m-160 9q9-5 25 0t26 0t26 0t26 0t26 0t25 0m-131 8q12-4 26 0t26 0t26 0t26 0m-91-17a40 21 0 1 1 80 0m-40-34v9m-32-6 8 7m-35 1 14 6m-27 5 24 4m81-23-8 7m35 1-14 6m27 5-24 4" fill="none" stroke="#e6b96a" stroke-width="3"/></g>
+<use href="#cloth" fill="url(#shade)"/>
+</svg>

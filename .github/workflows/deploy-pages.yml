@@ -38,6 +38,12 @@ jobs:
       - name: Build game
         run: pnpm --filter @open-indie/game build
 
+      - name: Verify and stage the standalone invitation game
+        run: |
+          pnpm --filter @open-indie/invitation verify
+          mkdir -p apps/game/dist/invitation
+          cp apps/invitation/dist/index.html apps/game/dist/invitation/index.html
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
 

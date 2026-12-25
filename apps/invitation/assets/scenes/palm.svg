@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="440" viewBox="0 0 280 440" fill="none">
+<defs>
+ <radialGradient id="glow" cx="50%" cy="34%" r="62%"><stop stop-color="#ffc764" stop-opacity=".56"/><stop offset=".35" stop-color="#dc833f" stop-opacity=".22"/><stop offset="1" stop-color="#a3432d" stop-opacity="0"/></radialGradient>
+ <linearGradient id="pot" x2=".2" y2="1"><stop stop-color="#3f344a"/><stop offset=".22" stop-color="#17192f"/><stop offset=".64" stop-color="#080e23"/><stop offset="1" stop-color="#321d2e"/></linearGradient>
+ <linearGradient id="brass" x2="1"><stop stop-color="#633326"/><stop offset=".1" stop-color="#db8437"/><stop offset=".22" stop-color="#ffe28b"/><stop offset=".34" stop-color="#b96030"/><stop offset=".55" stop-color="#fff1ad"/><stop offset=".7" stop-color="#cf7b38"/><stop offset=".9" stop-color="#743727"/><stop offset="1" stop-color="#e7a349"/></linearGradient>
+ <linearGradient id="leafA" x2=".28" y2="1"><stop stop-color="#ffb84d"/><stop offset=".12" stop-color="#5db89b"/><stop offset=".4" stop-color="#218779"/><stop offset=".72" stop-color="#0d4a57"/><stop offset="1" stop-color="#081b35"/></linearGradient>
+ <linearGradient id="leafB" x2=".15" y2="1"><stop stop-color="#e7a048"/><stop offset=".15" stop-color="#52ad8f"/><stop offset=".54" stop-color="#12636a"/><stop offset="1" stop-color="#070f28"/></linearGradient>
+ <linearGradient id="leafC" x2=".3" y2="1"><stop stop-color="#6dc3a3"/><stop offset=".35" stop-color="#167678"/><stop offset=".7" stop-color="#0d3d50"/><stop offset="1" stop-color="#080d20"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="14"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<!-- warm backlight, kept within the transparent silhouette -->
+<ellipse cx="140" cy="151" rx="118" ry="137" fill="url(#glow)" opacity=".6" filter="url(#blur)"/>
+<!-- fine brass stems behind the foliage -->
+<g stroke="url(#brass)" stroke-linecap="round" fill="none">
+ <path d="M140 346C137 289 143 233 140 175C137 112 140 57 139 18" stroke-width="3"/>
+ <path d="M139 253C109 201 74 160 25 126M141 275C181 218 226 176 260 131M138 225C102 170 64 112 51 54M143 211C177 152 205 91 214 38M139 188C133 118 106 73 93 29" stroke-width="2" opacity=".88"/>
+</g>
+<!-- broad, airy palm fronds -->
+<g stroke="#092235" stroke-width="1.35" stroke-linejoin="round">
+ <path fill="url(#leafA)" d="M140 176C126 112 102 64 69 23C55 7 43 1 32 0C34 15 44 31 59 45C89 73 113 112 140 176Z"/>
+ <path fill="url(#leafB)" d="M142 179C145 110 158 57 183 20C193 6 205 1 218 1C216 19 205 38 190 55C169 79 153 122 142 179Z"/>
+ <path fill="url(#leafC)" d="M136 177C104 120 63 95 20 85C5 81 0 73 0 60C21 57 45 66 64 78C95 98 116 131 136 177Z"/>
+ <path fill="url(#leafA)" d="M144 179C180 121 217 92 257 82C270 79 278 83 280 94C263 105 239 110 217 128C186 151 164 170 144 179Z"/>
+ <path fill="url(#leafB)" d="M139 173C106 113 101 67 113 28C118 11 128 3 140 0C147 19 146 42 142 61C136 95 137 137 139 173Z"/>
+ <path fill="url(#leafC)" d="M138 182C91 144 52 137 15 141C3 142 -1 136 0 124C25 112 54 115 77 124C103 134 124 159 138 182Z"/>
+ <path fill="url(#leafA)" d="M144 183C185 146 229 140 267 148C278 151 281 158 277 168C253 177 226 170 201 169C178 168 157 177 144 183Z"/>
+ <path fill="url(#leafB)" d="M137 184C91 164 51 168 24 189C13 198 4 197 0 189C10 167 34 153 60 150C94 146 118 164 137 184Z"/>
+ <path fill="url(#leafC)" d="M145 185C185 168 229 180 253 204C263 214 262 222 254 228C232 223 215 203 194 198C173 193 156 190 145 185Z"/>
+ <path fill="url(#leafB)" d="M139 188C102 177 72 190 52 220C44 232 36 234 28 227C31 204 50 183 76 177C101 171 124 179 139 188Z"/>
+</g>
+<!-- sunset-lit ribbing and turquoise leaf detail -->
+<g fill="none" stroke-linecap="round">
+ <path d="M140 176C119 111 86 54 35 8M142 178C157 103 184 44 212 8M137 177C88 111 38 76 7 66M145 180C198 122 241 98 274 91M139 174C138 93 136 39 138 5" stroke="#ffca67" stroke-width="2.2" opacity=".88"/>
+ <path d="M133 145L116 128M128 131L111 112M121 115L105 94M156 137L170 116M161 120L177 96M168 102L184 76M111 142L86 128M102 132L75 118M98 119L70 103M166 151L195 136M180 141L212 125M190 127L224 111" stroke="#4fc1a1" stroke-width="1.4" opacity=".8"/>
+ <path d="M131 99L117 83M151 92L165 70M115 166L92 157M162 165L190 158M104 190L75 187M174 185L203 190" stroke="#ffd37a" stroke-width="1.2" opacity=".72"/>
+</g>
+<!-- dark blue overlap gives the foliage depth -->
+<path d="M137 185C112 211 103 242 111 276C118 304 130 325 140 347C147 315 152 285 150 250C149 221 144 198 137 185Z" fill="#07172e" opacity=".88"/>
+<path d="M138 184C135 240 137 295 140 347" stroke="#d58b42" stroke-width="1.5" opacity=".75"/>
+<!-- pot with brass collar and ornament -->
+<ellipse cx="140" cy="347" rx="67" ry="14" fill="#050916" opacity=".55"/>
+<path d="M78 338C91 331 189 331 202 338L190 421C163 433 117 433 90 421Z" fill="url(#pot)" stroke="#050917" stroke-width="4"/>
+<path d="M76 337C90 329 190 329 204 337L201 354C180 362 100 362 79 354Z" fill="url(#brass)" stroke="#2c1b28" stroke-width="2"/>
+<path d="M82 345C110 353 169 353 198 345" stroke="#fff0a3" stroke-width="2" opacity=".75"/>
+<path d="M91 414C119 423 161 423 189 414" stroke="#c36a36" stroke-width="2" opacity=".75"/>
+<path d="M96 370C109 377 171 377 184 370L181 396C164 403 116 403 99 396Z" fill="#10172b" stroke="#5b3c48" stroke-width="1.5"/>
+<path d="M121 382Q140 365 159 382Q140 399 121 382Z" fill="none" stroke="url(#brass)" stroke-width="2.4"/>
+<circle cx="140" cy="382" r="5" fill="#f2b652" stroke="#6d382d" stroke-width="2"/>
+<path d="M110 420Q140 430 170 420" stroke="#f0a34d" stroke-width="1.2" opacity=".68"/>
+</svg>

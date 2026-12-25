@@ -61,6 +61,8 @@ importers:
         specifier: 8.4.4
         version: 8.4.4(@types/node@26.6.12)
 
+  apps/invitation: {}
+
   packages/contracts: {}
 
   packages/feature-dash:
