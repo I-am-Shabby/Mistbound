@@ -10,10 +10,18 @@
     page = 0,
     noticeTimer,
     unavailable = false,
-    recoveryNotice = '';
+    recoveryNotice = '',
+    fresh = true,
+    bookmark,
+    leaf = 0,
+    note = 0,
+    returnTo = '',
+    bondReply = '',
+    activeRule = 'bj';
   try {
     const loaded = Save.load(localStorage, key, Game.init);
     s = loaded.state;
+    fresh = loaded.status.source === 'new' || s.prologuePending === true;
     if (loaded.status.recovered) recoveryNotice = loaded.status.reason || '上次操作未完整保存';
   } catch {
     s = Game.init();
@@ -64,11 +72,10 @@
     `<svg class="ico ${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shapes[n]}"/></svg>`;
   const btn = (id, label, cls = '', off = false) =>
     `<button data-act="${id}" class="${cls}" ${off ? 'disabled' : ''}>${label}</button>`;
-  const newSeatedCast = (fresh) =>
-    SeatedArt.create(
-      SeatedArt.castSeed(fresh),
-      typeof seatedPortraits === 'undefined' ? null : seatedPortraits,
-    );
+  function newSeatedCast(fresh) {
+    if (fresh || !s.castSeed) s.castSeed = SeatedArt.castSeed(fresh);
+    return SeatedArt.create(s.castSeed, globalThis.seatedPortraits);
+  }
   let seatedCast = newSeatedCast(false);
   function portrait(n, seed = '', pose = 'seated') {
     const special = NPCArt.special.has(n);
@@ -91,12 +98,17 @@
     menu: '游戏选项',
     day: '今天就到这里？',
     hall: '换一家牌厅',
-    reset: '重新开始？',
+    reset: '开始新游戏？',
+    store: '保存进度',
+    loadbook: '加载存档',
+    overwrite: '覆盖这枚书签？',
+    resume: '回到这一天？',
+    recap: '回想这一手',
     table: '入座',
     log: '本手记录',
   };
   const rules = {
-    bj: '要牌或停牌，尽量接近 21。A 计 1 或 11，人头牌计 10。爆点立即输；荷官补到 17 或以上。同点打和。',
+    bj: '要牌或停牌，尽量接近 21。A 计 1 或 11，人头牌计 10。爆点立即输；通常补到 17。普通客在硬 16（没有按 11 计算的 A）也可能停牌。同点打和。',
     bac: '先看明牌，选庄或闲。点数只取个位，A 计 1，10 和人头牌计 0。双方各自判断，起手不超过 5 就补一张。大的一侧赢。',
     tx: '双方各付 1 枚底注。翻前、翻牌、转牌和河牌分轮下注。弃牌损失已跟的筹码；摊牌时，七张取最强五张，同牌力平分。',
   };
@@ -114,13 +126,13 @@
     bond: '约练',
     trial: '试打',
   };
-  const desc = {
-    叶岚: '停牌后借 1 点，最多到 21。',
-    季禾: '首次补牌后，有机会用下一张替换。',
-    梁祺: '选择一侧交换明暗牌，留心原来的窗口。',
-    程夏: '她能先看一侧暗牌，给出的建议未必可信。',
-    周岑: '翻牌前后留心他主动亮出的牌。',
-    陈遇: '留意他用下注节奏传递的假信号。',
+  const promises = {
+    借一点: '我停牌以后还能借一点。最多到二十一，先说好了。',
+    留个退路: '头一张补牌不合心意，我会换一张。换过就认。',
+    一侧复看: '我能看一边的暗牌。至于我怎么报，你自己拿主意。',
+    挪一扇窗: '我能让一边的明暗牌换个位置。点数照旧。',
+    先亮后问: '翻牌时，我可以亮一张底牌给你看。',
+    反拍: '要是我突然换了下注的节奏，你还敢跟吗？',
   };
   function notify(text) {
     if (!text) return;
@@ -135,8 +147,12 @@
   const narrow = matchMedia('(max-aspect-ratio: 10/11), (max-width: 620px)');
   const seatCount = () => (narrow.matches ? 2 : 4);
   function header() {
+    const mark = `<span class="crest">${icon('brand')}</span><span><small>第 ${s.day} 天\u3000/\u3000${s.hall === '天幕' ? 'SKYLINE' : 'HARBOR'}</small><h1>${s.hall}牌厅 ${s.story.unlocked ? icon('switch') : ''}</h1></span>`;
+    const place = s.story.unlocked
+      ? btn('hall', mark, 'bare place')
+      : `<div class="place">${mark}</div>`;
     return `<header>
- <div class="location">${s.match ? `<div class="logo">${icon('brand')}${s.hall}牌厅</div>` : `${btn('hall', `<span class="crest">${icon('brand')}</span><span><small>第 ${s.day} 天\u3000/\u3000${s.hall === '天幕' ? 'SKYLINE' : 'HARBOR'}</small><h1>${s.hall}牌厅 ${icon('switch')}</h1></span>`, 'bare place')}<div class="objective">${icon('flag')}${Story.objective(s)}</div>`}</div>
+ <div class="location">${s.match ? `<div class="logo">${icon('brand')}${s.hall}牌厅</div>` : `${place}<div class="objective">${icon('flag')}${Story.objective(s)}</div>`}</div>
  <div class="hud">${btn('wallet', icon('chip') + s.chips, 'bare wallet')}<span class="energy">${icon('bolt')}${s.energy}<small>/${Balance.energy.daily}</small></span>${btn('menu', icon('menu') + '<span class="sr">游戏选项</span>', 'bare')}</div></header>`;
   }
   const surface = () =>
@@ -169,13 +185,15 @@
               : t.variant === 'advanced'
                 ? '高级变体'
                 : '基础牌桌';
-        const label = { practice: '两手陪练', final: '三手约战', first: game }[t.kind] || t.title;
+        const label =
+          { practice: '两手陪练', final: '三手约战', first: game }[t.kind] ||
+          Game.publicAbility(t).title;
         const tag = t.variant === 'advanced' ? '变体' : t.kind === 'standard' ? '' : labels[t.kind];
         const suit = t.choose ? '♠' : t.game === 'bac' ? '♦' : t.game === 'tx' ? '♣' : '♥';
         return btn(
           'seat:' + seat,
           `<span class="art">${portrait(t.npc, t.npcSeed)}</span>${harbor ? '<span class="furniture" aria-hidden="true"></span>' : ''}
-  <span class="info"><span class="name">${t.npc}${tag ? `<i>${tag}</i>` : ''}</span><b><span>${suit}</span>${label}</b><span class="meta">${icon('bolt')}${t.cost}\u3000${paid ? icon('chip') + min + ' 起' : '练习'}</span><span class="tablefacts">${paid ? '正式 · 最大亏 ' + max : '练习 · 不动本金'} · ${technique}${desc[t.npc] ? ` · ${desc[t.npc]}` : ''}</span></span>`,
+  <span class="info"><span class="name">${t.npc}${tag ? `<i>${tag}</i>` : ''}</span><b><span>${suit}</span>${label}</b><span class="meta">${icon('bolt')}${t.cost}\u3000${paid ? icon('chip') + min + ' 起' : '练习'}</span><span class="tablefacts">${paid ? '正式 · 最大亏 ' + max : '练习 · 不动本金'} · ${technique}${Game.publicAbility(t).move ? ' · ' + Game.publicAbility(t).move : ''}</span></span>`,
           'seat ' + (t.kind === 'standard' ? t.game : 'guest'),
         );
       })
@@ -193,13 +211,13 @@
        k,
        icon(k) +
          n +
-         (k === 'jobs' && (s.econ.urgent || s.econ.recovery || s.econ.active)
-           ? '<i class="dot"></i>'
+         (k === 'jobs'
+           ? `<i class="job-seal">${s.econ.recovery ? '回本' : s.econ.active ? '继续' : Econ.ferryReady(s) ? '赴托' : s.econ.urgent ? '急' : s.jobsSeen !== s.day ? '新' : ''}</i>`
            : ''),
        'bare',
      ),
    )
-   .join('')}</nav>${btn('day', icon('sun') + '结束营业', 'bare end')}</footer></section>`;
+   .join('')}</nav>${btn('day', icon('sun') + '结束一天', 'bare end')}</footer></section>`;
   }
   function card(c) {
     if (c === '?') return '<div class="poker back"><span>✧</span></div>';
@@ -246,15 +264,8 @@
     const m = s.match,
       idx = m.results.length - (m.settled ? 1 : 0),
       game = m.games[idx];
-    if (!m.hand) {
-      const fan = Story.fanCheckpoint?.(s, m);
-      if (fan)
-        return `<div class="interlude fan-consent"><div class="kicker">${fan.title}</div><h2>这点要不要借？</h2><p>${fan.body}</p><div class="row">${fan.choices.map((c, i) => btn('fan:' + c.id, c.label, i === 2 ? 'primary' : '')).join('')}</div></div>`;
-      const audit = Story.checkpoint(s, m);
-      if (audit)
-        return `<div class="interlude"><div class="kicker">${audit.title}</div><h2>这一格谁来填？</h2><p>${audit.body}</p><p>${audit.record}</p><div class="row">${audit.choices.map((c) => btn('audit:' + c.id, c.label)).join('')}</div></div>`;
-      return `<div class="interlude"><div class="kicker">第三手 · 开场之前</div><h2>节目点片留给谁？</h2><p>${m.review || ''}陈遇把节目点片推过来：「要给台下一个痛快结局吗？」</p><p>陆小满会先向观众说明。节目分单列，双方确认后使用，不改实分。</p><div class="row">${['收回', '自己', '陈遇'].map((x, i) => btn('show:' + x, ['收回点片', '说明后给自己一分', '说明后给陈遇一分'][i], i ? '' : 'primary')).join('')}</div></div>`;
-    }
+    if (!m.hand)
+      return `<section class="play"><div class="parlor" aria-hidden="true"></div>${surface()}</section>`;
     const v = Cards.view(m.hand),
       done = v.done,
       last = m.results.length === m.count;
@@ -263,12 +274,12 @@
       r && m.paid
         ? `<div class="settlement ${r.outcome}"><span>本手投入 <b>${r.invested}</b></span><span>返还/派奖 <b>${r.returned}</b></span>${r.refund ? `<span>未跟注退款 <b>${r.refund}</b></span>` : ''}<span>实际净变化 <b>${sign(r.net)}</b></span></div>`
         : '';
-    return `<section class="play"><div class="dealer">${portrait(m.npc, m.npcSeed)}</div>${surface()}
+    return `<section class="play"><div class="parlor" aria-hidden="true"></div><div class="dealer">${portrait(m.npc, m.npcSeed)}</div>${surface()}
  <div class="matchInfo"><h2>${m.npc}<span> · </span><b>${Game.games[game]}</b></h2><small>${labels[m.kind]}\u3000${idx + 1} / ${m.count} 手<span>\u3000</span><b>${m.paid ? '上限 ' + (m.hand.cap || m.stake) + ' 枚' : '练习筹码'}</b></small></div><div class="extras">${btn('log', icon('journal') + '记录', 'bare')}${btn('rules', icon('help') + '规则', 'bare')}</div>
  <div class="felt ${game}">${zone(v.topLabel, v.top)}${v.board?.length ? zone(v.boardLabel, v.board, 'community') : ''}${zone(v.bottomLabel, v.bottom)}<div class="wager"><div>${m.paid ? m.hand.cap || m.stake : '白'}</div>${m.paid ? (game === 'tx' ? '投入上限' : '本手筹码') : '练习筹码'}</div></div>
  <div class="console"><div class="feedback">${done ? `<strong class="${v.delta < 0 ? 'loss' : v.delta > 0 ? 'gold' : ''}">${v.result}\u3000${m.paid ? sign(v.delta) + ' 枚' : ''}</strong>${settlement}` : v.hint}</div>
- <div class="history">${done && m.count > 1 ? `${m.checkSlip ? m.checkSlip + '\u3000' : ''}本场 ${m.results.map((d) => (d > 0 ? '净赢' : d < 0 ? '净亏' : '打和')).join(' · ')}${m.bonus ? '\u3000专项首达 +8 枚' : ''}${m.showPoint && m.showPoint !== '收回' ? '\u3000节目分：' + m.showPoint + ' +1' : ''}` : v.log.slice(-2).join('\u3000') || ''}</div>
- <div class="actions">${done ? btn('advance', (last ? '返回牌厅' : Story.checkpoint(s, m) ? '先对记分纸' : Game.isFinal(m) && idx === 1 ? '看节目点片' : '下一手 · ' + Game.games[m.games[idx + 1]]) + icon('arrow'), 'primary') : v.actions.map((a) => btn('act:' + a.id, a.label, a.secondary ? '' : 'primary')).join('')}</div></div></section>`;
+ <div class="history">${done && m.count > 1 ? `${m.checkSlip ? m.checkSlip + '\u3000' : ''}本场 ${m.results.map((d) => (d > 0 ? '净赢' : d < 0 ? '净亏' : '打和')).join(' · ')}${m.bonus ? '\u3000专项首达 +8 枚' : ''}${m.showPoint && m.showPoint !== '收回' ? '\u3000节目分：' + m.showPoint + ' +1' : ''}` : done ? '' : v.log.slice(-2).join('\u3000') || ''}</div>
+ <div class="actions">${done ? btn('advance', (last ? '返回牌厅' : Story.checkpoint(s, m) ? '先对记分纸' : Game.isFinal(m) && idx === 1 ? '看节目点片' : '下一手 · ' + Game.games[m.games[idx + 1]]) + icon('arrow'), 'primary') + btn('recap:0', icon('journal') + '回想这一手', 'recall') : v.actions.map((a) => btn('act:' + a.id, a.label, a.secondary ? '' : 'primary')).join('')}</div></div></section>`;
   }
   function options() {
     const t = pending,
@@ -286,11 +297,12 @@
           : mode === 'advanced'
             ? '高级变体'
             : '基础牌桌';
-    const ability = desc[t.npc] || '无额外牌桌能力';
+    const ability = Game.publicAbility(t);
+    const opening = Openings.line(s, t);
     const a = tricky && stake === 5 && s.econ.moves[t.game] > 0;
     const reasons =
       s.energy < t.cost
-        ? '体力不足，结束营业后再来'
+        ? '体力不足，结束一天后再来'
         : s.chips < max
           ? '筹码不够，去钱匣或委托簿看看'
           : '';
@@ -319,7 +331,7 @@
       if (t.npc !== '邱工' && s.affinity.邱工 >= 40) aids.push(['盯住那一格', '邱工 · 叫穿 +1']);
     }
     if (!aids.some(([id]) => id === t.aid)) t.aid = '';
-    return `<div class="actor">${portrait(t.npc, t.npcSeed)}</div><h2>${t.npc} · ${t.title}</h2>${t.detail ? `<p>${t.detail}</p>` : ''}${t.kind === 'visit' ? `<p class="gold">${Game.games[t.game]} · 两手共用一次拿手招，${Balance.economy.rotationHands - (s.regular % Balance.economy.rotationHands)} 手常规后换班。</p>` : ''}
+    return `<div class="actor">${portrait(t.npc, t.npcSeed)}</div><h2>${t.npc} · ${ability.title}</h2><p class="opening">${opening}</p>${t.detail && t.kind !== 'first' && t.detail !== opening ? `<p>${t.detail}</p>` : ''}${t.kind === 'visit' ? `<p class="gold">${Game.games[t.game]} · 两手共用一次拿手招，${Balance.economy.rotationHands - (s.regular % Balance.economy.rotationHands)} 手常规后换班。</p>` : ''}
  ${t.choose ? `<h3>第一手你来选</h3>${selections('game', Object.entries(Game.games), t.game)}` : ''}
  ${
    normal
@@ -335,7 +347,7 @@
      : ''
  }
  <p>${rules[t.game]}</p>${t.variant === 'advanced' ? `<p class="gold">${{ bj: '从起手就能看见荷官两张牌。', tx: '翻牌时双方各选一张底牌公开。', bac: '先翻一侧暗牌，再选边。' }[t.game]}</p>` : ''}
- ${tricky ? `<p class="gold">${mode === 'hidden' ? '藏招 · 每场各一次叫穿，确证直接撤招，模糊线索须识局 DC 12。' : '明招 · 当面亮出手法。'}${desc[t.npc] || ''}</p>` : ''}
+ ${ability.move && promises[ability.move] ? `<p class="pledge">${t.npc}\u3000「${promises[ability.move]}」</p>` : ability.text ? `<p class="gold">${ability.text}</p>` : ''}
  ${t.kind === 'character' || t.kind === 'special' ? `<p>目标：两手合计不亏。${t.kind === 'special' ? '首次达标奖励 8 枚。' : '计入角色专场进度。'}</p>` : ''}
  ${
    paid && !t.fixed
@@ -350,66 +362,73 @@
      : ''
  }
  ${tricky ? `<p>${a ? `${Game.moves[t.game]} Lv.${s.econ.moves[t.game]} · ${s.econ.cooldown[t.game] ? '充能还差 ' + s.econ.cooldown[t.game] + ' 手' : '已装备'}\u3000` : ''}${s.econ.items.includes(Game.items[t.game]) ? Game.items[t.game] + ' 可用\u3000' : ''}每手限用一种帮助、手法或道具。</p>${s.helpWait ? '<p>熟人帮助还需 ' + s.helpWait + ' 手充能。</p>' : ''}${aids.length > 1 ? '<h3>熟人帮助 · 选一项</h3>' + selections('aid', aids, t.aid) + (t.aid ? '<small>' + Bonds.describe(t.aid) + '</small>' : '') : ''}` : ''}
- <div class="table-brief"><span>${paid ? '正式牌局' : '练习牌局'}</span><span>${icon('bolt')}${t.cost} 体力</span><span>${paid ? '最低投入 ' + stake + ' · 最大可能亏损 ' + max : '不动本金'}</span><span>${technique}</span><span>${t.npc}：${ability}</span></div><div class="summary">${t.count} 手\u3000${icon('bolt')}${t.cost} 体力\u3000${paid ? '最多投入 ' + max + ' 枚' : '练习筹码 · 不动本金'}</div>${btn('start', reasons || '确认入座 ' + icon('arrow'), 'primary wide', !!reasons)}`;
+ <div class="table-brief"><span>${paid ? '正式牌局' : '练习牌局'}</span><span>${icon('bolt')}${t.cost} 体力</span><span>${paid ? '最低投入 ' + stake + ' · 最大可能亏损 ' + max : '不动本金'}</span><span>${technique}</span>${ability.move ? `<span>${ability.move}</span>` : ''}</div><div class="summary">${t.count} 手\u3000${icon('bolt')}${t.cost} 体力\u3000${paid ? '最多投入 ' + max + ' 枚' : '练习筹码 · 不动本金'}</div>${btn('start', reasons || '确认入座 ' + icon('arrow'), 'primary wide', !!reasons)}`;
   }
-  function dialogue() {
-    const ev = Story.next(s);
-    return `<div class="scene"><div class="actor">${portrait(ev.person, `story|${ev.person}|${ev.id || ev.title || ''}`, 'story')}</div><div><small>${s.hall} · ${ev.title}</small><h2>${ev.person}</h2><p>${ev.body}</p><div class="choices">${ev.choices.map((c) => btn('say:' + c.id, c.label, '', s.energy < cost(c.id))).join('')}</div></div></div>`;
-  }
-  const cost = (id) => ({ 'fog.play': 1, 'sky.note': 2 })[id] || 0;
+  const eventNow = () => (s.match ? Dialogue.checkpoint(s) : Story.next(s));
+  const cost = (id) =>
+    ({ 'fog.play': Balance.energy.regular, 'sky.note': Balance.energy.focused })[id] || 0;
   function content() {
     switch (screen) {
       case 'table':
         return options();
       case 'talk':
-        return dialogue();
+        return Dialogue.html(eventNow(), s, { portrait, card, btn });
       case 'jobs':
       case 'shop':
         return Econ.render(s, screen);
       case 'wallet':
         return Wallet.render(s);
       case 'bonds':
-        return seatedCast.album(Bonds.render(s), globalThis.portraits);
+        return (
+          (bondReply ? `<div class="bond-response" role="status">${bondReply}</div>` : '') +
+          seatedCast.album(Bonds.render(s), globalThis.portraits)
+        );
       case 'rules':
-        return (
-          Object.entries(rules)
-            .map(([g, text]) => `<h3>${Game.games[g]}</h3><p>${text}</p>`)
-            .join('') +
-          '<h3>诈唬与手法</h3><p>口头判断和下注可以骗人，叫穿只针对暗中改动的桌面条件。D16 骰面加训练值和至多一项临场加值，达到难度就成功。普通打牌不用骰子。</p>'
-        );
+        return Reading.rules(rules, activeRule, btn, card);
       case 'log':
-        return s.match?.hand
-          ? Cards.view(s.match.hand)
-              .log.map((x) => `<p>${x}</p>`)
-              .join('') || '尚未行动。'
-          : '还没有发牌。';
+        return Reading.trace(Cards.view(s.match.hand).log);
+      case 'recap':
+        return Reading.recap(s.history[note], { card, portrait, btn, sign });
       case 'journal':
-        return (
-          `<h3>第 ${s.day} 天 · ${Story.objective(s)}</h3><p>港湾 ${s.port} 手\u3000天幕 ${s.regular - s.port} 手\u3000留存 ${s.reserve} 枚</p><h3>物件</h3><p>${s.story.items.join('\u3000/\u3000') || '还没有收下纪念物。'}</p><h3>最近的牌局</h3>` +
-          s.history
-            .map(
-              (x) =>
-                `<details><summary>第 ${x.day} 天\u3000${x.hall} · ${x.npc}\u3000${Game.games[x.game]}\u3000${x.paid ? sign(x.delta) + ' 枚' : '练习'}</summary><p>${x.log.join('<br>')}</p></details>`,
-            )
-            .join('')
-        );
+        return Reading.journal(s, leaf, { btn, sign, portrait, card });
       case 'hall':
-        return `<p>${s.story.unlocked ? '两厅共用钱包与体力，换厅不收费。' : '和陈遇相识，打满 ${Balance.unlocks.skyPortHands} 手港湾常规牌，再完成两手陪练，拿到双面座牌。'}</p><div class="row">${['港湾', '天幕'].map((n) => btn('go:' + n, (n === '天幕' && !s.story.unlocked ? icon('lock') : '') + n + '牌厅', n === s.hall ? 'selected' : '', n === '天幕' && !s.story.unlocked)).join('')}</div>`;
+        return s.story.unlocked
+          ? `<p>双面座牌翻到哪面，今晚就在哪儿落座。换厅不消耗筹码和体力。</p><div class="row">${['港湾', '天幕'].map((n) => btn('go:' + n, n + '牌厅', n === s.hall ? 'selected' : '', n === s.hall)).join('')}</div>`
+          : '';
       case 'day':
-        return `<p>今天打了 ${s.today} 手常规牌，还剩 ${s.energy} 点体力。明日体力回满到 ${Balance.energy.daily}，当日委托换新，来访牌客依旧按手数轮换。</p>${btn('sleep', '进入第 ' + (s.day + 1) + ' 天', 'primary')}`;
+        return `${Econ.night(s) ? `<blockquote class="night-note">${Econ.night(s)}</blockquote>` : ''}<p>今天打了 ${s.today} 手常规牌，还剩 ${s.energy} 点体力。明日体力回满到 ${Balance.energy.daily}，当日委托换新，来访牌客依旧按手数轮换。</p>${btn('sleep', '进入第 ' + (s.day + 1) + ' 天', 'primary')}`;
       case 'menu':
-        return `<p>${unavailable ? '无法写入本地存档，请检查浏览器存储权限。' : '每次操作后自动保存在这台设备的当前浏览器。'}</p><div class="row">${btn('rules', '玩法说明')}${btn('journal', '随身手记')}${btn('reset', '重新开始')}</div>`;
+        return `<h3>${Bookmarks.where(s)}</h3><p>${unavailable ? '当前浏览器不允许写入本地存档。' : '每次行动后自动续存。书签只保存在当前设备和浏览器。'}</p><div class="row">${btn('close', '继续游戏', 'primary')}${btn('store', '保存进度')}${btn('loadbook', '加载存档')}${btn('reset', '新游戏')}</div><div class="row">${btn('rules', '玩法说明')}${btn('journal', '随身手记')}</div>`;
+      case 'store':
+      case 'loadbook':
+        return Bookmarks.list(screen === 'store', btn);
+      case 'overwrite':
+      case 'resume':
+        return `<p>${Bookmarks.read(bookmark) ? Bookmarks.where(Bookmarks.read(bookmark).state) : '未找到存档'}</p><p>${screen === 'overwrite' ? '这枚书签的旧内容将被替换。' : '会把当前进度放入「上一次离席」，再接着这一页玩。'}</p><div class="row">${btn(screen === 'overwrite' ? 'store' : 'loadbook', '取消')}${btn(screen === 'overwrite' ? 'save-slot' : 'read-slot', '确认', 'primary')}</div>`;
       case 'reset':
-        return `<p>将清除当前游戏的进度，包括人物关系与手中筹码。确定开始新的故事吗？</p>${btn('erase', '确认清空这个存档', 'danger')}`;
+        return `<p>当前进度将自动存入「上一次离席」，替换之前的离席记录。三个手动书签都保留。</p><div class="row">${btn('menu', '取消')}${btn('erase', '从港湾重新开始', 'primary')}</div>`;
     }
+  }
+  function intro() {
+    app.inert = true;
+    Prologue.start({
+      portrait,
+      card,
+      done() {
+        transact('prologue', () => {
+          s.prologuePending = false;
+        });
+        render();
+      },
+    });
   }
   function render(keep = false) {
     if (panel.contains($('toast'))) {
       $('toast').classList.remove('show');
       document.body.append($('toast'));
     }
-    const ev = !s.match && Story.next(s);
-    if (ev?.type === 'talk' && !screen) screen = 'talk';
+    const ev = eventNow();
+    if ((ev?.action || ev?.type === 'talk') && !screen) screen = 'talk';
     document.body.dataset.hall = s.hall;
     document.body.dataset.focus = screen;
     document.body.classList.toggle('playing', !!s.match);
@@ -437,6 +456,8 @@
           : `<div class="panelhead"><h2>${title[screen]}</h2><span class="line"></span>${icon('chip')}${s.chips}\u3000${icon('bolt')}${s.energy}${btn('close', icon('close') + '<span class="sr">关闭</span>', 'bare')}</div>`) +
         content();
       if (!panel.open) panel.showModal();
+      if (screen === 'talk') Dialogue.mount(panel, ev, s);
+      else Reading.mount(panel, screen, keep);
       panel.scrollTop = keep ? scroll : 0;
     } else if (panel.open) panel.close();
   }
@@ -461,8 +482,11 @@
     const b = e.target.closest('button');
     if (!b || b.disabled || !b.isConnected) return;
     const d = b.dataset;
-    let keep = false,
+    const fromHall = s.hall;
+    let replayIntro = false,
+      keep = false,
       msg = '';
+    bondReply = '';
     if (d.wallet !== undefined) {
       msg = transact('wallet:' + d.wallet, () => Wallet.action(s, d.wallet));
       keep = true;
@@ -473,6 +497,10 @@
     } else if (d.bond !== undefined) {
       msg = transact('bond:' + d.bond, () => Bonds.click(s, d.bond));
       keep = false;
+      if (typeof msg === 'string' && msg) {
+        bondReply = msg;
+        msg = '';
+      }
       if (msg?.npc) {
         const { npc, game } = msg;
         msg = '';
@@ -498,7 +526,79 @@
       switch (a) {
         case 'close':
           return dismiss();
+        case 'menu':
+        case 'jobs':
+          if (a === 'jobs' && s.jobsSeen !== s.day)
+            transact('jobs:open', () => {
+              s.jobsSeen = s.day;
+            });
+          screen = a;
+          break;
+        case 'write':
+          bookmark = v;
+          if (Bookmarks.read(v)) {
+            screen = 'overwrite';
+            break;
+          }
+          msg = Bookmarks.write(v, s) ? '已存入书签 0' + v : '保存失败，请检查存储空间。';
+          break;
+        case 'save-slot':
+          msg = Bookmarks.write(bookmark, s)
+            ? '已覆盖书签 0' + bookmark
+            : '保存失败，请检查存储空间。';
+          screen = 'store';
+          break;
+        case 'load':
+          bookmark = v;
+          screen = 'resume';
+          break;
+        case 'read-slot': {
+          const slot = Bookmarks.read(bookmark);
+          if (!slot || !Bookmarks.write('previous', s))
+            return notify('未能读取或备份，当前进度不变。');
+          transact('load-bookmark', () => {
+            s = Save.migrate(slot.state, Game.init);
+          });
+          seatedCast = newSeatedCast(false);
+          screen = '';
+          page = 0;
+          break;
+        }
+        case 'journal':
+          leaf = 0;
+          screen = a;
+          break;
+        case 'leaf':
+          leaf = Number(v);
+          break;
+        case 'recap':
+          note = Number(v);
+          returnTo = screen;
+          screen = a;
+          break;
+        case 'back-note':
+          screen = returnTo;
+          break;
+        case 'rules':
+          activeRule = s.match?.hand?.game || 'bj';
+          screen = a;
+          break;
+        case 'rule':
+          activeRule = v;
+          break;
+        case 'hall':
+          if (!s.story.unlocked || s.match) return;
+          screen = a;
+          break;
         case 'go':
+          if (
+            Passage.busy ||
+            !s.story.unlocked ||
+            s.match ||
+            s.hall === v ||
+            !['港湾', '天幕'].includes(v)
+          )
+            return;
           transact('hall:' + v, () => {
             s.hall = v;
           });
@@ -517,11 +617,15 @@
           screen = '';
           break;
         case 'erase':
+          if (!Bookmarks.write('previous', s))
+            return notify('无法备份当前进度，请检查浏览器存储设置。');
           transact('reset', () => {
             s = Game.init();
             Wallet.ensure(s);
+            s.prologuePending = true;
+            seatedCast = newSeatedCast(true);
           });
-          seatedCast = newSeatedCast(true);
+          replayIntro = true;
           screen = '';
           page = 0;
           break;
@@ -562,6 +666,7 @@
         case 'audit':
         case 'show':
           transact(a + ':' + v, () => Game.respond(s, a, v));
+          screen = '';
           break;
         case 'say':
           transact('story:' + v, () => {
@@ -579,13 +684,22 @@
       }
     } else return;
     render(keep);
+    if (!replayIntro && d.act?.startsWith('go:') && fromHall !== s.hall)
+      Passage.cross(fromHall, s.hall);
+    if (replayIntro) intro();
     if (msg) notify(msg);
   });
   narrow.addEventListener('change', () => {
     page = 0;
-    if (!s.match) render(true);
+    if (!s.match && !s.prologuePending && screen !== 'talk') render(true);
   });
   render();
+  if (fresh) {
+    transact('arrival', () => {
+      s.prologuePending = true;
+    });
+    intro();
+  }
   if (recoveryNotice) notify('上次操作未完整保存，已恢复到最近稳定检查点。');
   else if (unavailable) notify('浏览器未允许本地保存。');
 })();

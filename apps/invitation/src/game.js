@@ -69,6 +69,61 @@
       ...opts,
     };
   }
+  // 桌卡只消费这份预告；title / npcSeed 仍是原始专项、立绘键，不拿来当藏招文案。
+  const ordinaryTable = (t) => t.ordinary === true && t.kind === 'standard' && t.paid;
+  function publicAbility(t) {
+    const mode = t.mode || t.variant;
+    const guest = guests[t.npc];
+    if (mode === 'hidden') {
+      const title = guest && t.title?.includes(guest[1]) ? games[t.game] : t.title;
+      const text = {
+        bj: '留意停牌后的记录，确证可撤销，模糊痕迹需识局 DC 12。',
+        bac: '口风未必可信。选边前留意证据，只有可核对的改动才能叫穿。',
+        tx: '关注下注和亮牌。合法诈唬不能叫穿。',
+      }[t.game];
+      return { title, text, move: '' };
+    }
+    const title = t.title;
+    if (mode === 'open') {
+      // 自选牌型时以本桌玩法为准，不能直接拿角色常驻桌的招名。
+      const fallback = { bj: '借一点', bac: '挪一扇窗', tx: '' };
+      const move = guest?.[0] === t.game ? guest[1] : fallback[t.game];
+      const text =
+        {
+          借一点: '停牌后可加 1 点，最高 21。',
+          留个退路: '首次补牌可换一次，新牌必须保留。',
+          一侧复看: '可以查看一侧暗牌，口风未必可信。',
+          挪一扇窗: '交换一侧明暗展示，不改变点数。',
+          先亮后问: '翻牌时可主动亮一张底牌。',
+          反拍: '翻牌或转牌可能改变下注节奏。',
+        }[move] || '';
+      return { title, text: text + (t.game === 'tx' ? '合法诈唬不能叫穿。' : ''), move };
+    }
+    const text = mode === 'normal' && ordinaryTable(t) ? B.opponents?.hints[t.game] : '';
+    return { title, text: text || '', move: '' };
+  }
+  const surnames =
+    '林王李赵钱孙吴郑冯沈韩杨朱秦尤何张孔曹严华金魏陶姜谢邹苏潘葛彭鲁韦马方任袁柳贺罗高顾徐胡唐宋傅江曾戴夏钟简白丁萧姚';
+  const givenNames = (
+    '宁 昕 林晓 安然 文博 佳音 晓彤 昊 宇航 思齐 亦凡 岩 正阳 远航 嘉树 慧 佩云 颖 海燕 书宁 ' +
+    '明远 泽宇 静 柏舟 璐 雨晴 新月 清和 知行 洋 启明 佳琪 秋实 晓冬 松 云帆 旭 桐 志成 一鸣 ' +
+    '舒然 映雪 朗 星河 可欣 俊杰 琳 振华 晨曦 云舒 昕怡 南星 俊逸 浩然 羽 凌峰 文静 雨桐 ' +
+    '子墨 凯 思源 晓楠 海平 书航 维安 冬青 怀远 雯 青 佳宁 明哲 锦程 宇晴 晓峰 远 泽 林溪'
+  ).split(' ');
+  function pierName(s, position, seated) {
+    // 独立的确定性索引，不取 Math.random，也不接触手牌 RNG。老档无 castSeed 时仍可重建。
+    let hash = 2166136261;
+    for (const c of [s.castSeed ?? 'pier', s.day, s.regular, s.hall, position].join('|'))
+      hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
+    let index = (hash ^ (hash >>> 16)) >>> 0;
+    for (;;) {
+      const surname = surnames[index % surnames.length];
+      const given = givenNames[Math.floor(index / surnames.length) % givenNames.length];
+      const name = surname + given;
+      if (surname !== given[0] && !seated.has(name)) return name;
+      index++;
+    }
+  }
   function tables(s) {
     const sky = s.hall === '天幕',
       e = s.econ,
@@ -89,13 +144,24 @@
         }),
       );
     }
-    for (const [npc, g] of [
-      ['邱工', 'bj'],
-      ['陆小满', 'bac'],
-      ['许算盘', 'tx'],
-    ])
-      all.push(table(npc, g, games[g]));
-    const visitor = s.visitor;
+    // 只轮换常规座，不按大厅列表索引排人：剧情插桌、刷新和读档不换客。
+    const n = s.regular;
+    const guide = !sky && (s.day === 1 || !s.port || n % 3 === 0);
+    const lu = !sky && n >= 3 && n % 2 === 1;
+    const xu = (sky || !e.characters) && n >= 4 && n % 2 === 0;
+    const seated = new Set();
+    function standard(position, game, npc) {
+      if (npc) {
+        all.push(table(npc, game, games[game]));
+        return;
+      }
+      const name = pierName(s, position, seated);
+      seated.add(name);
+      all.push(table(name, game, games[game], { ordinary: true, npcSeed: 'pier|' + name }));
+    }
+    standard(0, 'bj', guide && '邱工');
+    standard(1, 'bac', lu && '陆小满');
+    standard(2, 'tx', xu && '许算盘');
     function short(npc, kind) {
       const [g, move] = guests[npc];
       return table(npc, g, move, {
@@ -106,7 +172,9 @@
         regular: false,
       });
     }
-    all.push(short(visitor, 'visit'));
+    // 前五手用一手普通桌占来访席，不改预约、换班时钟或故事场的入口。
+    if (n < 5 && !sky && !s.story.unlocked) standard(3, 'bj');
+    else all.push(short(s.visitor, 'visit'));
     if (!sky && e.characters) {
       for (const npc of ['季禾', '叶岚', '梁祺', '周岑']) all.push(short(npc, 'character'));
       all.push(
@@ -202,6 +270,8 @@
     m.hand = Cards.start({
       game,
       npc: m.npc,
+      ordinary: ordinaryTable(m),
+      day: s.day,
       stake: m.stake,
       cap,
       skills: { ...s.skills },
@@ -256,7 +326,8 @@
     m.called ||= !!v.called;
     m.npcCalled ||= !!v.npcCalled;
     m.npcUsed ||= !!v.npcUsed;
-    add(s.met, m.npc);
+    // 随机牌客只需计入钱匣的人数门槛；固定人物仍依姓名保留关系进度。
+    if (!m.ordinary || s.met.length < (B.unlocks?.cashboxPeople ?? 2)) add(s.met, m.npc);
     if (m.variant === 'advanced') add(e.tried, game);
     if (m.paid) {
       s.chips += v.delta;
@@ -320,13 +391,31 @@
       day: s.day,
       hall: s.hall,
       npc: m.npc,
+      npcSeed: m.npcSeed,
       game,
+      // 只留终局公开视图。弃牌时未亮的底牌仍是 '?'，绝不序列化整手。
+      snapshot: {
+        variant: m.hand.variant,
+        stake: m.hand.stake,
+        cap: m.hand.cap || m.hand.stake,
+        top: v.top,
+        board: v.board,
+        bottom: v.bottom,
+        topLabel: v.topLabel,
+        boardLabel: v.boardLabel,
+        bottomLabel: v.bottomLabel,
+        used: v.used,
+        aid: v.aid,
+        called: v.called,
+        npcCalled: v.npcCalled,
+        npcReveal: v.npcReveal,
+      },
       delta: v.delta,
       paid: m.paid,
       result: v.result,
       outcome: receiptData.outcome,
       receipt: receiptData,
-      log: [...m.hand.log],
+      log: Cards.view(m.hand).log,
     });
     s.history.length = Math.min(40, s.history.length);
   }
@@ -424,6 +513,7 @@
     init,
     tables,
     table,
+    publicAbility,
     start,
     play,
     advance,

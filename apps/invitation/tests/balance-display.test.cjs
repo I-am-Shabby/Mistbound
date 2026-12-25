@@ -11,7 +11,8 @@ test('显示层数值统一读取 Balance 配置', () => {
     a,
     /Balance\.economy\.rotationHands\s*-\s*\(?s\.regular\s*%\s*Balance\.economy\.rotationHands/,
   );
-  assert.match(a, /Balance\.unlocks\.skyPortHands/);
+  assert.doesNotMatch(a, /skyPortHands|再完成两手陪练/);
+  assert.match(a, /s\.story\.unlocked/);
   assert.match(a, /cost:\s*Balance\.energy\.focused/);
   assert.doesNotMatch(
     a,

@@ -93,6 +93,8 @@
     npcCall = true,
     tools = [],
     seed,
+    ordinary = false,
+    day = 1,
     final = false,
     level = 1,
     npcReady = true,
@@ -143,6 +145,11 @@
       playerPressure: 0,
       npcBluff: false,
     };
+    // 新手牌锁定策略；老存档没有 policy，按原有规则打完，不按姓名推断身份。
+    const tuning = window.Balance?.opponents;
+    if (ordinary && tuning && variant === 'normal' && !final) {
+      h.policy = { ...(day <= tuning.earlyDays ? tuning.early : tuning.later) };
+    }
     shuffle(h, h.deck);
     if (game === 'bj' && final && hidden(h) && npcReady) {
       // 只在终章点片演示预置可停牌的练习起手；正式桌从不挑牌或改序。
@@ -168,8 +175,9 @@
     }
     if (game === 'bj') {
       Object.assign(h, { phase: 'play', plus: 0, dealerPlus: 0, stood: false });
-      say(h, `庄家不足 17 必补，软 17 停牌。${advanced(h) ? '庄家起手全明。' : ''}`);
-      if (trick(h) && npcReady)
+      if (h.policy) say(h, tuning.hints.bj);
+      else say(h, `庄家不足 17 必补，软 17 停牌。${advanced(h) ? '庄家起手全明。' : ''}`);
+      if (variant === 'open' && npcReady)
         say(h, npc === '季禾' ? '季禾可换掉首次补牌。' : `${npc}停牌后可借一点，最高 21。`);
     } else if (game === 'bac') {
       initBac(h);
@@ -444,6 +452,11 @@
       `你在 ${soft(h.bottom) ? '软' : ''}${bj(h.bottom) + h.plus} 停牌，庄家亮出 ${h.top[1]}。`,
     );
     while (bj(h.top) < 17) {
+      // 普通客怕爆牌，只按自己的硬 16 决定是否停手，不读玩家点数或牌顶。
+      if (h.policy?.stand16 && bj(h.top) === 16 && !soft(h.top) && random(h) < h.policy.stand16) {
+        say(h, '庄家在硬 16 提前停牌。');
+        break;
+      }
       draw(h, h.top);
       say(h, `庄家补到 ${last(h.top)}。`);
       if (
@@ -556,7 +569,8 @@
     const bust = soft(h.bottom) ? 0 : unknown.filter((c) => n + value(c) > 21).length;
     const warning =
       advanced(h) && bj(h.top) >= 17 ? '庄家已停在 ' + bj(h.top) + ' 点' : '庄家不足 17 必补';
-    return `${warning} · 未见牌中 ${bust}/${unknown.length} 张会让你爆牌。`;
+    const rule = h.policy?.stand16 ? window.Balance.opponents.hints.bj : warning + ' · ';
+    return `${rule}未见牌中 ${bust}/${unknown.length} 张会让你爆牌。`;
   }
 
   // 简化百家乐。window 只改展示索引，庄闲实体牌和补牌顺序不动。
@@ -596,6 +610,7 @@
     // 换窗者见过原明牌和新明牌；仅成功换位才看全这一侧，不另给一次复看。
     if (h.window >= 0) peek = h.window;
     h.looked = peek >= 0;
+    if (h.policy) say(h, window.Balance.opponents.hints.bac);
     // 只用桌上明牌、自己的查看机会和偏好，先于玩家锁定选择。
     const estimate = (i) => {
       if (peek === i) {
@@ -608,8 +623,9 @@
       return 4.55 + (n >= 6 ? (n - 5) * 0.16 : 0) + random(h) * 0.9;
     };
     h.prediction = estimate(0) > estimate(1) + (h.npc === '陆小满' ? 0.25 : 0) ? 0 : 1;
-    // 口风本身只是第二层信息；普通强客也会频繁故意反着说，避免“无脑跟话”成为稳定收益。
-    const tip = random(h) < (h.npc === '程夏' ? 0.48 : 0.42) ? 1 - h.prediction : h.prediction;
+    // 普通客更常说出基于明牌的判断；仍可能误判或故意反着说。
+    const misdirect = h.policy?.misdirect ?? (h.npc === '程夏' ? 0.48 : 0.42);
+    const tip = random(h) < misdirect ? 1 - h.prediction : h.prediction;
     h.tip = tip;
     if (h.final)
       say(h, `${h.npc}：「我想看${sides[tip]}窗。」双方各猜一边，只有一人猜中才分胜负。`);
@@ -831,11 +847,14 @@
       playerPressure: 0,
     });
     say(h, `双方各下底注 1 枚，每人整手最多 ${limit(h)} 枚。翻前你先，翻后${h.npc}先。`);
-    say(h, `牌风：${txHabit(h.npc).note}`);
+    say(h, `牌风：${h.policy ? window.Balance.opponents.hints.tx : txHabit(h.npc).note}`);
     if (advanced(h)) say(h, '翻牌后双方同时公开一张自选底牌。');
+    if (hidden(h)) say(h, '合法诈唬不能叫穿。');
+    if (h.variant === 'open' && h.npcReady && h.npc === '周岑')
+      say(h, '周岑可在翻牌时先亮后问。合法诈唬不能叫穿。');
     if (trick(h) && h.npcReady && h.npc === '陈遇') {
       h.tempo = h.final || random(h) < 0.55 ? 1 : 2;
-      say(h, '陈遇可在翻牌或转牌反拍。合法诈唬不能叫穿。');
+      if (!hidden(h)) say(h, '陈遇可在翻牌或转牌反拍。合法诈唬不能叫穿。');
     }
   }
   function showdown(h) {
@@ -968,7 +987,7 @@
           name: '中段持续施压',
           bluff: 0.18,
           open: 0.08,
-          note: '陈遇通常用中等尺寸连续施压，偶尔用反拍改变节奏。',
+          note: '陈遇通常用中等尺寸连续施压。',
         }
       : npc === '许算盘'
         ? {
@@ -982,7 +1001,7 @@
               name: '小注问路',
               bluff: 0.14,
               open: -0.02,
-              note: '周岑偏爱小注问路；先亮后问之后，偶尔会用反常大注制造压力。',
+              note: '周岑偏爱小注问路。',
             }
           : { name: '常规', bluff: 0.11, open: 0, note: '这名牌客按常规牌力与底池价格行动。' };
   // 以开注前的底池计算该牌客在本街的惯用尺寸。比较时同样受上限和最小注约束。
@@ -1084,7 +1103,9 @@
       if (responding) nextStreet(h);
       return;
     }
-    if (cost && !bluff && pressure < 0.13 + odds * 0.93) {
+    // 普通客面对小注偏谨慎，仅提高边缘牌的跟注门槛，不改诈唬和加注。
+    const caution = odds <= 0.25 && !sharedLock ? (h.policy?.caution ?? 0) : 0;
+    if (cost && !bluff && pressure < caution + 0.13 + odds * 0.93) {
       h.review.push(
         `复盘：${h.npc}在${streets[h.street]}选择收紧；依据是${source}，同时跟注价格约占底池 ${Math.round(odds * 100)}%。`,
       );
@@ -1265,8 +1286,40 @@
     if (execute) execute();
     return h;
   }
+  // 只报告已公开的实际使用。封存、猜测、错误指认和举证失败都不是确证。
+  // via 描述揭露依据；outcome 为该手法的结果，不代表牌局胜负。
+  function npcReveal(h) {
+    if (!h.npcUsed || !h.npcMove) return null;
+    const t = h.trace;
+    let via = 'action';
+    if (t) {
+      if (t.cancelled) via = 'call';
+      else if (t.proof) via = 'proof';
+      else if (h.done) via = 'review';
+      else return null;
+    } else if (hidden(h) && h.npcMove === '一侧复看') {
+      if (h.used === '有看过，还是只说过') via = 'proof';
+      else if (h.done) via = 'review';
+      else return null;
+    }
+    const outcome = t?.cancelled ? 'cancelled' : t && !t.active ? 'failed' : 'applied';
+    return { move: h.npcMove, via, outcome };
+  }
+  // 旧断点可能已保存带招名的开场白；只处理这几种旧预告，不过滤操作或举证记录。
+  function publicLog(h) {
+    if (!hidden(h)) return h.log.slice();
+    return h.log.flatMap((line) => {
+      if (line === `${h.npc}停牌后可借一点，最高 21。` || line === '季禾可换掉首次补牌。')
+        return [];
+      if (line === '陈遇可在翻牌或转牌反拍。合法诈唬不能叫穿。') return ['合法诈唬不能叫穿。'];
+      if (line.startsWith('牌风：') && /反拍|先亮后问/.test(line))
+        return [`牌风：${txHabit(h.npc).note}`];
+      return [line];
+    });
+  }
   function view(h) {
     const { actions, hint } = menu(h);
+    const reveal = npcReveal(h);
     const v = {
       top: h.top.slice(),
       bottom: h.bottom.slice(),
@@ -1275,7 +1328,7 @@
       bottomLabel: '你',
       boardLabel: '',
       hint,
-      log: h.log.slice(),
+      log: publicLog(h),
       actions,
       done: h.done,
       delta: h.delta,
@@ -1284,13 +1337,8 @@
       aid: h.aid,
       called: h.called,
       npcCalled: h.npcCalled,
-      // 暗招用量在结算时回传，避免用这个字段排除假动作。
-      npcUsed:
-        h.npcUsed &&
-        (h.done ||
-          (h.trace
-            ? h.trace.proof || h.trace.cancelled
-            : !hidden(h) || h.npcMove !== '一侧复看' || h.used === '有看过，还是只说过')),
+      npcReveal: reveal,
+      npcUsed: h.done ? h.npcUsed : !!reveal,
     };
     if (h.game === 'bj') {
       const show = h.done || h.stood || advanced(h);

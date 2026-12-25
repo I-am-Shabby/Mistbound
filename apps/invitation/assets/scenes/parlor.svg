@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" preserveAspectRatio="none">
+  <title>港湾牌厅 · 临窗座</title>
+  <!-- The glass is transparent: the harbour is a separate plane behind this interior. -->
+  <defs>
+    <linearGradient id="ceiling" x2="0" y2="1">
+      <stop stop-color="#090e20"/><stop offset=".65" stop-color="#2e273e"/><stop offset="1" stop-color="#161329"/>
+    </linearGradient>
+    <linearGradient id="walnut" x2=".9" y2=".4">
+      <stop stop-color="#10162a"/><stop offset=".46" stop-color="#231d31"/><stop offset=".8" stop-color="#302336"/><stop offset="1" stop-color="#623947"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="1" y2=".15">
+      <stop stop-color="#623947"/><stop offset=".23" stop-color="#eeaa64"/><stop offset=".48" stop-color="#91544a"/><stop offset=".8" stop-color="#ffda91"/><stop offset="1" stop-color="#754037"/>
+    </linearGradient>
+    <linearGradient id="column">
+      <stop stop-color="#150f1e"/><stop offset=".12" stop-color="#614052"/><stop offset=".21" stop-color="#231b31"/><stop offset=".69" stop-color="#0a1022"/><stop offset=".85" stop-color="#43324a"/><stop offset="1" stop-color="#151226"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#110f25" stop-opacity=".8"/><stop offset=".27" stop-color="#312039" stop-opacity=".1"/><stop offset=".7" stop-color="#fad198" stop-opacity="0"/><stop offset="1" stop-color="#2a1632" stop-opacity=".38"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".5" cy="0" r=".5">
+      <stop stop-color="#fcab68" stop-opacity=".28"/><stop offset="1" stop-color="#c46d51" stop-opacity="0"/>
+    </radialGradient>
+    <g id="mullion">
+      <path fill="url(#column)" stroke="#090d20" stroke-width="3" d="M-10 56h20v252h-20z"/>
+      <path stroke="#f6b67e" stroke-opacity=".55" d="M8 70v223M-8 70v223"/>
+      <path fill="#251b2c" stroke="url(#gold)" stroke-width="2" d="M-19 64h38v12L10 90h-20l-9-14zm0 233h38v-10l-9-12h-20l-9 12z"/>
+      <path fill="#ffcc84" d="M-4 73l4-5 4 5-4 9z"/>
+    </g>
+    <g id="wall">
+      <path fill="url(#walnut)" d="M0 0h252l85 50v350H0z"/>
+      <path fill="#0c1328" stroke="#7b4b46" stroke-width="2" d="M-10 5h224l69 54v278l-69 36H-10Z"/>
+      <path fill="none" stroke="#b67955" opacity=".58" d="M0 12h212l63 51v268l-63 35H0M0 99h244l17 9M0 104h241l20 10M0 226h238l23-11M0 232h241l20-10"/>
+      <path fill="none" stroke="#935e50" d="M0 301h139l56-33 56 33-56 33-56-33m28 0 28-16 28 16-28 16zM195 248v106m-8-53h16"/>
+      <path fill="url(#column)" stroke="url(#gold)" stroke-width="3" d="M298 0l39 44v356h-39Z"/>
+      <path fill="none" stroke="#b07459" stroke-width="2" d="M307 22v378m6-356v356m7-350v350"/>
+      <path fill="url(#light)" d="M221 0h372v402H221z"/>
+      <path fill="#ffeed0" opacity=".07" d="M349 74h78l-84 144V86zm133 0h20L370 293h-20zM613 74h47L527 293h-47z"/>
+      <path fill="none" stroke="#ffd88a" opacity=".52" stroke-width="2" d="M343 288V81h434M347 137l55-56m-55 72 71-72m276 0-40 40-40-40"/>
+      <use href="#mullion" x="407"/>
+      <use href="#mullion" x="654"/>
+    </g>
+    <pattern id="panels" width="162" height="86" patternUnits="userSpaceOnUse" x="71" y="313">
+      <path fill="#131428" stroke="#70434a" stroke-width="2" d="M4 4h154v78H4z"/>
+      <path stroke="#45293c" fill="none" d="M11 10h140v66H11zM62 42l19-18 19 18-19 18z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#glass)" d="M330 64h940v235H330z"/>
+  <path fill="url(#ceiling)" d="M0 0h1600v72H0z"/>
+  <path stroke="#906653" opacity=".6" fill="none" d="M310 8h980M299 33h1002M456 0l66 53m622-53-66 53M653 0l25 53M947 0l-25 53"/>
+  <use href="#wall"/><use href="#wall" transform="translate(1600) scale(-1 1)"/>
+  <path fill="#181528" stroke="url(#gold)" stroke-width="3" d="M289-2l50 51h922l50-51-50 69H339Z"/>
+  <path stroke="#d3905a" fill="none" d="M335 57h930m-928 16h926"/>
+  <path fill="#151424" d="M325 294h950v106H325z"/>
+  <path fill="url(#panels)" d="M334 312h932v88H334z"/>
+  <path fill="url(#walnut)" stroke="url(#gold)" stroke-width="2" d="M331 294h938l15 12v6H316v-6Z"/>
+  <path stroke="url(#gold)" stroke-width="3" d="M317 305h966"/>
+</svg>

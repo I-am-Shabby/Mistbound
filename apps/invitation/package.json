@@ -7,6 +7,6 @@
     "build": "node scripts/build.cjs",
     "verify": "npm test && npm run build",
     "art": "node scripts/build_portraits.cjs",
-    "qa": "npm run build && node qa/preview.cjs && node qa/viewport.cjs && node qa/playthrough.cjs && node qa/character-art/preview.cjs && node qa/seated.cjs"
+    "qa": "npm run build && node qa/preview.cjs && node qa/viewport.cjs && node qa/playthrough.cjs && node qa/character-art/preview.cjs && node qa/seated.cjs && node qa/immersion.cjs && node qa/motion.cjs"
   }
 }

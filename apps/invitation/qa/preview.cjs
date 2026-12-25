@@ -10,6 +10,8 @@ const { chromium } = require('playwright'),
     });
     page.on('pageerror', (e) => console.error('PAGE ERROR', e));
     await page.goto(pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href);
+    if (await page.locator('[data-act="skip-tutorial"]').count())
+      await page.locator('[data-act="skip-tutorial"]').click();
     page.setDefaultTimeout(10000);
     const snap = async (name) => {
       await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
@@ -23,6 +25,8 @@ const { chromium } = require('playwright'),
     await click('start');
     await snap('hand');
     await page.reload();
+    if (await page.locator('[data-act="skip-tutorial"]').count())
+      await page.locator('[data-act="skip-tutorial"]').click();
     await snap('refresh');
     async function play() {
       let n = 0;

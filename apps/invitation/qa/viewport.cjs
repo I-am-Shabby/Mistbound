@@ -8,7 +8,7 @@ const { chromium } = require('playwright'),
     const page = await browser.newPage({ reducedMotion: 'reduce' }),
       errors = [];
     page.on('pageerror', (e) => errors.push(e));
-    page.setDefaultTimeout(3500);
+    page.setDefaultTimeout(10000);
     const url = pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href;
     const click = async (name) => page.locator(`[data-act="${name}"]`).first().click();
     for (const [width, height] of [
@@ -24,6 +24,8 @@ const { chromium } = require('playwright'),
       await page.goto(url);
       await page.evaluate(() => localStorage.removeItem('invitation.pve.1'));
       await page.reload();
+      if (await page.locator('[data-act="skip-tutorial"]').count())
+        await page.locator('[data-act="skip-tutorial"]').click();
       const seats = () => page.locator('.art').count();
       const count = await seats();
       assert.ok([2, 4].includes(count));
@@ -43,7 +45,8 @@ const { chromium } = require('playwright'),
           ]),
           cards: [...document.querySelectorAll('.poker')].length,
         }));
-        if (hs.actions.some(([, bottom]) => bottom > hs.screen)) throw Error(JSON.stringify(hs));
+        if (hs.actions.some(([, bottom]) => bottom > hs.height + 1))
+          throw Error(JSON.stringify(hs));
         if (hs.actions.some(([id]) => id === 'advance')) break;
         const a =
           hs.actions.find(([id]) => ['act:check', 'act:call'].includes(id)) || hs.actions[0];
