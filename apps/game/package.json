@@ -15,7 +15,7 @@
     "@open-indie/feature-motes": "workspace:*",
     "@open-indie/feature-movement": "workspace:*",
     "@open-indie/simulation": "workspace:*",
-    "phaser": "3.90.0"
+    "phaser": "4.3.0"
   },
   "devDependencies": {
     "vite": "8.4.4"
