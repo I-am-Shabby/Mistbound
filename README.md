@@ -1,5 +1,30 @@
 # Mistbound · 独立游戏合集
 
+**[进入游戏大厅](https://i-am-shabby.github.io/Mistbound/)** · 点击封面或用方向键选择，按 Enter 进入。用浏览器返回键换游戏。
+
+[![Mistbound 游戏大厅](docs/arcade.png)](https://i-am-shabby.github.io/Mistbound/)
+
+| 游戏                                                                | 玩法                     | 工程                           |
+| ------------------------------------------------------------------- | ------------------------ | ------------------------------ |
+| [梦尘水培站](https://i-am-shabby.github.io/Mistbound/idle/)         | 挂机增量，经营水培舱     | [idle](apps/idle/)             |
+| [余火钟塔](https://i-am-shabby.github.io/Mistbound/ember/)          | 横版动作，连斩闯关       | [ember](apps/ember/)           |
+| [青河镖局](https://i-am-shabby.github.io/Mistbound/qinghe/)         | 回合制肉鸽，组队押镖     | [qinghe](apps/qinghe/)         |
+| [老对手的邀约](https://i-am-shabby.github.io/Mistbound/invitation/) | 策略卡牌，港湾牌局       | [invitation](apps/invitation/) |
+| [星芽回路](https://i-am-shabby.github.io/Mistbound/starseed/)       | 收集星芽，躲避巡逻体     | [game](apps/game/)             |
+| [Neon 2048](https://i-am-shabby.github.io/Mistbound/2048/)          | 数字合成，键盘或滑动操作 | [2048](apps/2048/)             |
+
+### 本地预览整个合集
+
+使用 Node.js 24+ 和 pnpm 11.25.0，在仓库根目录运行：
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm preview
+```
+
+[大厅页面和像素插图](apps/arcade/)不依赖第三方服务。[打包脚本](scripts/build-arcade.mjs)将六个游戏分别放进 `dist/` 下的独立子目录，GitHub Pages 只发布 `dist/`。`pnpm dev` 仍然单独启动《星芽回路》。
+
 ## 老对手的邀约
 
 [直接试玩](https://i-am-shabby.github.io/Mistbound/invitation/) · [工程目录](apps/invitation/) · [玩法与剧情归档](apps/invitation/docs/design/README.md)
@@ -10,7 +35,7 @@
 
 ## 星芽回路 · Starseed Circuit
 
-[试玩原型](https://i-am-shabby.github.io/Mistbound/) · [工程目录](apps/game/)
+[试玩原型](https://i-am-shabby.github.io/Mistbound/starseed/) · [工程目录](apps/game/)
 
 以下说明介绍星芽回路与仓库的模块化开发流程。
 

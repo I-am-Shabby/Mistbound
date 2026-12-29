@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1115">
+<title>余火钟塔</title>
+<style>
+:root {
+  color-scheme: dark;
+  --text: #f2f1e8; --muted: #b3c3be; --accent: #ffd29e; --mint: #8ae2c8;
+  --edge: #3b4d48; --surface: #131e20;
+  --gutter: 26px;
+  font-family: Inter, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100svh;
+  color: var(--text);
+  background: radial-gradient(ellipse at 45% 0%, #203531, #0c161a 57%, #080d11 94%);
+}
+button { font: inherit; }
+button:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.frame {
+  width: min(1120px, max(520px, calc(180svh - 245px)), 100%);
+  margin: 0 auto;
+  padding: max(22px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+}
+.mast {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-bottom: 14px;
+}
+.wordmark { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.emblem {
+  width: 44px; height: 44px; display: grid; place-items: center; flex: none;
+  border: 1px solid #86704e; border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #100f0d;
+  background: radial-gradient(circle,#3f3021,#172120); color: var(--accent);
+  font: 26px Georgia, serif;
+}
+h1 { margin: 0; color: #fff2dc; font-size: clamp(24px,4vw,38px); line-height: 1.1; letter-spacing: .09em; }
+.ui-button {
+  border: 1px solid #4e6961; border-radius: 6px; background: linear-gradient(#203333,#172828);
+  color: var(--text); padding: 8px 14px; cursor: pointer; min-height: 44px; white-space: nowrap;
+}
+.ui-button:hover { background: #28403d; border-color: #7b9e92; }
+.ui-button.primary { border-color: #bb8851; background: #ffcf95; color: #21180e; font-weight: 750; }
+.ui-button.primary:hover { background: #ffdfb7; }
+.game { position: relative; border: 1px solid #66746a; border-radius: 8px; overflow: hidden; background: #101f25;
+  box-shadow: 0 16px 60px #0008, 0 0 0 3px #ddebd807; }
+.heads-up {
+  display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: clamp(10px,2.4vw,28px); align-items: center;
+  min-height: 60px; padding: 8px 15px; border-bottom: 1px solid #685542;
+  background: linear-gradient(105deg,#25332f,#142122 55%,#101b1e); font-variant-numeric: tabular-nums;
+}
+.room-number { color: var(--mint); font: 700 11px ui-monospace, monospace; letter-spacing: .08em; }
+#room-name { display: block; font-size: 15px; margin-top: 1px; line-height: 1.25; }
+.vitals, .combo { display: grid; justify-items: end; align-content: center; gap: 5px; white-space: nowrap; }
+.hud-label { color: var(--muted); font-size: 11px; line-height: 1; }
+#health { display: flex; gap: 4px; align-items: center; }
+.ember { display: block; width: 11px; height: 14px; border: 1px solid #fbb980;
+  background: linear-gradient(#ffce8b,#d46e48); border-radius: 3px 3px 2px 2px; transform: skew(-9deg); }
+.ember.empty { background: #273c3d; border-color: #4f6563; }
+#health[data-danger="true"] .ember:not(.empty) { background: #fa7d6c; border-color: #ffae95; }
+.combo { padding-left: clamp(9px,2vw,19px); border-left: 1px solid #455951; }
+.combo-track { display: flex; gap: 3px; align-items: center; height: 14px; }
+.combo-mark { width: 14px; height: 7px; transform: skew(-22deg); border: 1px solid #5d6860; background: #283735; }
+#combo[data-step="1"] .combo-mark:first-child,
+#combo[data-step="2"] .combo-mark:nth-child(-n+2),
+#combo[data-step="3"] .combo-mark { background: #e9a765; border-color: #ffcf95; }
+#combo[data-next="ready"] .hud-label { color: var(--mint); }
+#combo[data-next="queued"] .combo-mark { border-color: var(--mint); }
+.stage { position: relative; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 2; image-rendering: pixelated; background: #11252b; touch-action: none; }
+#boss-hud { position: absolute; left: 50%; top: 9px; width: min(64%,440px); padding: 6px 10px 8px;
+  transform: translateX(-50%); pointer-events: none; background: #101517e5; border: 1px solid #805e4d; border-radius: 5px; }
+#boss-label { display: block; text-align: center; font-size: 12px; font-weight: 700; color: #ffdfc5; margin-bottom: 4px; }
+#boss-health { height: 7px; border: 1px solid #a3715f; background: #302326; border-radius: 3px; overflow: hidden; position: relative; }
+#boss-health::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 1px; background: #ffe4bcba; }
+#boss-fill { display: block; height: 100%; width: 100%; background: linear-gradient(90deg,#b5554d,#ef9b64); transition: width 100ms ease-out; }
+#boss-hud[data-phase="2"] #boss-fill { background: linear-gradient(90deg,#c34f50,#ff8463); }
+#status-line { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 16px;
+  min-height: 48px; border-top: 1px solid #6c5745; background: #142225; }
+#objective { color: #dae6db; font-size: 13px; line-height: 1.45; margin: 0; }
+#objective[data-exit="true"] { color: var(--mint); font-weight: 700; }
+#skills { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.skill { display: inline-flex; align-items: center; justify-content: space-between; gap: 5px; min-width: 70px;
+  padding: 4px 6px; border: 1px solid #415a54; border-radius: 4px; background: #1b302e; font-size: 11px; color: #e0e9e1; }
+.skill output { color: var(--mint); min-width: 27px; text-align: right; font-variant-numeric: tabular-nums; }
+.skill output[data-cooling="true"] { color: var(--accent); }
+.guide { margin: 12px 0 0; display: flex; gap: 8px 16px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+.guide span { white-space: nowrap; }
+kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: 2px 6px; border: 1px solid #3f5554; border-bottom-width: 2px;
+  border-radius: 4px; color: #f0f4ea; font-size: 11px; font-family: ui-monospace, "Microsoft YaHei UI", monospace; background: #152126; }
+#touch-pad, #landscape-note { display: none; }
+#touch-pad button {
+  position: relative; user-select: none; -webkit-user-select: none; touch-action: none; color: #e8f1e5; white-space: nowrap;
+  background: linear-gradient(#29423f,#1b2c30); font-size: 13px; font-weight: 700; border: 1px solid #56716a;
+  border-radius: 7px; min-height: 46px; padding: 3px; box-shadow: inset 0 -3px #08141480;
+}
+#touch-pad button.is-pressed, #touch-pad button:active { background: #416a60; border-color: #b8e9d4; box-shadow: inset 0 2px #0b242c; }
+#touch-pad button[data-action="left"] { grid-area: left; font-size: 22px; }
+#touch-pad button[data-action="right"] { grid-area: right; font-size: 22px; }
+#touch-pad button[data-action="dash"] { grid-area: dash; }
+#touch-pad button[data-action="charge"] { grid-area: charge; }
+#touch-pad button[data-action="arc"] { grid-area: arc; }
+#touch-pad button[data-action="dive"] { grid-area: dive; }
+#touch-pad button[data-action="attack"] { grid-area: attack; }
+#touch-pad button[data-action="jump"] { grid-area: jump; }
+#touch-pad button[data-action="jump"], #touch-pad button[data-action="attack"] {
+  color: #ffe2b8; border-color: #a88255; background: linear-gradient(#674832,#3d2d26);
+}
+#touch-pad button[data-action="jump"].is-pressed, #touch-pad button[data-action="attack"].is-pressed {
+  background: #7e5739; border-color: #ffcf95;
+}
+.touch-cooldown { display: block; color: var(--accent); font: 600 10px ui-monospace, monospace; }
+.touch-cooldown:empty { display: none; }
+#result {
+  position: absolute; inset: 0; background: #061011bd;
+  display: grid; place-items: center; z-index: 1;
+}
+.result-card { min-width: min(310px, 90%); padding: clamp(11px, 3vw, 22px); border: 1px solid #938264; border-radius: 10px;
+  background: #162525; text-align: center; box-shadow: 0 8px 30px #0008; }
+.result-card h2 { color: var(--accent); margin: 0 0 12px; font-size: clamp(19px,4vw,26px); }
+.result-card p { margin: 0 0 16px; color: #cedbd5; font-size: 13px; }
+dialog { width: min(520px, calc(100% - 24px)); max-height: min(90svh,720px); padding: 0; overflow: auto; border: 1px solid #7b845f;
+  border-radius: 10px; background: var(--surface); color: var(--text); box-shadow: 0 25px 100px #000b; }
+dialog::backdrop { background: #03070be0; }
+.binding-card { padding: clamp(16px,4vw,26px); }
+.binding-card h2 { margin: 0 0 5px; color: #fff0d6; }
+.binding-card p { margin: 0; font-size: 13px; color: var(--muted); }
+.binding-notice { position: sticky; top: 0; z-index: 1; margin-top: 8px; padding: 4px 0; background: var(--surface); }
+#binding-rows { border-top: 1px solid var(--edge); }
+.binding-row { display: flex; align-items: center; justify-content: space-between; gap: 9px; min-height: 43px;
+  border-bottom: 1px solid var(--edge); font-size: 14px; }
+.binding-row:focus-within { color: var(--accent); }
+.binding-row button { color: #f2e4d0; background: #233935; border: 1px solid #56786e; border-radius: 5px; min-height: 34px;
+  min-width: min(106px,44%); margin: 4px 0; padding: 4px 8px; cursor: pointer; }
+.binding-row button:hover, .binding-row button:focus-visible { border-color: var(--accent); background: #324c44; }
+#binding-status { min-height: 20px; line-height: 1.45; color: var(--accent); }
+#binding-confirm, .binding-footer { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+#binding-confirm { margin-top: 4px; }
+.binding-footer { margin-top: 12px; justify-content: space-between; }
+@media (any-pointer: coarse) {
+  .frame { --gutter: 10px; width: min(100%, 1090px); padding-top: max(8px, env(safe-area-inset-top)); }
+  .mast { margin-bottom: 7px; }
+  .emblem { width: 33px; height: 33px; font-size: 20px; }
+  .wordmark { gap: 8px; }
+  h1 { font-size: 24px; }
+  .mast .ui-button { min-height: 40px; padding: 5px 10px; font-size: 12px; }
+  .heads-up { min-height: 43px; padding: 5px 9px; }
+  #touch-pad { display: grid; grid-template-columns: repeat(2,minmax(42px,60px)) 1fr repeat(4,minmax(42px,61px)) repeat(2,minmax(47px,72px));
+    grid-template-areas: "left right . dash charge arc dive attack jump"; gap: 5px; margin: 8px 0 0; }
+  #status-line { padding: 5px 8px; min-height: 30px; }
+  #objective { font-size: 12px; }
+  .binding-row button { min-height: 41px; }
+}
+@media (pointer: coarse) {
+  #skills, .guide { display: none; }
+}
+@media (any-pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+  .frame { width: min(100%, max(450px, calc((100svh - 147px) * 2 + 20px))); }
+}
+@media (any-pointer: coarse) and (orientation: portrait), (max-width: 500px) {
+  .frame { --gutter: 8px; }
+  #touch-pad { grid-template-columns: repeat(4,minmax(44px,1fr));
+    grid-template-areas: "left right attack jump" "dash charge arc dive"; }
+}
+@media (any-pointer: coarse) and (orientation: portrait) {
+  #landscape-note { display: block; color: var(--muted); margin: 8px 2px 0; font-size: 11px; }
+}
+@media (max-width: 590px) {
+  #status-line { flex-wrap: wrap; gap: 5px; }
+  #room-name { font-size: 13px; }
+}
+@media (max-height: 455px) and (min-width: 630px) {
+  dialog { width: min(650px, calc(100% - 24px)); }
+  .binding-card { padding: 14px 18px; }
+  #binding-rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 17px; }
+}
+@media (prefers-reduced-motion: reduce) { #boss-fill { transition: none; } }
+</style>
+</head>
+<body>
+<main class="frame">
+  <header class="mast">
+    <div class="wordmark"><span class="emblem" aria-hidden="true">◴</span><h1>余火钟塔</h1></div>
+    <button id="settings" class="ui-button" type="button">键位设置</button>
+  </header>
+  <section class="game" aria-label="钟塔战斗">
+    <header class="heads-up">
+      <div><span id="room-number" class="room-number">01 / 05</span><strong id="room-name">钟塔入口</strong></div>
+      <div class="vitals">
+        <span id="life-label" class="hud-label" aria-hidden="true">生命</span>
+        <div id="health" role="img" aria-label="生命"></div>
+      </div>
+      <div id="combo" class="combo" role="img" aria-label="连斩">
+        <span id="combo-label" class="hud-label" aria-hidden="true">连斩</span>
+        <span class="combo-track" aria-hidden="true"><i class="combo-mark"></i><i class="combo-mark"></i><i class="combo-mark"></i></span>
+      </div>
+    </header>
+    <div class="stage">
+      <canvas id="playfield" width="960" height="480" aria-label="横版动作游戏画面"></canvas>
+      <div id="boss-hud" hidden>
+        <span id="boss-label">炉心守卫</span>
+        <div id="boss-health" role="progressbar" aria-label="炉心守卫生命" aria-valuemin="0" aria-valuemax="100"><span id="boss-fill"></span></div>
+      </div>
+      <section id="result" aria-labelledby="result-title" hidden>
+        <div class="result-card">
+          <h2 id="result-title"></h2>
+          <p id="result-info"></p>
+          <button id="retry" class="ui-button primary" type="button">重试</button>
+        </div>
+      </section>
+    </div>
+    <div id="status-line">
+      <p id="objective">先看准巡刃兵的抬刀，再跳跃或退步躲开横挥。</p>
+      <div id="skills" aria-label="技能冷却">
+        <span class="skill">闪步 <output id="dash-cd" aria-live="off">就绪</output></span>
+        <span class="skill">蓄力 <output id="charge-cd" aria-live="off">就绪</output></span>
+        <span class="skill">弧光 <output id="arc-cd" aria-live="off">就绪</output></span>
+      </div>
+    </div>
+  </section>
+  <nav id="touch-pad" aria-label="触屏控制">
+    <button type="button" data-action="left" aria-label="向左">←</button>
+    <button type="button" data-action="right" aria-label="向右">→</button>
+    <button type="button" data-action="dash">闪步<span id="dash-touch-cd" class="touch-cooldown"></span></button>
+    <button type="button" data-action="charge">蓄力<span id="charge-touch-cd" class="touch-cooldown"></span></button>
+    <button type="button" data-action="arc">弧光<span id="arc-touch-cd" class="touch-cooldown"></span></button>
+    <button type="button" data-action="dive">下劈</button>
+    <button type="button" data-action="attack">攻击</button>
+    <button type="button" data-action="jump">跳跃</button>
+  </nav>
+  <p id="landscape-note">横屏可看到更大的战斗画面。</p>
+  <div id="guide" class="guide" aria-label="键盘控制提示"></div>
+</main>
+<dialog id="bindings" aria-labelledby="binding-title">
+  <section class="binding-card">
+    <h2 id="binding-title">键盘设置</h2>
+    <p>选择动作后按新键。按 Esc 可取消当前修改。</p>
+    <div class="binding-notice">
+      <p id="binding-status" role="status" aria-live="polite"></p>
+      <div id="binding-confirm" hidden>
+        <button id="binding-cancel" class="ui-button" type="button">取消</button>
+        <button id="binding-swap" class="ui-button primary" type="button">交换键位</button>
+      </div>
+    </div>
+    <div id="binding-rows"></div>
+    <footer class="binding-footer">
+      <button id="binding-reset" class="ui-button" type="button">恢复默认</button>
+      <button id="binding-close" class="ui-button primary" type="button">继续游戏</button>
+    </footer>
+  </section>
+</dialog>
+<script>
+<!-- GAME_SCRIPTS -->
+</script>
+</body>
+</html>

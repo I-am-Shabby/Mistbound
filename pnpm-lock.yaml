@@ -33,6 +33,12 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12))
 
+  apps/2048:
+    dependencies:
+      phaser:
+        specifier: 3.80.1
+        version: 3.80.1
+
   apps/game:
     dependencies:
       '@open-indie/contracts':
@@ -61,7 +67,11 @@ importers:
         specifier: 8.4.4
         version: 8.4.4(@types/node@26.6.12)
 
+  apps/idle: {}
+
   apps/invitation: {}
+
+  apps/qinghe: {}
 
   packages/contracts: {}
 
@@ -729,6 +739,9 @@ packages:
   path-key@3.1.1:
     resolution: {integrity: sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==}
     engines: {node: '>=8'}
+
+  phaser@3.80.1:
+    resolution: {integrity: sha512-VQGAWoDOkEpAWYkI+PUADv5Ql+SM0xpLuAMBJHz9tBcOLqjJ2wd8bUhxJgOqclQlLTg97NmMd9MhS75w16x1Cw==}
 
   phaser@3.90.0:
     resolution: {integrity: sha512-/cziz/5ZIn02uDkC9RzN8VF9x3Gs3XdFFf9nkiMEQT3p7hQlWuyjy4QWosU802qqno2YSLn2BfqwOKLv/sSVfQ==}
@@ -1473,6 +1486,10 @@ snapshots:
   path-exists@4.0.0: {}
 
   path-key@3.1.1: {}
+
+  phaser@3.80.1:
+    dependencies:
+      eventemitter3: 5.0.4
 
   phaser@3.90.0:
     dependencies:

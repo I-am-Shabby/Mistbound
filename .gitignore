@@ -26,3 +26,11 @@ Thumbs.db
 /work/
 /apps/invitation/qa/shots/
 /apps/invitation/qa/character-art/contact-sheet.png
+
+# Local builds and browser checks for the standalone games
+/apps/idle/outputs/
+/apps/idle/src/game-*.png
+/apps/qinghe/outputs/
+/apps/qinghe/src/.qa/
+/apps/qinghe/src/art/chrome-profile/
+/apps/qinghe/src/art/render.html

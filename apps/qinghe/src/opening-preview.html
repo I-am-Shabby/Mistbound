@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>青河镖局 · 开场预览</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #f5e6c3; background: #101913; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 12px; }
+    .preview { width: min(100%, 1250px); }
+    .preview-stage { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 16 / 9; max-height: 83svh; background: #25352f; border-radius: 11px 11px 3px 3px; }
+    .preview-controls { display: flex; align-items: center; gap: clamp(8px, 2vw, 20px); padding-block: 11px 0; }
+    .preview-button { flex: none; min-width: 64px; min-height: 39px; border: 1px solid #a78d5f; border-radius: 7px; background: #28382e; color: #f5e6c3; cursor: pointer; font: inherit; }
+    .preview-button:hover { background: #39493c; }
+    .preview-range { flex: 1; min-width: 0; margin: 0; accent-color: #e2bd80; cursor: pointer; }
+    .preview-time { flex: none; white-space: nowrap; font: 12px/1.2 ui-monospace, monospace; color: #d7c4a0; }
+    .preview-controls :focus-visible { outline: 2px solid #e2bd80; outline-offset: 3px; }
+    @media (max-width: 580px) { .preview-stage { aspect-ratio: 4 / 5; max-height: 75svh; } }
+    /*__OPENING_STYLES__*/
+  </style>
+</head>
+<body>
+  <main class="preview" aria-label="青河镖局开场预览">
+    <div class="preview-stage" id="preview-stage"></div>
+    <div class="preview-controls">
+      <button class="preview-button" type="button" id="preview-toggle" disabled>播放</button>
+      <input class="preview-range" type="range" id="preview-position" min="0" max="1" value="0" aria-label="播放进度" disabled>
+      <output class="preview-time" for="preview-position" id="preview-time"></output>
+    </div>
+  </main>
+  <script>/*__ASSETS__*/</script>
+  <script>/*__OPENING__*/</script>
+  <script>
+    (async () => {
+      const film = QHOpening.createFilm(document.getElementById('preview-stage'));
+      const toggle = document.getElementById('preview-toggle');
+      const position = document.getElementById('preview-position');
+      const time = document.getElementById('preview-time');
+      let frame;
+      let elapsed = 0;
+      const seconds = milliseconds => (milliseconds / 1000).toFixed(1);
+
+      function render(at) {
+        elapsed = Math.min(film.duration, at);
+        film.render(elapsed);
+        position.value = elapsed;
+        time.value = `${seconds(elapsed)} / ${seconds(film.duration)} 秒`;
+      }
+
+      function pause() {
+        cancelAnimationFrame(frame);
+        frame = undefined;
+        toggle.textContent = elapsed >= film.duration ? '重播' : '播放';
+      }
+
+      function play() {
+        if (elapsed >= film.duration) render(0);
+        const startedAt = performance.now() - elapsed;
+        toggle.textContent = '暂停';
+        const advance = now => {
+          render(now - startedAt);
+          if (elapsed < film.duration) frame = requestAnimationFrame(advance);
+          else pause();
+        };
+        frame = requestAnimationFrame(advance);
+      }
+
+      await film.ready;
+      position.max = film.duration;
+      toggle.disabled = position.disabled = false;
+      render(0);
+      position.addEventListener('input', () => {
+        render(Number(position.value));
+        pause();
+      });
+      toggle.addEventListener('click', () => frame === undefined ? play() : pause());
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+    })();
+  </script>
+</body>
+</html>
