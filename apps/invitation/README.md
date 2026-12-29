@@ -1,5 +1,9 @@
 # 老对手的邀约
 
+**20261229 测试版** · [六个入口与离线用法](docs/release/20261229.md) · [中文游戏文案规范](docs/design/chinese-game-writing/SKILL.md) · [文案取样索引](docs/design/chinese-game-writing/references/study.md)
+
+想试新故事、好感掷骰和九道出千题，请从上面的测试版进入。下方在线试玩是原有的港湾与天幕两厅，含完整牌局和存读档。两者的进度分开保存。
+
 [在线试玩](https://i-am-shabby.github.io/Mistbound/invitation/) · [玩法与主线剧情（含剧透）](docs/design/core/老对手的邀约_完整玩法与主线剧情.md) · [设计归档](docs/design/README.md) · [发布与回滚](docs/release/README.md)
 
 ![第一晚的港湾牌厅](docs/media/packed-lobby.jpg)
