@@ -9,17 +9,18 @@
     "node": ">=24.0.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @open-indie/game dev",
-    "build": "pnpm --filter @open-indie/game build && pnpm --filter @open-indie/invitation build && node scripts/build-arcade.mjs",
-    "preview": "pnpm --filter @open-indie/game exec vite preview --outDir ../../dist",
-    "test": "vitest run && pnpm --filter @open-indie/invitation test && node --test apps/ember/web/simulation.test.cjs apps/2048/logic.test.js && node --test --test-skip-pattern=standalone apps/idle/src/game-verify.cjs && node apps/qinghe/src/balance.cjs 1000 --verify --quiet",
-    "test:watch": "vitest",
+    "dev": "vite apps/invitation --host 127.0.0.1",
+    "build": "pnpm --filter @open-indie/invitation build && node scripts/build-arcade.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "pnpm --filter @open-indie/invitation test && node --test apps/ember/web/simulation.test.cjs apps/2048/logic.test.js && node --test --test-skip-pattern=standalone apps/idle/src/game-verify.cjs && node apps/qinghe/src/balance.cjs 1000 --verify --quiet",
+    "test:watch": "node --test --watch apps/invitation/tests/*.test.cjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "boundaries": "node scripts/check-boundaries.mjs",
-    "check": "pnpm boundaries && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
+    "check": "pnpm boundaries && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "mira:check": "node scripts/mira-check.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
@@ -29,6 +30,6 @@
     "prettier": "3.10.3",
     "typescript": "6.0.3",
     "typescript-eslint": "8.76.0",
-    "vitest": "5.1.2"
+    "vite": "8.4.4"
   }
 }

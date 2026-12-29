@@ -40,8 +40,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p release
-          tar -czf "release/starseed-circuit-${{ github.ref_name }}.tar.gz" -C apps/game/dist .
-          (cd apps/game/dist && zip -qr "../../../release/starseed-circuit-${{ github.ref_name }}.zip" .)
+          node --input-type=module -e "import { stageStarseed } from './scripts/starseed-archive.mjs'; stageStarseed('dist/release-starseed')"
+          tar -czf "release/starseed-circuit-${{ github.ref_name }}.tar.gz" -C dist/release-starseed .
+          (cd dist/release-starseed && zip -qr "../../release/starseed-circuit-${{ github.ref_name }}.zip" .)
 
       - name: Create draft release
         env:

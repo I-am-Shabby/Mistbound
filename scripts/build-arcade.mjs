@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { cpSync, copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { stageStarseed } from './starseed-archive.mjs';
 import { resolve } from 'node:path';
 
 process.chdir(resolve(import.meta.dirname, '..'));
@@ -13,7 +14,7 @@ for (const script of [
 
 // Keep the individual game builds independent of the Pages layout and release archives.
 cpSync('apps/arcade', 'dist', { recursive: true });
-cpSync('apps/game/dist', 'dist/starseed', { recursive: true });
+stageStarseed();
 const pages = {
   invitation: 'invitation/dist/index.html',
   idle: 'idle/outputs/梦尘水培站.html',
