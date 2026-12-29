@@ -1,0 +1,3429 @@
+{
+  "samples": 1000,
+  "normal": [
+    {
+      "trip": 1,
+      "wins": 0,
+      "winRate": 0,
+      "cumulative": 0,
+      "bossReached": 1,
+      "bossWipes": 1000,
+      "avgBossHpLeft": 1318,
+      "avgBossRounds": 6.731,
+      "avgPower": 419,
+      "powerAboveBoss": 0,
+      "avgGold": 254,
+      "avgDraws": 18
+    },
+    {
+      "trip": 2,
+      "wins": 0,
+      "winRate": 0,
+      "cumulative": 0,
+      "bossReached": 1,
+      "bossWipes": 1000,
+      "avgBossHpLeft": 784,
+      "avgBossRounds": 8.757,
+      "avgPower": 746,
+      "powerAboveBoss": 0,
+      "avgGold": 254,
+      "avgDraws": 18
+    },
+    {
+      "trip": 3,
+      "wins": 106,
+      "winRate": 0.106,
+      "cumulative": 0.106,
+      "bossReached": 1,
+      "bossWipes": 894,
+      "avgBossHpLeft": 253,
+      "avgBossRounds": 10.344,
+      "avgPower": 945,
+      "powerAboveBoss": 0,
+      "avgGold": 227.076,
+      "avgDraws": 16.092
+    },
+    {
+      "trip": 4,
+      "wins": 196,
+      "winRate": 0.196,
+      "cumulative": 0.301,
+      "bossReached": 1,
+      "bossWipes": 804,
+      "avgBossHpLeft": 196,
+      "avgBossRounds": 10.233,
+      "avgPower": 1014,
+      "powerAboveBoss": 0.877,
+      "avgGold": 204.216,
+      "avgDraws": 14.472
+    },
+    {
+      "trip": 5,
+      "wins": 547,
+      "winRate": 0.547,
+      "cumulative": 0.775,
+      "bossReached": 1,
+      "bossWipes": 453,
+      "avgBossHpLeft": 84,
+      "avgBossRounds": 10.117,
+      "avgPower": 1039,
+      "powerAboveBoss": 0.998,
+      "avgGold": 115.062,
+      "avgDraws": 8.154
+    },
+    {
+      "trip": 6,
+      "wins": 417,
+      "winRate": 0.417,
+      "cumulative": 0.942,
+      "bossReached": 1,
+      "bossWipes": 583,
+      "avgBossHpLeft": 107,
+      "avgBossRounds": 10.317,
+      "avgPower": 1055,
+      "powerAboveBoss": 1,
+      "avgGold": 148.082,
+      "avgDraws": 10.494
+    }
+  ],
+  "perfect": [
+    {
+      "trip": 1,
+      "wins": 0,
+      "winRate": 0,
+      "cumulative": 0,
+      "bossReached": 1,
+      "bossWipes": 1000,
+      "avgBossHpLeft": 1251,
+      "avgBossRounds": 6.869,
+      "avgPower": 419,
+      "powerAboveBoss": 0,
+      "avgGold": 254,
+      "avgDraws": 18
+    },
+    {
+      "trip": 2,
+      "wins": 0,
+      "winRate": 0,
+      "cumulative": 0,
+      "bossReached": 1,
+      "bossWipes": 1000,
+      "avgBossHpLeft": 695,
+      "avgBossRounds": 9.057,
+      "avgPower": 746,
+      "powerAboveBoss": 0,
+      "avgGold": 254,
+      "avgDraws": 18
+    },
+    {
+      "trip": 3,
+      "wins": 229,
+      "winRate": 0.229,
+      "cumulative": 0.229,
+      "bossReached": 1,
+      "bossWipes": 771,
+      "avgBossHpLeft": 159,
+      "avgBossRounds": 10.728,
+      "avgPower": 945,
+      "powerAboveBoss": 0,
+      "avgGold": 195.834,
+      "avgDraws": 13.878
+    },
+    {
+      "trip": 4,
+      "wins": 343,
+      "winRate": 0.343,
+      "cumulative": 0.547,
+      "bossReached": 1,
+      "bossWipes": 657,
+      "avgBossHpLeft": 115,
+      "avgBossRounds": 10.514,
+      "avgPower": 1007,
+      "powerAboveBoss": 0.755,
+      "avgGold": 166.878,
+      "avgDraws": 11.826
+    },
+    {
+      "trip": 5,
+      "wins": 662,
+      "winRate": 0.662,
+      "cumulative": 0.943,
+      "bossReached": 1,
+      "bossWipes": 338,
+      "avgBossHpLeft": 44,
+      "avgBossRounds": 10.245,
+      "avgPower": 1031,
+      "powerAboveBoss": 0.97,
+      "avgGold": 85.852,
+      "avgDraws": 6.084
+    },
+    {
+      "trip": 6,
+      "wins": 547,
+      "winRate": 0.547,
+      "cumulative": 0.998,
+      "bossReached": 1,
+      "bossWipes": 453,
+      "avgBossHpLeft": 50,
+      "avgBossRounds": 10.487,
+      "avgPower": 1042,
+      "powerAboveBoss": 0.996,
+      "avgGold": 115.062,
+      "avgDraws": 8.154
+    }
+  ],
+  "economy": [
+    {
+      "trip": 1,
+      "avgPulls": 18,
+      "avgGuaranteed": 1,
+      "guaranteedUnlockRate": 1,
+      "naturalRareRate": 0.0502,
+      "duplicateRate": 0.6047,
+      "rareDuplicateRate": 0.0761,
+      "avgRefund": 43.137,
+      "avgHeroUnlocks": 3.357,
+      "avgGearUnlocks": 3.759,
+      "avgSpent": 263,
+      "avgUnusedGold": 34.137,
+      "avgUnusedTickets": 0,
+      "avgPowerAfter": 745.631,
+      "avgChanged": {
+        "heroes": 2.571,
+        "weapons": 2.913,
+        "armor": 2.913
+      },
+      "avgUpgrades": {
+        "hero": 3,
+        "weapon": 1,
+        "armor": 0
+      },
+      "avgRareEquipped": {
+        "heroes": 1.036,
+        "weapons": 0.351,
+        "armor": 0.326
+      },
+      "avgUsedNew": {
+        "heroes": 2.571,
+        "weapons": 1.908,
+        "armor": 1.851
+      }
+    },
+    {
+      "trip": 2,
+      "avgPulls": 18,
+      "avgGuaranteed": 2,
+      "guaranteedUnlockRate": 0.981,
+      "naturalRareRate": 0.0494,
+      "duplicateRate": 0.8082,
+      "rareDuplicateRate": 0.1928,
+      "avgRefund": 64.96,
+      "avgHeroUnlocks": 1.859,
+      "avgGearUnlocks": 1.593,
+      "avgSpent": 335.584,
+      "avgUnusedGold": 17.513,
+      "avgUnusedTickets": 0,
+      "avgPowerAfter": 944.837,
+      "avgChanged": {
+        "heroes": 1.454,
+        "weapons": 1.617,
+        "armor": 1.742
+      },
+      "avgUpgrades": {
+        "hero": 1.987,
+        "weapon": 2,
+        "armor": 0.013
+      },
+      "avgRareEquipped": {
+        "heroes": 2.395,
+        "weapons": 0.786,
+        "armor": 0.785
+      },
+      "avgUsedNew": {
+        "heroes": 1.454,
+        "weapons": 0.763,
+        "armor": 0.818
+      }
+    },
+    {
+      "trip": 3,
+      "avgPulls": 16.092,
+      "avgGuaranteed": 1.788,
+      "guaranteedUnlockRate": 0.5134,
+      "naturalRareRate": 0.0538,
+      "duplicateRate": 0.9214,
+      "rareDuplicateRate": 0.6157,
+      "avgRefund": 74.826,
+      "avgHeroUnlocks": 0.697,
+      "avgGearUnlocks": 0.568,
+      "avgSpent": 287.92,
+      "avgUnusedGold": 31.495,
+      "avgUnusedTickets": 0,
+      "avgPowerAfter": 1014.162,
+      "avgChanged": {
+        "heroes": 0.57,
+        "weapons": 0.734,
+        "armor": 0.705
+      },
+      "avgUpgrades": {
+        "hero": 0.905,
+        "weapon": 1.776,
+        "armor": 0.16
+      },
+      "avgRareEquipped": {
+        "heroes": 2.965,
+        "weapons": 0.996,
+        "armor": 0.988
+      },
+      "avgUsedNew": {
+        "heroes": 0.57,
+        "weapons": 0.21,
+        "armor": 0.288
+      }
+    },
+    {
+      "trip": 4,
+      "avgPulls": 14.472,
+      "avgGuaranteed": 1.608,
+      "guaranteedUnlockRate": 0.0305,
+      "naturalRareRate": 0.0492,
+      "duplicateRate": 0.9914,
+      "rareDuplicateRate": 0.9772,
+      "avgRefund": 77.823,
+      "avgHeroUnlocks": 0.062,
+      "avgGearUnlocks": 0.063,
+      "avgSpent": 259.36,
+      "avgUnusedGold": 54.174,
+      "avgUnusedTickets": 0,
+      "avgPowerAfter": 1038.957,
+      "avgChanged": {
+        "heroes": 0.035,
+        "weapons": 0.012,
+        "armor": 0.071
+      },
+      "avgUpgrades": {
+        "hero": 0.107,
+        "weapon": 1.082,
+        "armor": 1.904
+      },
+      "avgRareEquipped": {
+        "heroes": 3,
+        "weapons": 1,
+        "armor": 1
+      },
+      "avgUsedNew": {
+        "heroes": 0.035,
+        "weapons": 0.004,
+        "armor": 0.035
+      }
+    },
+    {
+      "trip": 5,
+      "avgPulls": 8.154,
+      "avgGuaranteed": 0.906,
+      "guaranteedUnlockRate": 0,
+      "naturalRareRate": 0.0484,
+      "duplicateRate": 0.9979,
+      "rareDuplicateRate": 1,
+      "avgRefund": 44.194,
+      "avgHeroUnlocks": 0.012,
+      "avgGearUnlocks": 0.005,
+      "avgSpent": 159.037,
+      "avgUnusedGold": 54.393,
+      "avgUnusedTickets": 0,
+      "avgPowerAfter": 1054.853,
+      "avgChanged": {
+        "heroes": 0,
+        "weapons": 0,
+        "armor": 0.005
+      },
+      "avgUpgrades": {
+        "hero": 0.496,
+        "weapon": 0.272,
+        "armor": 0.772
+      },
+      "avgRareEquipped": {
+        "heroes": 3,
+        "weapons": 1,
+        "armor": 1
+      },
+      "avgUsedNew": {
+        "heroes": 0,
+        "weapons": 0,
+        "armor": 0.004
+      }
+    },
+    {
+      "trip": 6,
+      "avgPulls": 10.494,
+      "avgGuaranteed": 1.108,
+      "guaranteedUnlockRate": 0,
+      "naturalRareRate": 0.0501,
+      "duplicateRate": 0.9987,
+      "rareDuplicateRate": 1,
+      "avgRefund": 56.538,
+      "avgHeroUnlocks": 0.007,
+      "avgGearUnlocks": 0.007,
+      "avgSpent": 217.658,
+      "avgUnusedGold": 41.355,
+      "avgUnusedTickets": 0,
+      "avgPowerAfter": 1077.303,
+      "avgChanged": {
+        "heroes": 0,
+        "weapons": 0,
+        "armor": 0.003
+      },
+      "avgUpgrades": {
+        "hero": 1.062,
+        "weapon": 0.077,
+        "armor": 0.59
+      },
+      "avgRareEquipped": {
+        "heroes": 3,
+        "weapons": 1,
+        "armor": 1
+      },
+      "avgUsedNew": {
+        "heroes": 0,
+        "weapons": 0,
+        "armor": 0.001
+      }
+    }
+  ],
+  "first": {
+    "leaves": 16000,
+    "wins": 0,
+    "bossWipes": 16000,
+    "longestFight": 11,
+    "minBossHpLeft": 996
+  },
+  "firstTripPressure": {
+    "ordinary": {
+      "fights": 800,
+      "avgRounds": 3.67,
+      "avgHpLostToHits": 116.35,
+      "avgLowestTeamLife": 0.7539,
+      "anyDownRate": 0.0462,
+      "singleHitShares": {
+        "guard": 0.4128,
+        "boat": 0.2789,
+        "clerk": 0.3083
+      },
+      "avgAttacksByRole": {
+        "guard": 3.1913,
+        "boat": 3.655,
+        "clerk": 3.4575
+      },
+      "skillBattleRates": {
+        "guard": 1,
+        "boat": 1,
+        "clerk": 1
+      }
+    },
+    "boss": {
+      "fights": 200,
+      "avgRounds": 6.75,
+      "avgHpLostToHits": 537.64,
+      "avgLowestTeamLife": 0,
+      "anyDownRate": 1,
+      "singleHitShares": {
+        "guard": 0.4033,
+        "boat": 0.3015,
+        "clerk": 0.2952
+      },
+      "avgAttacksByRole": {
+        "guard": 4.23,
+        "boat": 4.495,
+        "clerk": 4.11
+      },
+      "skillBattleRates": {
+        "guard": 1,
+        "boat": 1,
+        "clerk": 1
+      }
+    },
+    "sites": {
+      "ridge": {
+        "fights": 92,
+        "avgRounds": 3.4674,
+        "avgHpLostToHits": 121.4783,
+        "avgLowestTeamLife": 0.7401,
+        "anyDownRate": 0.087,
+        "singleHitShares": {
+          "guard": 0.414,
+          "boat": 0.3025,
+          "clerk": 0.2834
+        },
+        "avgAttacksByRole": {
+          "guard": 3.0217,
+          "boat": 3.4674,
+          "clerk": 3.3478
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "grove": {
+        "fights": 108,
+        "avgRounds": 3.5278,
+        "avgHpLostToHits": 119.8426,
+        "avgLowestTeamLife": 0.7483,
+        "anyDownRate": 0.0648,
+        "singleHitShares": {
+          "guard": 0.2367,
+          "boat": 0.2872,
+          "clerk": 0.4761
+        },
+        "avgAttacksByRole": {
+          "guard": 3.1389,
+          "boat": 3.5093,
+          "clerk": 3.3889
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "market": {
+        "fights": 98,
+        "avgRounds": 3.8776,
+        "avgHpLostToHits": 126.2143,
+        "avgLowestTeamLife": 0.7236,
+        "anyDownRate": 0.0612,
+        "singleHitShares": {
+          "guard": 0.6224,
+          "boat": 0.1917,
+          "clerk": 0.1858
+        },
+        "avgAttacksByRole": {
+          "guard": 3.4082,
+          "boat": 3.8776,
+          "clerk": 3.5102
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "inn": {
+        "fights": 96,
+        "avgRounds": 3.4583,
+        "avgHpLostToHits": 108.0104,
+        "avgLowestTeamLife": 0.7702,
+        "anyDownRate": 0.0417,
+        "singleHitShares": {
+          "guard": 0.4227,
+          "boat": 0.2749,
+          "clerk": 0.3024
+        },
+        "avgAttacksByRole": {
+          "guard": 3.0313,
+          "boat": 3.4583,
+          "clerk": 3.3854
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "ferry": {
+        "fights": 105,
+        "avgRounds": 3.4476,
+        "avgHpLostToHits": 99.7238,
+        "avgLowestTeamLife": 0.7955,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.4641,
+          "boat": 0.2727,
+          "clerk": 0.2632
+        },
+        "avgAttacksByRole": {
+          "guard": 3.2571,
+          "boat": 3.4476,
+          "clerk": 3.4381
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "canal": {
+        "fights": 102,
+        "avgRounds": 3.5686,
+        "avgHpLostToHits": 138.0294,
+        "avgLowestTeamLife": 0.7036,
+        "anyDownRate": 0.0882,
+        "singleHitShares": {
+          "guard": 0.3956,
+          "boat": 0.2747,
+          "clerk": 0.3297
+        },
+        "avgAttacksByRole": {
+          "guard": 3.2647,
+          "boat": 3.4902,
+          "clerk": 3.451
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "beach": {
+        "fights": 93,
+        "avgRounds": 3.4301,
+        "avgHpLostToHits": 102.2258,
+        "avgLowestTeamLife": 0.7854,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.4153,
+          "boat": 0.2623,
+          "clerk": 0.3224
+        },
+        "avgAttacksByRole": {
+          "guard": 2.8065,
+          "boat": 3.4301,
+          "clerk": 3.4086
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "temple": {
+        "fights": 106,
+        "avgRounds": 4.5189,
+        "avgHpLostToHits": 114.7736,
+        "avgLowestTeamLife": 0.7641,
+        "anyDownRate": 0.0283,
+        "singleHitShares": {
+          "guard": 0.378,
+          "boat": 0.3485,
+          "clerk": 0.2735
+        },
+        "avgAttacksByRole": {
+          "guard": 3.5377,
+          "boat": 4.5,
+          "clerk": 3.7075
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      }
+    },
+    "variants": {
+      "ridge/寻常路障": {
+        "fights": 23,
+        "avgRounds": 3.1739,
+        "avgHpLostToHits": 113.1739,
+        "avgLowestTeamLife": 0.7682,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.4384,
+          "boat": 0.3562,
+          "clerk": 0.2055
+        },
+        "avgAttacksByRole": {
+          "guard": 2.5217,
+          "boat": 3.1739,
+          "clerk": 3.1739
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "grove/寻常路障": {
+        "fights": 49,
+        "avgRounds": 3.449,
+        "avgHpLostToHits": 120.8571,
+        "avgLowestTeamLife": 0.7418,
+        "anyDownRate": 0.0204,
+        "singleHitShares": {
+          "guard": 0.2455,
+          "boat": 0.2934,
+          "clerk": 0.4611
+        },
+        "avgAttacksByRole": {
+          "guard": 2.898,
+          "boat": 3.449,
+          "clerk": 3.3878
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "market/寻常路障": {
+        "fights": 32,
+        "avgRounds": 3.875,
+        "avgHpLostToHits": 121.25,
+        "avgLowestTeamLife": 0.7401,
+        "anyDownRate": 0.125,
+        "singleHitShares": {
+          "guard": 0.6449,
+          "boat": 0.1869,
+          "clerk": 0.1682
+        },
+        "avgAttacksByRole": {
+          "guard": 3.25,
+          "boat": 3.875,
+          "clerk": 3.375
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "inn/强攻": {
+        "fights": 32,
+        "avgRounds": 3.5313,
+        "avgHpLostToHits": 100.5938,
+        "avgLowestTeamLife": 0.7932,
+        "anyDownRate": 0.0625,
+        "singleHitShares": {
+          "guard": 0.4688,
+          "boat": 0.2083,
+          "clerk": 0.3229
+        },
+        "avgAttacksByRole": {
+          "guard": 3,
+          "boat": 3.5313,
+          "clerk": 3.4063
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "ridge/久守": {
+        "fights": 31,
+        "avgRounds": 3.7742,
+        "avgHpLostToHits": 122.5484,
+        "avgLowestTeamLife": 0.731,
+        "anyDownRate": 0.1613,
+        "singleHitShares": {
+          "guard": 0.5044,
+          "boat": 0.177,
+          "clerk": 0.3186
+        },
+        "avgAttacksByRole": {
+          "guard": 3.5806,
+          "boat": 3.7742,
+          "clerk": 3.4839
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "ferry/强攻": {
+        "fights": 44,
+        "avgRounds": 3.5455,
+        "avgHpLostToHits": 108.7727,
+        "avgLowestTeamLife": 0.7724,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.4432,
+          "boat": 0.3068,
+          "clerk": 0.25
+        },
+        "avgAttacksByRole": {
+          "guard": 3.0909,
+          "boat": 3.5455,
+          "clerk": 3.5227
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "canal/强攻": {
+        "fights": 34,
+        "avgRounds": 3.6765,
+        "avgHpLostToHits": 149.7353,
+        "avgLowestTeamLife": 0.6715,
+        "anyDownRate": 0.1765,
+        "singleHitShares": {
+          "guard": 0.384,
+          "boat": 0.296,
+          "clerk": 0.32
+        },
+        "avgAttacksByRole": {
+          "guard": 3,
+          "boat": 3.5,
+          "clerk": 3.5294
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "market/强攻": {
+        "fights": 28,
+        "avgRounds": 3.5,
+        "avgHpLostToHits": 136.4286,
+        "avgLowestTeamLife": 0.6944,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.6122,
+          "boat": 0.2143,
+          "clerk": 0.1735
+        },
+        "avgAttacksByRole": {
+          "guard": 3.5,
+          "boat": 3.5,
+          "clerk": 3.5
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "canal/寻常路障": {
+        "fights": 36,
+        "avgRounds": 3.6111,
+        "avgHpLostToHits": 141.5833,
+        "avgLowestTeamLife": 0.7035,
+        "anyDownRate": 0.0556,
+        "singleHitShares": {
+          "guard": 0.4308,
+          "boat": 0.2538,
+          "clerk": 0.3154
+        },
+        "avgAttacksByRole": {
+          "guard": 3.4722,
+          "boat": 3.6111,
+          "clerk": 3.4722
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "market/久守": {
+        "fights": 38,
+        "avgRounds": 4.1579,
+        "avgHpLostToHits": 122.8684,
+        "avgLowestTeamLife": 0.7313,
+        "anyDownRate": 0.0526,
+        "singleHitShares": {
+          "guard": 0.6119,
+          "boat": 0.1791,
+          "clerk": 0.209
+        },
+        "avgAttacksByRole": {
+          "guard": 3.4737,
+          "boat": 4.1579,
+          "clerk": 3.6316
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "ridge/强攻": {
+        "fights": 38,
+        "avgRounds": 3.3947,
+        "avgHpLostToHits": 125.6316,
+        "avgLowestTeamLife": 0.7306,
+        "anyDownRate": 0.0789,
+        "singleHitShares": {
+          "guard": 0.3203,
+          "boat": 0.3828,
+          "clerk": 0.2969
+        },
+        "avgAttacksByRole": {
+          "guard": 2.8684,
+          "boat": 3.3947,
+          "clerk": 3.3421
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "beach/久守": {
+        "fights": 23,
+        "avgRounds": 3.5217,
+        "avgHpLostToHits": 103.1304,
+        "avgLowestTeamLife": 0.7824,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.4783,
+          "boat": 0.2826,
+          "clerk": 0.2391
+        },
+        "avgAttacksByRole": {
+          "guard": 3.087,
+          "boat": 3.5217,
+          "clerk": 3.5217
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "ferry/久守": {
+        "fights": 30,
+        "avgRounds": 3.4333,
+        "avgHpLostToHits": 96.8333,
+        "avgLowestTeamLife": 0.8115,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.5667,
+          "boat": 0.2167,
+          "clerk": 0.2167
+        },
+        "avgAttacksByRole": {
+          "guard": 3.4333,
+          "boat": 3.4333,
+          "clerk": 3.4333
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "temple/强攻": {
+        "fights": 34,
+        "avgRounds": 4.5588,
+        "avgHpLostToHits": 122.0882,
+        "avgLowestTeamLife": 0.7447,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.3636,
+          "boat": 0.3388,
+          "clerk": 0.2975
+        },
+        "avgAttacksByRole": {
+          "guard": 3.5588,
+          "boat": 4.5588,
+          "clerk": 3.5882
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "grove/久守": {
+        "fights": 36,
+        "avgRounds": 3.6111,
+        "avgHpLostToHits": 116.8611,
+        "avgLowestTeamLife": 0.7553,
+        "anyDownRate": 0.0556,
+        "singleHitShares": {
+          "guard": 0.2403,
+          "boat": 0.3178,
+          "clerk": 0.4419
+        },
+        "avgAttacksByRole": {
+          "guard": 3.5833,
+          "boat": 3.6111,
+          "clerk": 3.4722
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "canal/久守": {
+        "fights": 32,
+        "avgRounds": 3.4063,
+        "avgHpLostToHits": 121.5938,
+        "avgLowestTeamLife": 0.738,
+        "anyDownRate": 0.0313,
+        "singleHitShares": {
+          "guard": 0.367,
+          "boat": 0.2752,
+          "clerk": 0.3578
+        },
+        "avgAttacksByRole": {
+          "guard": 3.3125,
+          "boat": 3.3438,
+          "clerk": 3.3438
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "inn/久守": {
+        "fights": 29,
+        "avgRounds": 3.4828,
+        "avgHpLostToHits": 130.1724,
+        "avgLowestTeamLife": 0.714,
+        "anyDownRate": 0.069,
+        "singleHitShares": {
+          "guard": 0.3737,
+          "boat": 0.3535,
+          "clerk": 0.2727
+        },
+        "avgAttacksByRole": {
+          "guard": 3.4138,
+          "boat": 3.4828,
+          "clerk": 3.4138
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "beach/寻常路障": {
+        "fights": 36,
+        "avgRounds": 3.5278,
+        "avgHpLostToHits": 114.3611,
+        "avgLowestTeamLife": 0.7531,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.3472,
+          "boat": 0.2778,
+          "clerk": 0.375
+        },
+        "avgAttacksByRole": {
+          "guard": 3.0556,
+          "boat": 3.5278,
+          "clerk": 3.5278
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "temple/寻常路障": {
+        "fights": 40,
+        "avgRounds": 4.55,
+        "avgHpLostToHits": 111.75,
+        "avgLowestTeamLife": 0.769,
+        "anyDownRate": 0.025,
+        "singleHitShares": {
+          "guard": 0.3732,
+          "boat": 0.338,
+          "clerk": 0.2887
+        },
+        "avgAttacksByRole": {
+          "guard": 3.575,
+          "boat": 4.525,
+          "clerk": 3.625
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "beach/强攻": {
+        "fights": 34,
+        "avgRounds": 3.2647,
+        "avgHpLostToHits": 88.7647,
+        "avgLowestTeamLife": 0.8216,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.4462,
+          "boat": 0.2308,
+          "clerk": 0.3231
+        },
+        "avgAttacksByRole": {
+          "guard": 2.3529,
+          "boat": 3.2647,
+          "clerk": 3.2059
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "temple/久守": {
+        "fights": 32,
+        "avgRounds": 4.4375,
+        "avgHpLostToHits": 110.7813,
+        "avgLowestTeamLife": 0.7784,
+        "anyDownRate": 0.0625,
+        "singleHitShares": {
+          "guard": 0.4,
+          "boat": 0.3727,
+          "clerk": 0.2273
+        },
+        "avgAttacksByRole": {
+          "guard": 3.4688,
+          "boat": 4.4063,
+          "clerk": 3.9375
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "inn/寻常路障": {
+        "fights": 35,
+        "avgRounds": 3.3714,
+        "avgHpLostToHits": 96.4286,
+        "avgLowestTeamLife": 0.7956,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.4271,
+          "boat": 0.2604,
+          "clerk": 0.3125
+        },
+        "avgAttacksByRole": {
+          "guard": 2.7429,
+          "boat": 3.3714,
+          "clerk": 3.3429
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "ferry/寻常路障": {
+        "fights": 31,
+        "avgRounds": 3.3226,
+        "avgHpLostToHits": 89.6774,
+        "avgLowestTeamLife": 0.8129,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.3934,
+          "boat": 0.2787,
+          "clerk": 0.3279
+        },
+        "avgAttacksByRole": {
+          "guard": 3.3226,
+          "boat": 3.3226,
+          "clerk": 3.3226
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "grove/强攻": {
+        "fights": 23,
+        "avgRounds": 3.5652,
+        "avgHpLostToHits": 122.3478,
+        "avgLowestTeamLife": 0.7514,
+        "anyDownRate": 0.1739,
+        "singleHitShares": {
+          "guard": 0.2125,
+          "boat": 0.225,
+          "clerk": 0.5625
+        },
+        "avgAttacksByRole": {
+          "guard": 2.9565,
+          "boat": 3.4783,
+          "clerk": 3.2609
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      }
+    }
+  },
+  "laterTripPressure": {
+    "4": {
+      "ordinary": {
+        "fights": 400,
+        "avgRounds": 2,
+        "avgHpLostToHits": 20.145,
+        "avgLowestTeamLife": 0.9693,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.4379,
+          "boat": 0.2619,
+          "clerk": 0.3002
+        },
+        "avgAttacksByRole": {
+          "guard": 1.0275,
+          "boat": 2,
+          "clerk": 1.6775
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "boss": {
+        "fights": 100,
+        "avgRounds": 10.12,
+        "avgHpLostToHits": 872.4,
+        "avgLowestTeamLife": 0.0217,
+        "anyDownRate": 0.97,
+        "singleHitShares": {
+          "guard": 0.4371,
+          "boat": 0.2829,
+          "clerk": 0.2801
+        },
+        "avgAttacksByRole": {
+          "guard": 7.92,
+          "boat": 8.66,
+          "clerk": 7.79
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      }
+    },
+    "6": {
+      "ordinary": {
+        "fights": 400,
+        "avgRounds": 2,
+        "avgHpLostToHits": 17.3825,
+        "avgLowestTeamLife": 0.9738,
+        "anyDownRate": 0,
+        "singleHitShares": {
+          "guard": 0.3918,
+          "boat": 0.2668,
+          "clerk": 0.3413
+        },
+        "avgAttacksByRole": {
+          "guard": 1,
+          "boat": 2,
+          "clerk": 1.6
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      },
+      "boss": {
+        "fights": 100,
+        "avgRounds": 10.37,
+        "avgHpLostToHits": 887.27,
+        "avgLowestTeamLife": 0.0714,
+        "anyDownRate": 0.88,
+        "singleHitShares": {
+          "guard": 0.4298,
+          "boat": 0.2837,
+          "clerk": 0.2865
+        },
+        "avgAttacksByRole": {
+          "guard": 8.3,
+          "boat": 8.98,
+          "clerk": 8.12
+        },
+        "skillBattleRates": {
+          "guard": 1,
+          "boat": 1,
+          "clerk": 1
+        }
+      }
+    }
+  },
+  "gold": {
+    "offers": 24000,
+    "hits": 2534,
+    "goldOptions": 2534,
+    "guarantees": 1434,
+    "longestDry": 9,
+    "naturalEligible": 17789,
+    "tripsWithGold": [
+      3487,
+      2492,
+      21
+    ],
+    "offerRate": 0.1056,
+    "naturalRate": 0.0618,
+    "byTrip": [
+      {
+        "trip": 1,
+        "byNumberFound": [
+          {
+            "trips": 787,
+            "wins": 0,
+            "winRate": 0
+          },
+          {
+            "trips": 211,
+            "wins": 0,
+            "winRate": 0
+          },
+          {
+            "trips": 2,
+            "wins": 0,
+            "winRate": 0
+          }
+        ]
+      },
+      {
+        "trip": 2,
+        "byNumberFound": [
+          {
+            "trips": 768,
+            "wins": 0,
+            "winRate": 0
+          },
+          {
+            "trips": 229,
+            "wins": 0,
+            "winRate": 0
+          },
+          {
+            "trips": 3,
+            "wins": 0,
+            "winRate": 0
+          }
+        ]
+      },
+      {
+        "trip": 3,
+        "byNumberFound": [
+          {
+            "trips": 270,
+            "wins": 0,
+            "winRate": 0
+          },
+          {
+            "trips": 726,
+            "wins": 104,
+            "winRate": 0.1433
+          },
+          {
+            "trips": 4,
+            "wins": 2,
+            "winRate": 0.5
+          }
+        ]
+      },
+      {
+        "trip": 4,
+        "byNumberFound": [
+          {
+            "trips": 646,
+            "wins": 5,
+            "winRate": 0.0077
+          },
+          {
+            "trips": 348,
+            "wins": 185,
+            "winRate": 0.5316
+          },
+          {
+            "trips": 6,
+            "wins": 6,
+            "winRate": 1
+          }
+        ]
+      },
+      {
+        "trip": 5,
+        "byNumberFound": [
+          {
+            "trips": 359,
+            "wins": 22,
+            "winRate": 0.0613
+          },
+          {
+            "trips": 640,
+            "wins": 524,
+            "winRate": 0.8187
+          },
+          {
+            "trips": 1,
+            "wins": 1,
+            "winRate": 1
+          }
+        ]
+      },
+      {
+        "trip": 6,
+        "byNumberFound": [
+          {
+            "trips": 657,
+            "wins": 119,
+            "winRate": 0.1811
+          },
+          {
+            "trips": 338,
+            "wins": 293,
+            "winRate": 0.8669
+          },
+          {
+            "trips": 5,
+            "wins": 5,
+            "winRate": 1
+          }
+        ]
+      }
+    ]
+  },
+  "comparedBoons": {
+    "edge": {
+      "samples": 5000,
+      "winLift": 0.145,
+      "rescued": 725,
+      "lost": 0,
+      "avgExtraBossDamage": 162.9938,
+      "avgExtraPartyHp": 18.4202
+    },
+    "meal": {
+      "samples": 5000,
+      "winLift": 0.1248,
+      "rescued": 625,
+      "lost": 1,
+      "avgExtraBossDamage": 146.1132,
+      "avgExtraPartyHp": 17.3844
+    },
+    "rope": {
+      "samples": 5000,
+      "winLift": 0.1398,
+      "rescued": 700,
+      "lost": 1,
+      "avgExtraBossDamage": 139.2322,
+      "avgExtraPartyHp": 18.6042
+    },
+    "herb": {
+      "samples": 5000,
+      "winLift": 0.14,
+      "rescued": 700,
+      "lost": 0,
+      "avgExtraBossDamage": 146.7532,
+      "avgExtraPartyHp": 19.1002
+    },
+    "goldEdge": {
+      "samples": 5000,
+      "winLift": 0.5372,
+      "rescued": 2686,
+      "lost": 0,
+      "avgExtraBossDamage": 323.6974,
+      "avgExtraPartyHp": 96.032
+    },
+    "goldRope": {
+      "samples": 5000,
+      "winLift": 0.461,
+      "rescued": 2305,
+      "lost": 0,
+      "avgExtraBossDamage": 288.6408,
+      "avgExtraPartyHp": 85.0948
+    },
+    "goldHerb": {
+      "samples": 5000,
+      "winLift": 0.5202,
+      "rescued": 2601,
+      "lost": 0,
+      "avgExtraBossDamage": 303.2126,
+      "avgExtraPartyHp": 80.852
+    }
+  },
+  "borderlineBoons": {
+    "edge": {
+      "samples": 3126,
+      "winLift": 0.2319,
+      "rescued": 725,
+      "lost": 0,
+      "avgExtraBossDamage": 179.3234,
+      "avgExtraPartyHp": 21.0099
+    },
+    "meal": {
+      "samples": 3126,
+      "winLift": 0.1999,
+      "rescued": 625,
+      "lost": 0,
+      "avgExtraBossDamage": 161.1987,
+      "avgExtraPartyHp": 19.7022
+    },
+    "rope": {
+      "samples": 3126,
+      "winLift": 0.2239,
+      "rescued": 700,
+      "lost": 0,
+      "avgExtraBossDamage": 161.016,
+      "avgExtraPartyHp": 21.031
+    },
+    "herb": {
+      "samples": 3126,
+      "winLift": 0.2239,
+      "rescued": 700,
+      "lost": 0,
+      "avgExtraBossDamage": 171.0339,
+      "avgExtraPartyHp": 22.5803
+    },
+    "goldEdge": {
+      "samples": 3126,
+      "winLift": 0.8592,
+      "rescued": 2686,
+      "lost": 0,
+      "avgExtraBossDamage": 313.9085,
+      "avgExtraPartyHp": 137.222
+    },
+    "goldRope": {
+      "samples": 3126,
+      "winLift": 0.7374,
+      "rescued": 2305,
+      "lost": 0,
+      "avgExtraBossDamage": 295.9187,
+      "avgExtraPartyHp": 115.636
+    },
+    "goldHerb": {
+      "samples": 3126,
+      "winLift": 0.8321,
+      "rescued": 2601,
+      "lost": 0,
+      "avgExtraBossDamage": 311.2537,
+      "avgExtraPartyHp": 113.2268
+    }
+  },
+  "actualOffers": {
+    "edge vs herb": {
+      "offers": 2983,
+      "leftWinLift": -0.0034,
+      "leftExtraBossDamage": 9.8652,
+      "exclusiveWins": 300
+    },
+    "herb vs rope": {
+      "offers": 2973,
+      "leftWinLift": 0.0027,
+      "leftExtraBossDamage": 7.7148,
+      "exclusiveWins": 280
+    },
+    "meal vs rope": {
+      "offers": 2965,
+      "leftWinLift": -0.0101,
+      "leftExtraBossDamage": 9.8543,
+      "exclusiveWins": 180
+    },
+    "edge vs goldRope": {
+      "offers": 190,
+      "leftWinLift": -0.3105,
+      "leftExtraBossDamage": -176.7263,
+      "exclusiveWins": 61
+    },
+    "herb vs meal": {
+      "offers": 2912,
+      "leftWinLift": 0.0134,
+      "leftExtraBossDamage": -0.0498,
+      "exclusiveWins": 213
+    },
+    "edge vs rope": {
+      "offers": 2898,
+      "leftWinLift": 0.0104,
+      "leftExtraBossDamage": 21.5335,
+      "exclusiveWins": 290
+    },
+    "goldRope vs meal": {
+      "offers": 181,
+      "leftWinLift": 0.4199,
+      "leftExtraBossDamage": 178.558,
+      "exclusiveWins": 76
+    },
+    "edge vs meal": {
+      "offers": 2950,
+      "leftWinLift": 0.0136,
+      "leftExtraBossDamage": 11.2793,
+      "exclusiveWins": 298
+    },
+    "goldRope vs rope": {
+      "offers": 196,
+      "leftWinLift": 0.3929,
+      "leftExtraBossDamage": 191.9235,
+      "exclusiveWins": 77
+    },
+    "goldHerb vs rope": {
+      "offers": 207,
+      "leftWinLift": 0.4444,
+      "leftExtraBossDamage": 199.7826,
+      "exclusiveWins": 92
+    },
+    "goldRope vs herb": {
+      "offers": 188,
+      "leftWinLift": 0.3936,
+      "leftExtraBossDamage": 174.9628,
+      "exclusiveWins": 76
+    },
+    "goldEdge vs rope": {
+      "offers": 167,
+      "leftWinLift": 0.3892,
+      "leftExtraBossDamage": 215.1976,
+      "exclusiveWins": 65
+    },
+    "goldHerb vs meal": {
+      "offers": 193,
+      "leftWinLift": 0.4922,
+      "leftExtraBossDamage": 201.5648,
+      "exclusiveWins": 95
+    },
+    "edge vs goldHerb": {
+      "offers": 209,
+      "leftWinLift": -0.4163,
+      "leftExtraBossDamage": -173.5407,
+      "exclusiveWins": 87
+    },
+    "goldEdge vs meal": {
+      "offers": 191,
+      "leftWinLift": 0.4084,
+      "leftExtraBossDamage": 201.6545,
+      "exclusiveWins": 78
+    },
+    "edge vs goldEdge": {
+      "offers": 194,
+      "leftWinLift": -0.4845,
+      "leftExtraBossDamage": -190.6856,
+      "exclusiveWins": 94
+    },
+    "goldHerb vs herb": {
+      "offers": 204,
+      "leftWinLift": 0.4265,
+      "leftExtraBossDamage": 183.3922,
+      "exclusiveWins": 87
+    },
+    "goldEdge vs herb": {
+      "offers": 199,
+      "leftWinLift": 0.4523,
+      "leftExtraBossDamage": 187.0704,
+      "exclusiveWins": 90
+    }
+  },
+  "examples": {
+    "3": {
+      "seed": 1021,
+      "outcomes": [
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "rope",
+            "edge",
+            "herb",
+            "herb"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "rope",
+            "edge",
+            "meal"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": true,
+          "optimal": true,
+          "boons": [
+            "edge",
+            "goldRope",
+            "rope",
+            "herb"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "rope",
+            "herb",
+            "meal"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": true,
+          "boons": [
+            "rope",
+            "rope",
+            "edge",
+            "goldEdge"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "meal",
+            "edge",
+            "rope",
+            "herb"
+          ],
+          "stage": "boss"
+        }
+      ]
+    },
+    "4": {
+      "seed": 1001,
+      "outcomes": [
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "meal",
+            "rope",
+            "edge"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "herb",
+            "rope",
+            "herb"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "rope",
+            "goldRope",
+            "rope",
+            "rope"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": true,
+          "optimal": true,
+          "boons": [
+            "meal",
+            "edge",
+            "goldRope",
+            "rope"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": true,
+          "boons": [
+            "edge",
+            "goldRope",
+            "meal",
+            "rope"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "rope",
+            "herb",
+            "herb"
+          ],
+          "stage": "boss"
+        }
+      ]
+    },
+    "5": {
+      "seed": 1003,
+      "outcomes": [
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "meal",
+            "rope",
+            "meal"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "meal",
+            "herb",
+            "rope"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": true,
+          "boons": [
+            "rope",
+            "goldHerb",
+            "edge",
+            "herb"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "meal",
+            "edge",
+            "herb",
+            "herb"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": true,
+          "optimal": true,
+          "boons": [
+            "edge",
+            "rope",
+            "herb",
+            "goldEdge"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": true,
+          "boons": [
+            "edge",
+            "rope",
+            "herb",
+            "meal"
+          ],
+          "stage": "boss"
+        }
+      ]
+    },
+    "6": {
+      "seed": 1002,
+      "outcomes": [
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "meal",
+            "rope",
+            "herb"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "goldHerb",
+            "rope",
+            "meal"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "rope",
+            "edge",
+            "meal"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": true,
+          "boons": [
+            "meal",
+            "edge",
+            "meal",
+            "goldRope"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": false,
+          "optimal": false,
+          "boons": [
+            "edge",
+            "rope",
+            "herb",
+            "meal"
+          ],
+          "stage": "boss"
+        },
+        {
+          "win": true,
+          "optimal": true,
+          "boons": [
+            "rope",
+            "goldEdge",
+            "rope",
+            "meal"
+          ],
+          "stage": "boss"
+        }
+      ]
+    }
+  },
+  "policies": {
+    "weapons": {
+      "campaign": [
+        {
+          "trip": 1,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 1318,
+          "avgBossRounds": 6.731,
+          "avgPower": 419,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 2,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 832,
+          "avgBossRounds": 8.286,
+          "avgPower": 746,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 3,
+          "wins": 46,
+          "winRate": 0.046,
+          "cumulative": 0.046,
+          "bossReached": 1,
+          "bossWipes": 954,
+          "avgBossHpLeft": 324,
+          "avgBossRounds": 10.184,
+          "avgPower": 915,
+          "powerAboveBoss": 0,
+          "avgGold": 242.316,
+          "avgDraws": 17.172
+        },
+        {
+          "trip": 4,
+          "wins": 145,
+          "winRate": 0.145,
+          "cumulative": 0.19,
+          "bossReached": 1,
+          "bossWipes": 855,
+          "avgBossHpLeft": 247,
+          "avgBossRounds": 10.191,
+          "avgPower": 988,
+          "powerAboveBoss": 0.561,
+          "avgGold": 217.17,
+          "avgDraws": 15.39
+        },
+        {
+          "trip": 5,
+          "wins": 534,
+          "winRate": 0.534,
+          "cumulative": 0.701,
+          "bossReached": 1,
+          "bossWipes": 466,
+          "avgBossHpLeft": 97,
+          "avgBossRounds": 10.212,
+          "avgPower": 1028,
+          "powerAboveBoss": 0.936,
+          "avgGold": 118.364,
+          "avgDraws": 8.388
+        },
+        {
+          "trip": 6,
+          "wins": 389,
+          "winRate": 0.389,
+          "cumulative": 0.906,
+          "bossReached": 1,
+          "bossWipes": 611,
+          "avgBossHpLeft": 114,
+          "avgBossRounds": 10.379,
+          "avgPower": 1048,
+          "powerAboveBoss": 0.988,
+          "avgGold": 155.194,
+          "avgDraws": 10.998
+        }
+      ],
+      "economy": [
+        {
+          "trip": 1,
+          "avgPulls": 18,
+          "avgGuaranteed": 1,
+          "guaranteedUnlockRate": 1,
+          "naturalRareRate": 0.0502,
+          "duplicateRate": 0.6047,
+          "rareDuplicateRate": 0.0761,
+          "avgRefund": 43.137,
+          "avgHeroUnlocks": 3.357,
+          "avgGearUnlocks": 3.759,
+          "avgSpent": 269,
+          "avgUnusedGold": 28.137,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 745.531,
+          "avgChanged": {
+            "heroes": 2.571,
+            "weapons": 2.913,
+            "armor": 2.913
+          },
+          "avgUpgrades": {
+            "hero": 1,
+            "weapon": 3,
+            "armor": 0
+          },
+          "avgRareEquipped": {
+            "heroes": 1.036,
+            "weapons": 0.351,
+            "armor": 0.326
+          },
+          "avgUsedNew": {
+            "heroes": 2.571,
+            "weapons": 1.908,
+            "armor": 1.851
+          }
+        },
+        {
+          "trip": 2,
+          "avgPulls": 18,
+          "avgGuaranteed": 2,
+          "guaranteedUnlockRate": 0.981,
+          "naturalRareRate": 0.0494,
+          "duplicateRate": 0.8082,
+          "rareDuplicateRate": 0.1928,
+          "avgRefund": 64.96,
+          "avgHeroUnlocks": 1.859,
+          "avgGearUnlocks": 1.593,
+          "avgSpent": 325.396,
+          "avgUnusedGold": 21.701,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 915.346,
+          "avgChanged": {
+            "heroes": 1.454,
+            "weapons": 1.305,
+            "armor": 1.742
+          },
+          "avgUpgrades": {
+            "hero": 2.237,
+            "weapon": 1.667,
+            "armor": 0.097
+          },
+          "avgRareEquipped": {
+            "heroes": 2.395,
+            "weapons": 0.786,
+            "armor": 0.785
+          },
+          "avgUsedNew": {
+            "heroes": 1.454,
+            "weapons": 0.435,
+            "armor": 0.818
+          }
+        },
+        {
+          "trip": 3,
+          "avgPulls": 17.172,
+          "avgGuaranteed": 1.908,
+          "guaranteedUnlockRate": 0.4984,
+          "naturalRareRate": 0.0542,
+          "duplicateRate": 0.9231,
+          "rareDuplicateRate": 0.6278,
+          "avgRefund": 80.247,
+          "avgHeroUnlocks": 0.733,
+          "avgGearUnlocks": 0.587,
+          "avgSpent": 304.842,
+          "avgUnusedGold": 39.422,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 988.278,
+          "avgChanged": {
+            "heroes": 0.597,
+            "weapons": 0.462,
+            "armor": 0.728
+          },
+          "avgUpgrades": {
+            "hero": 0.971,
+            "weapon": 1.891,
+            "armor": 0.127
+          },
+          "avgRareEquipped": {
+            "heroes": 2.992,
+            "weapons": 0.998,
+            "armor": 0.994
+          },
+          "avgUsedNew": {
+            "heroes": 0.597,
+            "weapons": 0.212,
+            "armor": 0.298
+          }
+        },
+        {
+          "trip": 4,
+          "avgPulls": 15.39,
+          "avgGuaranteed": 1.71,
+          "guaranteedUnlockRate": 0.0094,
+          "naturalRareRate": 0.0481,
+          "duplicateRate": 0.9949,
+          "rareDuplicateRate": 0.9932,
+          "avgRefund": 83.119,
+          "avgHeroUnlocks": 0.031,
+          "avgGearUnlocks": 0.048,
+          "avgSpent": 295.154,
+          "avgUnusedGold": 44.557,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1027.729,
+          "avgChanged": {
+            "heroes": 0.008,
+            "weapons": 0.352,
+            "armor": 0.052
+          },
+          "avgUpgrades": {
+            "hero": 1.46,
+            "weapon": 0.089,
+            "armor": 2.047
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0.008,
+            "weapons": 0.002,
+            "armor": 0.028
+          }
+        },
+        {
+          "trip": 5,
+          "avgPulls": 8.388,
+          "avgGuaranteed": 0.932,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0.0494,
+          "duplicateRate": 0.9985,
+          "rareDuplicateRate": 1,
+          "avgRefund": 45.505,
+          "avgHeroUnlocks": 0.01,
+          "avgGearUnlocks": 0.003,
+          "avgSpent": 162.113,
+          "avgUnusedGold": 46.313,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1047.985,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0.004,
+            "armor": 0.002
+          },
+          "avgUpgrades": {
+            "hero": 0.925,
+            "weapon": 0.002,
+            "armor": 0.564
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.002
+          }
+        },
+        {
+          "trip": 6,
+          "avgPulls": 10.998,
+          "avgGuaranteed": 1.128,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0.0498,
+          "duplicateRate": 0.999,
+          "rareDuplicateRate": 1,
+          "avgRefund": 59.081,
+          "avgHeroUnlocks": 0.004,
+          "avgGearUnlocks": 0.007,
+          "avgSpent": 214.783,
+          "avgUnusedGold": 45.805,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1071.62,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.002
+          },
+          "avgUpgrades": {
+            "hero": 1.166,
+            "weapon": 0.029,
+            "armor": 0.428
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0
+          }
+        }
+      ]
+    },
+    "armor": {
+      "campaign": [
+        {
+          "trip": 1,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 1318,
+          "avgBossRounds": 6.731,
+          "avgPower": 419,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 2,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 878,
+          "avgBossRounds": 8.879,
+          "avgPower": 662,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 3,
+          "wins": 17,
+          "winRate": 0.017,
+          "cumulative": 0.017,
+          "bossReached": 1,
+          "bossWipes": 983,
+          "avgBossHpLeft": 375,
+          "avgBossRounds": 10.758,
+          "avgPower": 836,
+          "powerAboveBoss": 0,
+          "avgGold": 249.682,
+          "avgDraws": 17.694
+        },
+        {
+          "trip": 4,
+          "wins": 105,
+          "winRate": 0.105,
+          "cumulative": 0.122,
+          "bossReached": 1,
+          "bossWipes": 895,
+          "avgBossHpLeft": 266,
+          "avgBossRounds": 10.648,
+          "avgPower": 934,
+          "powerAboveBoss": 0,
+          "avgGold": 227.33,
+          "avgDraws": 16.11
+        },
+        {
+          "trip": 5,
+          "wins": 516,
+          "winRate": 0.516,
+          "cumulative": 0.629,
+          "bossReached": 1,
+          "bossWipes": 484,
+          "avgBossHpLeft": 94,
+          "avgBossRounds": 10.447,
+          "avgPower": 1006,
+          "powerAboveBoss": 0.872,
+          "avgGold": 122.936,
+          "avgDraws": 8.712
+        },
+        {
+          "trip": 6,
+          "wins": 363,
+          "winRate": 0.363,
+          "cumulative": 0.873,
+          "bossReached": 1,
+          "bossWipes": 637,
+          "avgBossHpLeft": 112,
+          "avgBossRounds": 10.537,
+          "avgPower": 1033,
+          "powerAboveBoss": 0.986,
+          "avgGold": 161.798,
+          "avgDraws": 11.466
+        }
+      ],
+      "economy": [
+        {
+          "trip": 1,
+          "avgPulls": 18,
+          "avgGuaranteed": 1,
+          "guaranteedUnlockRate": 1,
+          "naturalRareRate": 0.0502,
+          "duplicateRate": 0.6047,
+          "rareDuplicateRate": 0.0761,
+          "avgRefund": 43.137,
+          "avgHeroUnlocks": 3.357,
+          "avgGearUnlocks": 3.759,
+          "avgSpent": 269,
+          "avgUnusedGold": 28.137,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 661.68,
+          "avgChanged": {
+            "heroes": 2.571,
+            "weapons": 2.913,
+            "armor": 2.913
+          },
+          "avgUpgrades": {
+            "hero": 1,
+            "weapon": 0,
+            "armor": 3
+          },
+          "avgRareEquipped": {
+            "heroes": 1.036,
+            "weapons": 0.351,
+            "armor": 0.326
+          },
+          "avgUsedNew": {
+            "heroes": 2.571,
+            "weapons": 1.908,
+            "armor": 1.851
+          }
+        },
+        {
+          "trip": 2,
+          "avgPulls": 18,
+          "avgGuaranteed": 2,
+          "guaranteedUnlockRate": 0.981,
+          "naturalRareRate": 0.0494,
+          "duplicateRate": 0.8082,
+          "rareDuplicateRate": 0.1928,
+          "avgRefund": 64.96,
+          "avgHeroUnlocks": 1.859,
+          "avgGearUnlocks": 1.593,
+          "avgSpent": 317.42,
+          "avgUnusedGold": 29.677,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 835.662,
+          "avgChanged": {
+            "heroes": 1.454,
+            "weapons": 1.648,
+            "armor": 1.524
+          },
+          "avgUpgrades": {
+            "hero": 2,
+            "weapon": 0.345,
+            "armor": 1.733
+          },
+          "avgRareEquipped": {
+            "heroes": 2.395,
+            "weapons": 0.786,
+            "armor": 0.785
+          },
+          "avgUsedNew": {
+            "heroes": 1.454,
+            "weapons": 0.775,
+            "armor": 0.635
+          }
+        },
+        {
+          "trip": 3,
+          "avgPulls": 17.694,
+          "avgGuaranteed": 1.966,
+          "guaranteedUnlockRate": 0.4908,
+          "naturalRareRate": 0.0542,
+          "duplicateRate": 0.9243,
+          "rareDuplicateRate": 0.6338,
+          "avgRefund": 82.92,
+          "avgHeroUnlocks": 0.742,
+          "avgGearUnlocks": 0.598,
+          "avgSpent": 338.492,
+          "avgUnusedGold": 23.787,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 933.761,
+          "avgChanged": {
+            "heroes": 0.604,
+            "weapons": 0.741,
+            "armor": 0.913
+          },
+          "avgUpgrades": {
+            "hero": 0,
+            "weapon": 1.712,
+            "armor": 2.117
+          },
+          "avgRareEquipped": {
+            "heroes": 2.999,
+            "weapons": 1,
+            "armor": 0.999
+          },
+          "avgUsedNew": {
+            "heroes": 0.604,
+            "weapons": 0.294,
+            "armor": 0.257
+          }
+        },
+        {
+          "trip": 4,
+          "avgPulls": 16.11,
+          "avgGuaranteed": 1.79,
+          "guaranteedUnlockRate": 0.0011,
+          "naturalRareRate": 0.0484,
+          "duplicateRate": 0.9962,
+          "rareDuplicateRate": 0.9992,
+          "avgRefund": 87.226,
+          "avgHeroUnlocks": 0.025,
+          "avgGearUnlocks": 0.036,
+          "avgSpent": 292.922,
+          "avgUnusedGold": 45.421,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1005.961,
+          "avgChanged": {
+            "heroes": 0.001,
+            "weapons": 0.013,
+            "armor": 0.129
+          },
+          "avgUpgrades": {
+            "hero": 2.298,
+            "weapon": 0.855,
+            "armor": 0.043
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0.001,
+            "weapons": 0.011,
+            "armor": 0.001
+          }
+        },
+        {
+          "trip": 5,
+          "avgPulls": 8.712,
+          "avgGuaranteed": 0.968,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0.05,
+          "duplicateRate": 0.9987,
+          "rareDuplicateRate": 1,
+          "avgRefund": 47.312,
+          "avgHeroUnlocks": 0.007,
+          "avgGearUnlocks": 0.004,
+          "avgSpent": 163.553,
+          "avgUnusedGold": 52.116,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1032.826,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0.011,
+            "armor": 0
+          },
+          "avgUpgrades": {
+            "hero": 0.838,
+            "weapon": 0.608,
+            "armor": 0
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0.001,
+            "armor": 0
+          }
+        },
+        {
+          "trip": 6,
+          "avgPulls": 11.466,
+          "avgGuaranteed": 1.147,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0.0493,
+          "duplicateRate": 0.999,
+          "rareDuplicateRate": 1,
+          "avgRefund": 61.345,
+          "avgHeroUnlocks": 0.004,
+          "avgGearUnlocks": 0.007,
+          "avgSpent": 213.702,
+          "avgUnusedGold": 61.557,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1061.179,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0.002,
+            "armor": 0
+          },
+          "avgUpgrades": {
+            "hero": 0.829,
+            "weapon": 0.928,
+            "armor": 0
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0
+          }
+        }
+      ]
+    },
+    "single": {
+      "campaign": [
+        {
+          "trip": 1,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 1318,
+          "avgBossRounds": 6.731,
+          "avgPower": 419,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 2,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 784,
+          "avgBossRounds": 8.757,
+          "avgPower": 746,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 3,
+          "wins": 106,
+          "winRate": 0.106,
+          "cumulative": 0.106,
+          "bossReached": 1,
+          "bossWipes": 894,
+          "avgBossHpLeft": 253,
+          "avgBossRounds": 10.344,
+          "avgPower": 945,
+          "powerAboveBoss": 0,
+          "avgGold": 227.076,
+          "avgDraws": 16.092
+        },
+        {
+          "trip": 4,
+          "wins": 196,
+          "winRate": 0.196,
+          "cumulative": 0.301,
+          "bossReached": 1,
+          "bossWipes": 804,
+          "avgBossHpLeft": 196,
+          "avgBossRounds": 10.233,
+          "avgPower": 1014,
+          "powerAboveBoss": 0.877,
+          "avgGold": 204.216,
+          "avgDraws": 14.472
+        },
+        {
+          "trip": 5,
+          "wins": 547,
+          "winRate": 0.547,
+          "cumulative": 0.775,
+          "bossReached": 1,
+          "bossWipes": 453,
+          "avgBossHpLeft": 84,
+          "avgBossRounds": 10.117,
+          "avgPower": 1039,
+          "powerAboveBoss": 0.998,
+          "avgGold": 115.062,
+          "avgDraws": 8.154
+        },
+        {
+          "trip": 6,
+          "wins": 417,
+          "winRate": 0.417,
+          "cumulative": 0.942,
+          "bossReached": 1,
+          "bossWipes": 583,
+          "avgBossHpLeft": 107,
+          "avgBossRounds": 10.317,
+          "avgPower": 1055,
+          "powerAboveBoss": 1,
+          "avgGold": 148.082,
+          "avgDraws": 10.494
+        }
+      ],
+      "economy": [
+        {
+          "trip": 1,
+          "avgPulls": 18,
+          "avgGuaranteed": 1,
+          "guaranteedUnlockRate": 1,
+          "naturalRareRate": 0.0502,
+          "duplicateRate": 0.6047,
+          "rareDuplicateRate": 0.0761,
+          "avgRefund": 43.137,
+          "avgHeroUnlocks": 3.357,
+          "avgGearUnlocks": 3.759,
+          "avgSpent": 263,
+          "avgUnusedGold": 34.137,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 745.631,
+          "avgChanged": {
+            "heroes": 2.571,
+            "weapons": 2.913,
+            "armor": 2.913
+          },
+          "avgUpgrades": {
+            "hero": 3,
+            "weapon": 1,
+            "armor": 0
+          },
+          "avgRareEquipped": {
+            "heroes": 1.036,
+            "weapons": 0.351,
+            "armor": 0.326
+          },
+          "avgUsedNew": {
+            "heroes": 2.571,
+            "weapons": 1.908,
+            "armor": 1.851
+          }
+        },
+        {
+          "trip": 2,
+          "avgPulls": 18,
+          "avgGuaranteed": 2,
+          "guaranteedUnlockRate": 0.981,
+          "naturalRareRate": 0.0494,
+          "duplicateRate": 0.8082,
+          "rareDuplicateRate": 0.1928,
+          "avgRefund": 64.96,
+          "avgHeroUnlocks": 1.859,
+          "avgGearUnlocks": 1.593,
+          "avgSpent": 335.584,
+          "avgUnusedGold": 17.513,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 944.837,
+          "avgChanged": {
+            "heroes": 1.454,
+            "weapons": 1.617,
+            "armor": 1.742
+          },
+          "avgUpgrades": {
+            "hero": 1.987,
+            "weapon": 2,
+            "armor": 0.013
+          },
+          "avgRareEquipped": {
+            "heroes": 2.395,
+            "weapons": 0.786,
+            "armor": 0.785
+          },
+          "avgUsedNew": {
+            "heroes": 1.454,
+            "weapons": 0.763,
+            "armor": 0.818
+          }
+        },
+        {
+          "trip": 3,
+          "avgPulls": 16.092,
+          "avgGuaranteed": 1.788,
+          "guaranteedUnlockRate": 0.5134,
+          "naturalRareRate": 0.0538,
+          "duplicateRate": 0.9214,
+          "rareDuplicateRate": 0.6157,
+          "avgRefund": 74.826,
+          "avgHeroUnlocks": 0.697,
+          "avgGearUnlocks": 0.568,
+          "avgSpent": 287.92,
+          "avgUnusedGold": 31.495,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1014.162,
+          "avgChanged": {
+            "heroes": 0.57,
+            "weapons": 0.734,
+            "armor": 0.705
+          },
+          "avgUpgrades": {
+            "hero": 0.905,
+            "weapon": 1.776,
+            "armor": 0.16
+          },
+          "avgRareEquipped": {
+            "heroes": 2.965,
+            "weapons": 0.996,
+            "armor": 0.988
+          },
+          "avgUsedNew": {
+            "heroes": 0.57,
+            "weapons": 0.21,
+            "armor": 0.288
+          }
+        },
+        {
+          "trip": 4,
+          "avgPulls": 14.472,
+          "avgGuaranteed": 1.608,
+          "guaranteedUnlockRate": 0.0305,
+          "naturalRareRate": 0.0492,
+          "duplicateRate": 0.9914,
+          "rareDuplicateRate": 0.9772,
+          "avgRefund": 77.823,
+          "avgHeroUnlocks": 0.062,
+          "avgGearUnlocks": 0.063,
+          "avgSpent": 259.36,
+          "avgUnusedGold": 54.174,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1038.957,
+          "avgChanged": {
+            "heroes": 0.035,
+            "weapons": 0.012,
+            "armor": 0.071
+          },
+          "avgUpgrades": {
+            "hero": 0.107,
+            "weapon": 1.082,
+            "armor": 1.904
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0.035,
+            "weapons": 0.004,
+            "armor": 0.035
+          }
+        },
+        {
+          "trip": 5,
+          "avgPulls": 8.154,
+          "avgGuaranteed": 0.906,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0.0484,
+          "duplicateRate": 0.9979,
+          "rareDuplicateRate": 1,
+          "avgRefund": 44.194,
+          "avgHeroUnlocks": 0.012,
+          "avgGearUnlocks": 0.005,
+          "avgSpent": 159.037,
+          "avgUnusedGold": 54.393,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1054.853,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.005
+          },
+          "avgUpgrades": {
+            "hero": 0.496,
+            "weapon": 0.272,
+            "armor": 0.772
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.004
+          }
+        },
+        {
+          "trip": 6,
+          "avgPulls": 10.494,
+          "avgGuaranteed": 1.108,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0.0501,
+          "duplicateRate": 0.9987,
+          "rareDuplicateRate": 1,
+          "avgRefund": 56.538,
+          "avgHeroUnlocks": 0.007,
+          "avgGearUnlocks": 0.007,
+          "avgSpent": 217.658,
+          "avgUnusedGold": 41.355,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1077.303,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.003
+          },
+          "avgUpgrades": {
+            "hero": 1.062,
+            "weapon": 0.077,
+            "armor": 0.59
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.001
+          }
+        }
+      ]
+    },
+    "saveRemainder": {
+      "campaign": [
+        {
+          "trip": 1,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 1318,
+          "avgBossRounds": 6.731,
+          "avgPower": 419,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 2,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 866,
+          "avgBossRounds": 8.495,
+          "avgPower": 705,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 3,
+          "wins": 78,
+          "winRate": 0.078,
+          "cumulative": 0.078,
+          "bossReached": 1,
+          "bossWipes": 922,
+          "avgBossHpLeft": 275,
+          "avgBossRounds": 10.448,
+          "avgPower": 926,
+          "powerAboveBoss": 0,
+          "avgGold": 234.188,
+          "avgDraws": 16.596
+        },
+        {
+          "trip": 4,
+          "wins": 214,
+          "winRate": 0.214,
+          "cumulative": 0.291,
+          "bossReached": 1,
+          "bossWipes": 786,
+          "avgBossHpLeft": 187,
+          "avgBossRounds": 10.35,
+          "avgPower": 1007,
+          "powerAboveBoss": 0.835,
+          "avgGold": 199.644,
+          "avgDraws": 14.148
+        },
+        {
+          "trip": 5,
+          "wins": 543,
+          "winRate": 0.543,
+          "cumulative": 0.777,
+          "bossReached": 1,
+          "bossWipes": 457,
+          "avgBossHpLeft": 87,
+          "avgBossRounds": 10.197,
+          "avgPower": 1034,
+          "powerAboveBoss": 0.984,
+          "avgGold": 116.078,
+          "avgDraws": 8.226
+        },
+        {
+          "trip": 6,
+          "wins": 393,
+          "winRate": 0.393,
+          "cumulative": 0.936,
+          "bossReached": 1,
+          "bossWipes": 607,
+          "avgBossHpLeft": 110,
+          "avgBossRounds": 10.356,
+          "avgPower": 1051,
+          "powerAboveBoss": 0.998,
+          "avgGold": 154.178,
+          "avgDraws": 10.926
+        }
+      ],
+      "economy": [
+        {
+          "trip": 1,
+          "avgPulls": 10,
+          "avgGuaranteed": 1,
+          "guaranteedUnlockRate": 1,
+          "naturalRareRate": 0.0519,
+          "duplicateRate": 0.4773,
+          "rareDuplicateRate": 0.0116,
+          "avgRefund": 17.528,
+          "avgHeroUnlocks": 2.477,
+          "avgGearUnlocks": 2.75,
+          "avgSpent": 262.456,
+          "avgUnusedGold": 9.072,
+          "avgUnusedTickets": 8,
+          "avgPowerAfter": 705.435,
+          "avgChanged": {
+            "heroes": 2.023,
+            "weapons": 2.607,
+            "armor": 2.592
+          },
+          "avgUpgrades": {
+            "hero": 3,
+            "weapon": 0.992,
+            "armor": 0
+          },
+          "avgRareEquipped": {
+            "heroes": 0.877,
+            "weapons": 0.297,
+            "armor": 0.276
+          },
+          "avgUsedNew": {
+            "heroes": 2.023,
+            "weapons": 1.398,
+            "armor": 1.352
+          }
+        },
+        {
+          "trip": 2,
+          "avgPulls": 20,
+          "avgGuaranteed": 2,
+          "guaranteedUnlockRate": 0.981,
+          "naturalRareRate": 0.0486,
+          "duplicateRate": 0.7497,
+          "rareDuplicateRate": 0.1458,
+          "avgRefund": 64.898,
+          "avgHeroUnlocks": 2.584,
+          "avgGearUnlocks": 2.423,
+          "avgSpent": 309.152,
+          "avgUnusedGold": 18.818,
+          "avgUnusedTickets": 6,
+          "avgPowerAfter": 926.348,
+          "avgChanged": {
+            "heroes": 1.713,
+            "weapons": 1.985,
+            "armor": 2.14
+          },
+          "avgUpgrades": {
+            "hero": 1.144,
+            "weapon": 2.008,
+            "armor": 0.856
+          },
+          "avgRareEquipped": {
+            "heroes": 2.358,
+            "weapons": 0.774,
+            "armor": 0.773
+          },
+          "avgUsedNew": {
+            "heroes": 1.713,
+            "weapons": 1.128,
+            "armor": 1.229
+          }
+        },
+        {
+          "trip": 3,
+          "avgPulls": 18.44,
+          "avgGuaranteed": 1.844,
+          "guaranteedUnlockRate": 0.5038,
+          "naturalRareRate": 0.0532,
+          "duplicateRate": 0.9151,
+          "rareDuplicateRate": 0.6131,
+          "avgRefund": 84.021,
+          "avgHeroUnlocks": 0.837,
+          "avgGearUnlocks": 0.728,
+          "avgSpent": 300.42,
+          "avgUnusedGold": 36.607,
+          "avgUnusedTickets": 4.156,
+          "avgPowerAfter": 1006.872,
+          "avgChanged": {
+            "heroes": 0.617,
+            "weapons": 0.932,
+            "armor": 0.818
+          },
+          "avgUpgrades": {
+            "hero": 1.708,
+            "weapon": 1.082,
+            "armor": 0.293
+          },
+          "avgRareEquipped": {
+            "heroes": 2.975,
+            "weapons": 0.996,
+            "armor": 0.989
+          },
+          "avgUsedNew": {
+            "heroes": 0.617,
+            "weapons": 0.222,
+            "armor": 0.359
+          }
+        },
+        {
+          "trip": 4,
+          "avgPulls": 15.72,
+          "avgGuaranteed": 1.572,
+          "guaranteedUnlockRate": 0.0235,
+          "naturalRareRate": 0.0504,
+          "duplicateRate": 0.9905,
+          "rareDuplicateRate": 0.9829,
+          "avgRefund": 83.431,
+          "avgHeroUnlocks": 0.072,
+          "avgGearUnlocks": 0.077,
+          "avgSpent": 268.96,
+          "avgUnusedGold": 50.722,
+          "avgUnusedTickets": 2.584,
+          "avgPowerAfter": 1034.002,
+          "avgChanged": {
+            "heroes": 0.024,
+            "weapons": 0.012,
+            "armor": 0.076
+          },
+          "avgUpgrades": {
+            "hero": 0.146,
+            "weapon": 1.552,
+            "armor": 1.23
+          },
+          "avgRareEquipped": {
+            "heroes": 2.999,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0.024,
+            "weapons": 0.004,
+            "armor": 0.046
+          }
+        },
+        {
+          "trip": 5,
+          "avgPulls": 9.14,
+          "avgGuaranteed": 0.914,
+          "guaranteedUnlockRate": 0.0011,
+          "naturalRareRate": 0.0473,
+          "duplicateRate": 0.9973,
+          "rareDuplicateRate": 0.9992,
+          "avgRefund": 48.637,
+          "avgHeroUnlocks": 0.015,
+          "avgGearUnlocks": 0.01,
+          "avgSpent": 164.292,
+          "avgUnusedGold": 51.145,
+          "avgUnusedTickets": 1.67,
+          "avgPowerAfter": 1050.911,
+          "avgChanged": {
+            "heroes": 0.001,
+            "weapons": 0,
+            "armor": 0.024
+          },
+          "avgUpgrades": {
+            "hero": 0.494,
+            "weapon": 0.472,
+            "armor": 0.535
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0.001,
+            "weapons": 0,
+            "armor": 0.007
+          }
+        },
+        {
+          "trip": 6,
+          "avgPulls": 11.5,
+          "avgGuaranteed": 1.15,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0.0496,
+          "duplicateRate": 0.9987,
+          "rareDuplicateRate": 1,
+          "avgRefund": 61.534,
+          "avgHeroUnlocks": 0.008,
+          "avgGearUnlocks": 0.007,
+          "avgSpent": 226.234,
+          "avgUnusedGold": 40.623,
+          "avgUnusedTickets": 1.096,
+          "avgPowerAfter": 1074.69,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.015
+          },
+          "avgUpgrades": {
+            "hero": 1.138,
+            "weapon": 0.107,
+            "armor": 0.508
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.001
+          }
+        }
+      ]
+    },
+    "afterTwoTrips": {
+      "campaign": [
+        {
+          "trip": 1,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 1318,
+          "avgBossRounds": 6.731,
+          "avgPower": 419,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 2,
+          "wins": 0,
+          "winRate": 0,
+          "cumulative": 0,
+          "bossReached": 1,
+          "bossWipes": 1000,
+          "avgBossHpLeft": 1156,
+          "avgBossRounds": 7.506,
+          "avgPower": 530,
+          "powerAboveBoss": 0,
+          "avgGold": 254,
+          "avgDraws": 18
+        },
+        {
+          "trip": 3,
+          "wins": 107,
+          "winRate": 0.107,
+          "cumulative": 0.107,
+          "bossReached": 1,
+          "bossWipes": 893,
+          "avgBossHpLeft": 252,
+          "avgBossRounds": 10.344,
+          "avgPower": 945,
+          "powerAboveBoss": 0,
+          "avgGold": 226.822,
+          "avgDraws": 16.074
+        },
+        {
+          "trip": 4,
+          "wins": 196,
+          "winRate": 0.196,
+          "cumulative": 0.302,
+          "bossReached": 1,
+          "bossWipes": 804,
+          "avgBossHpLeft": 196,
+          "avgBossRounds": 10.231,
+          "avgPower": 1014,
+          "powerAboveBoss": 0.876,
+          "avgGold": 204.216,
+          "avgDraws": 14.472
+        },
+        {
+          "trip": 5,
+          "wins": 548,
+          "winRate": 0.548,
+          "cumulative": 0.777,
+          "bossReached": 1,
+          "bossWipes": 452,
+          "avgBossHpLeft": 84,
+          "avgBossRounds": 10.114,
+          "avgPower": 1039,
+          "powerAboveBoss": 0.998,
+          "avgGold": 114.808,
+          "avgDraws": 8.136
+        },
+        {
+          "trip": 6,
+          "wins": 419,
+          "winRate": 0.419,
+          "cumulative": 0.942,
+          "bossReached": 1,
+          "bossWipes": 581,
+          "avgBossHpLeft": 107,
+          "avgBossRounds": 10.315,
+          "avgPower": 1055,
+          "powerAboveBoss": 1,
+          "avgGold": 147.574,
+          "avgDraws": 10.458
+        }
+      ],
+      "economy": [
+        {
+          "trip": 1,
+          "avgPulls": 0,
+          "avgGuaranteed": 0,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0,
+          "duplicateRate": 0,
+          "rareDuplicateRate": 0,
+          "avgRefund": 0,
+          "avgHeroUnlocks": 0,
+          "avgGearUnlocks": 0,
+          "avgSpent": 195,
+          "avgUnusedGold": 59,
+          "avgUnusedTickets": 18,
+          "avgPowerAfter": 530,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0
+          },
+          "avgUpgrades": {
+            "hero": 3,
+            "weapon": 0,
+            "armor": 0
+          },
+          "avgRareEquipped": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0
+          }
+        },
+        {
+          "trip": 2,
+          "avgPulls": 36,
+          "avgGuaranteed": 3,
+          "guaranteedUnlockRate": 0.9873,
+          "naturalRareRate": 0.0498,
+          "duplicateRate": 0.7064,
+          "rareDuplicateRate": 0.1462,
+          "avgRefund": 108.097,
+          "avgHeroUnlocks": 5.216,
+          "avgGearUnlocks": 5.352,
+          "avgSpent": 403.584,
+          "avgUnusedGold": 17.513,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 945.163,
+          "avgChanged": {
+            "heroes": 2.964,
+            "weapons": 3,
+            "armor": 3
+          },
+          "avgUpgrades": {
+            "hero": 1.987,
+            "weapon": 3,
+            "armor": 0.013
+          },
+          "avgRareEquipped": {
+            "heroes": 2.395,
+            "weapons": 0.786,
+            "armor": 0.785
+          },
+          "avgUsedNew": {
+            "heroes": 2.964,
+            "weapons": 2.683,
+            "armor": 2.669
+          }
+        },
+        {
+          "trip": 3,
+          "avgPulls": 16.074,
+          "avgGuaranteed": 1.786,
+          "guaranteedUnlockRate": 0.514,
+          "naturalRareRate": 0.0539,
+          "duplicateRate": 0.9213,
+          "rareDuplicateRate": 0.6154,
+          "avgRefund": 74.736,
+          "avgHeroUnlocks": 0.697,
+          "avgGearUnlocks": 0.568,
+          "avgSpent": 287.6,
+          "avgUnusedGold": 31.471,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1014.445,
+          "avgChanged": {
+            "heroes": 0.57,
+            "weapons": 0.63,
+            "armor": 0.705
+          },
+          "avgUpgrades": {
+            "hero": 0.904,
+            "weapon": 1.774,
+            "armor": 0.16
+          },
+          "avgRareEquipped": {
+            "heroes": 2.965,
+            "weapons": 0.996,
+            "armor": 0.988
+          },
+          "avgUsedNew": {
+            "heroes": 0.57,
+            "weapons": 0.21,
+            "armor": 0.288
+          }
+        },
+        {
+          "trip": 4,
+          "avgPulls": 14.472,
+          "avgGuaranteed": 1.608,
+          "guaranteedUnlockRate": 0.0305,
+          "naturalRareRate": 0.0492,
+          "duplicateRate": 0.9914,
+          "rareDuplicateRate": 0.9772,
+          "avgRefund": 77.819,
+          "avgHeroUnlocks": 0.062,
+          "avgGearUnlocks": 0.063,
+          "avgSpent": 259.366,
+          "avgUnusedGold": 54.14,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1039.255,
+          "avgChanged": {
+            "heroes": 0.035,
+            "weapons": 0.012,
+            "armor": 0.071
+          },
+          "avgUpgrades": {
+            "hero": 0.108,
+            "weapon": 1.083,
+            "armor": 1.901
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0.035,
+            "weapons": 0.004,
+            "armor": 0.035
+          }
+        },
+        {
+          "trip": 5,
+          "avgPulls": 8.136,
+          "avgGuaranteed": 0.904,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0.0485,
+          "duplicateRate": 0.9979,
+          "rareDuplicateRate": 1,
+          "avgRefund": 44.11,
+          "avgHeroUnlocks": 0.012,
+          "avgGearUnlocks": 0.005,
+          "avgSpent": 158.661,
+          "avgUnusedGold": 54.397,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1055.099,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.005
+          },
+          "avgUpgrades": {
+            "hero": 0.492,
+            "weapon": 0.273,
+            "armor": 0.774
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.004
+          }
+        },
+        {
+          "trip": 6,
+          "avgPulls": 10.458,
+          "avgGuaranteed": 1.104,
+          "guaranteedUnlockRate": 0,
+          "naturalRareRate": 0.0499,
+          "duplicateRate": 0.9987,
+          "rareDuplicateRate": 1,
+          "avgRefund": 56.335,
+          "avgHeroUnlocks": 0.007,
+          "avgGearUnlocks": 0.007,
+          "avgSpent": 216.823,
+          "avgUnusedGold": 41.483,
+          "avgUnusedTickets": 0,
+          "avgPowerAfter": 1077.461,
+          "avgChanged": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.003
+          },
+          "avgUpgrades": {
+            "hero": 1.057,
+            "weapon": 0.077,
+            "armor": 0.589
+          },
+          "avgRareEquipped": {
+            "heroes": 3,
+            "weapons": 1,
+            "armor": 1
+          },
+          "avgUsedNew": {
+            "heroes": 0,
+            "weapons": 0,
+            "armor": 0.001
+          }
+        }
+      ]
+    }
+  }
+}

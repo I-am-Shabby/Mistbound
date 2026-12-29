@@ -12,3 +12,11 @@ apps/invitation/prototypes/
 apps/invitation/src/art/npc-art.js
 apps/invitation/assets/character-art-manifest.json
 work/
+
+# Preserve the original standalone game sources and balance fixtures.
+apps/idle/src/
+apps/ember/web/
+apps/qinghe/src/
+apps/qinghe/平衡测试-*.json
+apps/2048/PlayScene.js
+apps/2048/logic.js
