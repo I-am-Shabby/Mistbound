@@ -32,7 +32,7 @@ git push origin v0.2.0
 推送标签会触发 `.github/workflows/release.yml`：
 
 - 重新运行全部质量检查；
-- 构建 `apps/game/dist`；
+- 构建合集，按[归档说明](../apps/game/)将原版星芽还原到 `dist/starseed`，保持原发布包名称；
 - 生成 `.tar.gz` 与 `.zip`；
 - 创建 GitHub **Draft Release**，由维护者检查后发布。
 

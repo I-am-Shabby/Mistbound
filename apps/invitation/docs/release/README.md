@@ -8,7 +8,7 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-第一条命令单独跑牌厅测试并从源码生成 `apps/invitation/dist/index.html`。后两条覆盖两个应用的仓库级检查。生成物、测试截图、日志与本地临时文件不入库。
+第一条命令单独跑牌厅测试并从源码生成 `apps/invitation/dist/index.html`。后两条覆盖整个合集的仓库级检查。生成物、测试截图、日志与本地临时文件不入库。
 
 ## 浏览器检查
 
@@ -24,7 +24,7 @@ npm --prefix apps/invitation run qa
 
 ## GitHub Pages
 
-通过 PR 合并到 `main`。现有 [Pages 工作流](../../../../.github/workflows/deploy-pages.yml) 构建星芽回路，验证牌厅并只将其单文件复制到发布目录的 `invitation/`。原站根路径保持不变。发布后打开[试玩页](https://i-am-shabby.github.io/Mistbound/invitation/)，完成一手、刷新并检查筹码和记录。仓库文档、测试和原始画稿不进入 Pages 发布目录。
+通过 PR 合并到 `main`。现有 [Pages 工作流](../../../../.github/workflows/deploy-pages.yml) 组装大厅和各游戏，对星芽回路使用冻结归档，验证牌厅并只将其单文件复制到发布目录的 `invitation/`。原站根路径保持不变。发布后打开[试玩页](https://i-am-shabby.github.io/Mistbound/invitation/)，完成一手、刷新并检查筹码和记录。仓库文档、测试和原始画稿不进入 Pages 发布目录。
 
 ## 兼容与回滚
 

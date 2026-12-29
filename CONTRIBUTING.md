@@ -36,6 +36,8 @@ refactor(contracts): add optional event metadata
 
 ## 模块边界
 
+当前各游戏独立构建，不跨游戏引用源码。牌厅协作见 [Mira 指南](docs/mira.md)。下列功能包约定仅适用于[星芽独立归档](apps/game/)，主仓库的 `pnpm boundaries` 检查牌厅资源与大厅路由。
+
 - 修改单个玩法时，优先只改 `packages/feature-*`。
 - 功能包源码只允许依赖 `@open-indie/contracts`。
 - 不要从一个功能包导入另一个功能包。
