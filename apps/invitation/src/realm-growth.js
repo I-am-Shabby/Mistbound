@@ -18,7 +18,7 @@
       name: '戏法',
       levels: [1, 2, 3].map((count, i) => ({
         price: [14, 28, 44][i],
-        text: `学会时和每晚开局，把换牌券补到 ${count} 张。每手最多用 1 张。${i === 0 ? '在 5 枚桌，17 点也能加一点，百家乐能查暗牌是不是零点，德州能自己选亮哪张。' : ''}`,
+        text: `学会时和每晚开局，把换牌券补到 ${count} 张。每手最多用 1 张。${i === 1 ? '' : '随身千术可带 ' + (i === 0 ? 2 : 3) + ' 招。'}${i === 0 ? '在 5 枚桌，17 点也能加一点，百家乐能查暗牌是不是零点，德州能自己选亮哪张。' : ''}`,
       })),
     },
     {
@@ -42,7 +42,7 @@
       name: '命运',
       levels: [1, 2, 3].map((bonus, i) => ({
         price: [14, 26, 42][i],
-        text: `为好感掷骰时，点数加 ${bonus}。达到目标才会增加好感。`,
+        text: `为好感或说服掷骰时，点数加 ${bonus}。达到目标才会增加好感。`,
       })),
     },
     {
@@ -50,7 +50,7 @@
       name: '契约',
       levels: [2, 4, 6].map((amount, i) => ({
         price: [18, 36, 54][i],
-        text: `每晚打满两手，可领 ${amount} 枚筹码补助。当天只能领一次。`,
+        text: `每晚打满两手，可领 ${amount} 枚筹码补助。当天只能领一次。${i === 2 ? '按半利分账的千术少付 1 枚。' : ''}`,
       })),
     },
   ];
@@ -267,7 +267,7 @@
       const equation = bonus
         ? `${raw} ${bonus < 0 ? '−' : '+'} ${Math.abs(bonus)} = ${total}`
         : `${raw} 点`;
-      score.textContent = `${equation} · ${success ? `好感 +${gain}` : '好感不变'}`;
+      score.textContent = `${equation} · ${result.lesson ? (success ? '说服成功' : '没能说服') : success ? `好感 +${gain}` : '好感不变'}`;
     }
     function finish() {
       if (finished) return;

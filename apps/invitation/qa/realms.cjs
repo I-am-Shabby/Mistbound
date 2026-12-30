@@ -18,7 +18,11 @@ async function test() {
       if (/^https?:/.test(request.url())) errors.push(request.url());
     });
     const state = () => p.evaluate(() => JSON.parse(localStorage.getItem('invitation.pve.1')));
-    const choose = (id) => p.locator(`[data-r="${id}"]`).click();
+    const click = async (locator) => {
+      await locator.click();
+      await p.evaluate(() => window.Save.exclusive?.(() => {}));
+    };
+    const choose = (id) => click(p.locator(`[data-r="${id}"]`));
     const run = async (...ids) => {
       for (const id of ids) await choose(id);
     };
@@ -113,7 +117,7 @@ async function test() {
       'close',
       'wallet',
     );
-    await p.locator('[data-wallet="deposit:5"]').click();
+    await click(p.locator('[data-wallet="deposit:5"]'));
     assert.equal((await state()).reserve, 5);
     await run('close', 'tomorrow', 'sleep');
     assert.equal((await state()).energy, 6);
@@ -131,6 +135,7 @@ async function test() {
         r.scene = '';
         s.day = 4;
         s.regular = 36;
+        s.port = 36;
         r.fog = 3;
         r.level.insight = 2;
         r.total = { hands: 36, bj: 18, bac: 9, tx: 9, wins: 20 };
@@ -143,7 +148,11 @@ async function test() {
     await run('wallet', 'recover', 'close');
     assert.equal((await state()).chips, 5);
     await seed('story');
-    await run('jobs', 'claim:story01', 'skip', 'descent', 'skip', 'skip');
+    await run('jobs');
+    assert.ok(await p.locator('[data-r="claim:story01"]').isDisabled());
+    await run('inquiry', 'trace:story01:0');
+    assert.match(await p.locator('#r-rethink').innerText(), /无名指/);
+    await run('trace:story01:1', 'claim:story01', 'skip', 'descent', 'skip', 'skip');
     assert.ok((await state()).story.unlocked);
     await checkArt('ash', 3);
     await run('jobs');
@@ -154,6 +163,40 @@ async function test() {
         const ids = await p
           .locator('.r-controls [data-r]')
           .evaluateAll((bs) => bs.map((b) => b.dataset.r));
+        if (ids.includes('leave') && ids.includes('inquiry')) {
+          const paid = await state();
+          assert.ok(paid.match.settled);
+          await p.reload();
+          await choose('inquiry');
+          const v = await p.evaluate(() =>
+            window.Cards.view(JSON.parse(localStorage.getItem('invitation.pve.1')).match.hand),
+          );
+          const value = (c) => (c[0] === 'A' ? 1 : Math.min(10, parseInt(c) || 10));
+          const sum = (cards) => value(cards[0]) + value(cards[1]);
+          const game = paid.match.game;
+          if (game === 'bj') {
+            assert.equal(await p.locator('.r-evidence .r-card').count(), 2);
+            const n = sum(v.top),
+              total = n + (n <= 11 && v.top.slice(0, 2).some((c) => c[0] === 'A') ? 10 : 0);
+            await click(p.getByRole('button', { name: total + ' 点', exact: true }));
+          } else if (game === 'bac') {
+            assert.equal(await p.locator('.r-evidence .r-card').count(), 4);
+            await choose(
+              'trace:story03:' +
+                (Number(sum(v.top) % 10 <= 5) + 2 * Number(sum(v.bottom) % 10 <= 5)),
+            );
+          } else {
+            await p.locator('#r-sheet summary').click();
+            const opened = await p.locator('#r-sheet details').innerText();
+            await choose('trace:story04:' + (opened.includes('开注') ? 1 : 2));
+          }
+          const now = await state();
+          assert.deepEqual(
+            [now.energy, now.chips, now.regular],
+            [paid.energy, paid.chips, paid.regular],
+          );
+          continue;
+        }
         if (ids.includes('leave')) {
           await choose('leave');
           return;
@@ -182,14 +225,37 @@ async function test() {
       await run('seat:' + i, 'start:' + i + ':5');
       assert.ok((await state()).match.hand.hell);
       await checkArt('ash', 1);
+      if (id === 'story03') {
+        await run('inquiry', 'trace:story03:0');
+        await p.reload();
+        assert.ok((await state()).realm.claimed['listen:庄']);
+      }
+      if (id === 'story05') await run('inquiry', 'trace:story05:2');
       await finish();
       await run('jobs', 'claim:' + id);
       if (id !== 'story05') await run('close');
     }
     await run('skip');
+    // 实际走完五张委托后分别损坏真相和生日牌，必须从检查点恢复并能坐到终局桌。
+    for (const field of ['truth', 'relic']) {
+      const before = await state();
+      assert.ok(before.realm[field] && before.realm.claimed.story05);
+      await p.evaluate((field) => {
+        const key = window.Save.key;
+        const damaged = JSON.parse(localStorage.getItem(key));
+        delete damaged.realm[field];
+        localStorage.setItem(key, JSON.stringify(damaged));
+      }, field);
+      await p.reload();
+      await p.locator('[data-r="seat:3"]').waitFor();
+      assert.match(await p.locator('#toast').textContent(), /检查点/);
+      assert.deepEqual(await state(), { ...before, saveRevision: before.saveRevision + 1 });
+    }
     if ((await state()).energy < 2) await run('tomorrow', 'sleep');
-    await run('seat:3', 'start:3:5');
+    await run('seat:3', 'start:3:5', 'inquiry', 'trace:final:1');
     await finish();
+    await run('next');
+    assert.match(await p.locator('#r-line').innerText(), /摊开掌心/);
     await run('skip', 'end:refuse', 'skip');
     await p.reload();
     assert.equal((await state()).realm.ending, 'refuse');

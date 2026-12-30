@@ -2,6 +2,8 @@
 (function (w) {
   'use strict';
   const {
+    Apprentice,
+    Arts,
     RealmFaces,
     Realms,
     RealmEconomy,
@@ -80,7 +82,7 @@
   const row = (title, body, action = '') =>
     `<article class="r-row"><h3>${esc(title)}</h3>${body}<div class="r-actions">${action}</div></article>`;
   const log = (v) => v.map((x) => `<p>${esc(x)}</p>`).join('');
-  function mount(app, get, transact, replace, unavailable, recoveryNotice) {
+  function mount(app, get, transact, swap, unavailable, recoveryNotice, guard) {
     document.body.classList.add('in-realms');
     if (get().realm.energyLimit !== Realms.dailyEnergy)
       transact('调整每日体力', () => Realms.normalize(get()));
@@ -156,10 +158,10 @@
       return `<div class="r-actor">${portrait(actor, Realms.isHell(s))}</div>${relic ? '<div class="r-relic">24<br>✧<br>生日牌</div>' : r.scene === 'trick' ? `<div class="r-vision">${cards(['J♣', '5♥'])}</div>` : ''}
        <button class="r-say ${who === '我' ? 'r-own' : ''}" data-r="next"><b>${esc(who || '· · ·')}</b><span id="r-line"></span><small>${r.line + 1} / ${scene.length} 继续 ▸</small></button>${btn('skip', '略过这段', 'r-skip')}`;
     }
-    function typing(r) {
+    function typing(s) {
       const el = app.querySelector('#r-line');
       if (!el) return;
-      const text = Array.from(RealmStory.scenes[r.scene][r.line][1]);
+      const text = Array.from(RealmStory.lineFor(s));
       let pos = 0;
       complete = () => {
         clearInterval(clock);
@@ -200,9 +202,11 @@
           hint = '雾手抬了抬手。那张背朝上的牌下面，露出半个红色的 6。';
       }
       const q = m.receipt;
-      const settlement = q
-        ? `<div class="r-receipt">投入 ${q.invested} 退款 ${q.refund} 发回 ${q.returned}（含退款） <b>净 ${signed(q.net)}</b></div>`
-        : '';
+      const settlement = !q
+        ? ''
+        : game === 'tx'
+          ? `<div class="r-receipt">${w.Reading.txReceipt(q, signed)}</div>`
+          : `<div class="r-receipt">投入 ${q.invested} 退款 ${q.refund} 发回 ${q.returned}（含退款） <b>净 ${signed(q.net)}</b></div>`;
       const review = first
         ? '他是故意让我看见那张六的吗？'
         : v.npcUsed
@@ -216,20 +220,32 @@
         !v.done &&
         (game === 'tx' ||
           v.actions.some((a) => a.id === 'escape' || a.id === 'window0' || a.id === 'window1'));
-      const actions = v.done
-        ? `${!m.paid ? btn('retry', '再练一次') : ''}${gold('leave', m.paid ? '离桌' : m.kind === 'lesson' ? '收牌' : '学会了')}`
-        : v.actions
-            .map((a) =>
-              btn(
-                'act:' + a.id,
-                a.id === 'both' ? '听两边补牌' : a.label,
-                a.secondary ? 'r-trick' : 'r-gold',
-              ),
-            )
-            .join('') + (!m.paid ? btn('leave', '跳过练习') : '');
+      const handArts = (m.hand.art?.items || []).filter(({ id }) =>
+        v.actions.some((a) => a.id.startsWith('art_' + id)),
+      );
+      const question = RealmStory.inquiry(s),
+        cue = RealmStory.cue(s, v);
+      const investigate = question
+        ? gold('inquiry', v.done ? '核对 · ' + question.title : question.title)
+        : '';
+      const actions =
+        v.done && question
+          ? investigate + btn('leave', '先离桌，下回再查')
+          : v.done
+            ? `${!m.paid ? btn('retry', '再练一次') : ''}${gold('leave', m.paid ? '离桌' : m.kind === 'lesson' ? '收牌' : '学会了')}`
+            : v.actions
+                .filter((a) => !a.id.startsWith('art_'))
+                .map((a) =>
+                  btn(
+                    'act:' + a.id,
+                    a.id === 'both' ? '听两边补牌' : a.label,
+                    a.secondary ? 'r-trick' : 'r-gold',
+                  ),
+                )
+                .join('') + (!m.paid ? btn('leave', '跳过练习') : investigate);
       return `<div class="r-game"><div class="r-game-top">${portrait(m.npc, Realms.isHell(s))}<div><b>${esc(m.npc)} · ${Game.games[game]}</b><small>${m.paid ? '正式局 · 最多亏 ' + m.stake + ' 枚' : '练习 · 不扣筹码和体力'}${echoActive ? ' · 余光 ' + r.level.echo + ' 级' : ''}</small></div>${btn('rules', '规则')}</div>
        <div class="r-cloth">${RealmTables.art(Realms.isHell(s), 3)}${pile(v.topLabel, v.top)}${v.boardLabel || v.board.length ? pile(v.boardLabel, v.board) : ''}${pile(v.bottomLabel, v.bottom)}</div>
-       <div class="r-controls"><div class="r-hint">${esc(hint)}</div>${settlement}${!v.done && m.paid && v.log.at(-1) !== hint ? `<small>${esc(v.log.at(-1))}</small>` : ''}<div class="r-actions">${actions}</div>
+       <div class="r-controls"><div class="r-hint">${esc(hint)}</div>${settlement}${v.done && m.hand.duel ? '<small>手记 ' + Apprentice.entry(s, m.npc).marks + '/4 · 离桌后可在熟人录请教或约局。</small>' : ''}${cue ? `<div class="r-trace">${esc(cue)}</div>` : ''}${!v.done && m.paid && v.log.at(-1) !== hint ? `<small>${esc(v.log.at(-1))}</small>` : ''}<div class="r-actions">${actions}${handArts.length ? gold('cast', '使千术 · ' + handArts.length) : ''}</div>
        <details><summary>${v.done ? '回想这一手' : '查看桌上动静'}</summary>${v.done ? `<strong>${review}</strong>` : ''}${log(v.log)}</details></div></div>`;
     }
     function render() {
@@ -245,10 +261,14 @@
       app.className = hell ? 'r-hell' : 'r-heaven';
       if (r.scene === 'film') {
         app.innerHTML = '<div class="r-cinema"></div>';
-        filmCancel = RealmFilm.play(app.firstChild, () => {
-          still = app.firstChild;
-          if (get() === s && r.scene === 'film') write('初到天堂', () => Realms.scene(s, 'intro'));
-        });
+        filmCancel = RealmFilm.play(
+          app.firstChild,
+          guard(() => {
+            still = app.firstChild;
+            if (get() === s && r.scene === 'film')
+              write('初到天堂', () => Realms.scene(s, 'intro'));
+          }),
+        );
         return;
       }
       app.innerHTML =
@@ -264,12 +284,13 @@
         filmCancel?.();
         still = null;
       }
-      typing(r);
+      typing(s);
       if (reported) {
-        message(reported + '，已恢复上次进度。');
+        message(reported);
         reported = '';
       }
-      if (r.reply) open('reply');
+      if (r.lesson) open('lesson');
+      else if (r.reply) open('reply');
     }
     function open(page) {
       const [name, arg] = page.split(':'),
@@ -277,6 +298,7 @@
         r = s.realm,
         hell = Realms.isHell(s);
       let title, body;
+      const pages = w.LessonPages(s, { gold, btn, esc, portrait, row, hell });
       const rule = (g) =>
         `<p>${esc(hell && g === 'tx' ? '两张底牌配五张公共牌，挑出五张来比。' : rules[g])}</p>${hell ? `<p class="r-accent">${esc(reversals[g])}</p>` : ''}`;
       const wallet = () =>
@@ -294,7 +316,9 @@
                 gold('recover', '二十点，停牌') + btn('wrong', '再要一张'),
               )
           : '';
-      if (name === 'seat') {
+      if (['lesson', 'manual', 'rematch', 'arts', 'vows'].includes(name)) {
+        ({ title, body } = pages[name](arg));
+      } else if (name === 'seat') {
         const final = arg === '3',
           t = final ? { npc: '雾手', game: 'bj' } : Realms.tables(s)[+arg],
           n = t.npc;
@@ -305,7 +329,20 @@
               : '两把空椅子还收在桌下。没人替我决定要跟谁坐。'
             : RealmCast.opening(n, (r.visits[n] || 0) + 1, r.seed);
         title = Game.games[t.game] + ' · ' + n;
-        body = `<div class="r-guest">${portrait(n, hell)}<p>${esc(line)}</p></div>${rule(t.game)}<p>正式局 · ${final ? 2 : 1} 点体力 · 最多亏掉本次底注。</p><div class="r-actions">${(final || t.kind === 'first' ? [5] : [5, 10, 20]).map((v) => gold('start:' + arg + ':' + v, `入座 · ${v} 枚`, s.energy < (final ? 2 : 1) || s.chips < v)).join('')}</div><small>${r.learned ? '5 枚桌可用学过的手艺，10 枚桌可用道具，20 枚桌不带道具。' : '这一手只打牌。'}</small>`;
+        body = `<div class="r-guest">${portrait(n, hell)}<p>${esc(line)}</p></div>${rule(t.game)}<p>正式局 · ${final ? 2 : 1} 点体力 · 最多亏掉本次底注。</p><div class="r-actions">${(final || t.kind === 'first' ? [5] : [5, 10, 20]).map((v) => gold('start:' + arg + ':' + v, `入座 · ${v} 枚`, s.energy < (final ? 2 : 1) || s.chips < v)).join('')}</div><small>${r.learned ? '5、10 枚桌可带千术和道具。20 枚桌只凭自己，仍可观察和叫穿。' : '这一手只打牌。'}</small>`;
+        if (r.learned && t.kind !== 'first') {
+          const names = Apprentice.load(s, t.game).items.map(
+            (x) =>
+              Arts.get(x.id).name +
+              (!final && Arts.conflict(Apprentice.active(s, n), x.id) ? '（受契约限制）' : ''),
+          );
+          body +=
+            '<p>随身千术：' +
+            (names.join('、') || '没带') +
+            '。</p>' +
+            btn('arts:' + t.game, '换手艺') +
+            pages.contract(n, final);
+        }
         if (r.level.echo && !RealmCast.specials.includes(n))
           body +=
             '<p class="r-accent">余光 ' + r.level.echo + ' 级 · 只在 5 枚和 10 枚桌生效。</p>';
@@ -313,17 +350,51 @@
           body += '<small>对手加大注时，先比自己的低牌。赢几次小底池，未必够赔一次大注。</small>';
         if (s.energy < (final ? 2 : 1)) body += '<p>体力不够了。结束一天，明晚再来。</p>';
         if (s.chips < 5) body += btn('wallet', '打开筹码盒');
+      } else if (name === 'cast') {
+        title = '这一手怎么动？';
+        body = '<p>只能出一次手，没掷够点数也算。高阶每晚两次，禁术每晚一次。</p>';
+        const actions = Cards.view(s.match.hand).actions;
+        for (const { id } of s.match.hand.art.items) {
+          const a = Arts.get(id),
+            options = actions.filter((x) => x.id.startsWith('art_' + id));
+          if (options.length)
+            body += row(
+              a.name,
+              '<p>' + esc(Arts.description(a, hell)) + '</p>',
+              options.map((x) => btn('act:' + x.id, x.label)).join(''),
+            );
+        }
       } else if (name === 'rules') {
         title = Game.games[s.match.games[0]];
         body =
           rule(s.match.games[0]) +
           '<p>暗牌上只会看见牌背。桌上的人说了什么，不一定就是真的。</p>' +
           (r.learned
-            ? '<p>每手只能选一次：用道具、使手艺，或请熟人帮忙。余光查牌也算这一次。藏招可能被叫穿。若你怀疑对面动了手脚，先看线索，再决定要不要指出来。掷骰加上本领，达到目标才算成功。</p>'
+            ? '<p>每手只能选一次：用道具、使手艺，或请熟人帮忙。余光查牌也算这一次。藏招可能被叫穿。若你怀疑对面动了手脚，先看线索，再决定要不要指出来。掷骰加上本领，达到目标才算成功。</p><p>对方动手时可以盯住一处。确证能直接叫穿，否则要过识局检定。每手只能叫穿一次。也可以不打断，散场后去熟人录请教。学到的招式在成长里装备。</p>'
             : '');
       } else if (name === 'wallet') {
         title = '筹码盒';
         body = recover + wallet();
+      } else if (name === 'inquiry') {
+        const q = RealmStory.inquiry(s);
+        if (!q) return;
+        title = q.title;
+        body =
+          '<p>' +
+          esc(q.ask) +
+          '</p>' +
+          (q.piles || [])
+            .map(
+              ([label, pile]) => '<div class="r-evidence">' + esc(label) + cards(pile) + '</div>',
+            )
+            .join('') +
+          (q.review
+            ? '<details><summary>回看下注顺序</summary>' + log(q.review) + '</details>'
+            : '') +
+          '<div class="r-actions">' +
+          q.options.map((label, i) => btn('trace:' + q.id + ':' + i, label)).join('') +
+          '</div>' +
+          '<p class="r-accent" role="status" id="r-rethink">不耗体力和筹码，不占出招机会。</p>';
       } else if (name === 'jobs') {
         title = '委托簿';
         body =
@@ -333,19 +404,30 @@
           ' 点体力。今晚的事和急事过夜就换。长线、奇遇和邀约会一直等你。进度自动记录。</small>';
         for (const j of RealmEconomy.jobs(s)) {
           const prize = j.bonus ? '本领已满，另给 5 枚' : RealmEconomy.reward[j.reward];
+          const clue = RealmStory.leads[j.id];
+          const recall = j.id === 'story01' && RealmStory.inquiry(s);
+          const progress = clue
+            ? (j.id === 'story01' ? '观察等级 ' + j.progress + ' / 2 · ' : '') +
+              clue[1] +
+              (RealmStory.found(r, j.id) ? ' · 已核对' : ' · 待核对')
+            : goals[j.goal] + ' ' + j.progress + ' / ' + j.need;
           body += row(
             `${RealmEconomy.headline[j.type]} · ${j.name}`,
-            `<p>${esc(j.npc)}：${esc(j.text)}${j.reward === 'relic' && r.level.insight === 1 ? ' 牌角有道刮痕。把观察升到二级，就能看清下面的字。' : ''}</p><small>${goals[j.goal]} ${j.progress} / ${j.need}${j.min ? ` · 在地狱${goals[j.local]} ${j.played} / ${j.min}` : ''} 报酬 ${j.coins} 枚${prize ? ' · ' + prize : ''}</small>`,
-            gold(
-              'claim:' + j.id,
-              `交付 · ${j.cost} 体力`,
-              j.progress < j.need || j.played < j.min || s.energy < j.cost,
-            ),
+            `<p>${esc(j.npc)}：${esc(j.text)}${j.reward === 'relic' && r.level.insight === 1 ? ' 牌角有道刮痕。把观察升到二级，就能看清下面的字。' : ''}</p><small>${esc(progress)} · 报酬 ${j.coins} 枚${prize ? ' · ' + prize : ''}</small>`,
+            (recall ? btn('inquiry', '对照雾手的动作') : '') +
+              gold(
+                'claim:' + j.id,
+                `交付 · ${j.cost} 体力`,
+                j.progress < j.need || j.played < j.min || s.energy < j.cost,
+              ),
           );
         }
       } else if (name === 'growth') {
         title = '带得走的本领';
-        body = `<p>至少留 5 枚上桌。今晚还有 ${r.bag.redraw} 张换牌券、${r.bag.peek} 次听两边补牌、${r.bag.tell} 次亮一角。</p>`;
+        body =
+          gold('arts:bj', '随身千术 · 装备与研习') +
+          btn('vows', '命运契约' + (r.vow ? ' · ' + Apprentice.vows[r.vow].name : '')) +
+          `<p>至少留 5 枚上桌。今晚还有 ${r.bag.redraw} 张换牌券、${r.bag.peek} 次听两边补牌、${r.bag.tell} 次亮一角。</p>`;
         if (r.bag.peek)
           body += '<small>听两边补牌：只听得出两边动作是否相同，听不出哪边补牌。</small>';
         if (r.level.pact)
@@ -372,7 +454,7 @@
       } else if (name === 'friends') {
         title = '熟人录';
         body =
-          '<small>每人每晚聊一次。掷出 9 点或以上才加好感。好感到了 10 和 20，聊的事也会变。</small>';
+          '<small>想偷师，先约一手，再问对方刚才的招。聊心事和请教各有一次机会。掷出 9 点或以上才加好感。好感到了 10 和 20，聊的事也会变。</small>';
         for (const n of r.seen.filter((n) => RealmCast.events[n])) {
           const [threshold, gift] = Realms.gifts[n],
             a = s.affinity[n] || 0;
@@ -384,7 +466,7 @@
               r.talked[n] === s.day ? '今晚聊过了' : '听听' + n + '想说什么',
               '',
               r.talked[n] === s.day,
-            ),
+            ) + pages.friend(n),
           );
         }
       } else if (name === 'friend') {
@@ -405,6 +487,17 @@
         body =
           `<p>${esc(Realms.objective(s))}</p>` +
           (r.relic ? '<p>口袋里有一张折过的生日牌。两个签名，一个日期。</p>' : '') +
+          Object.entries(RealmStory.notes)
+            .filter(([route]) => r.claimed['route:' + route])
+            .map(
+              ([route, text]) =>
+                '<p class="r-trace">第 ' +
+                r.claimed['route:' + route] +
+                ' 晚 · ' +
+                esc(text) +
+                '</p>',
+            )
+            .join('') +
           (r.ending
             ? `<p>${r.ending === 'forgive' ? '我请他们下次先敲门。' : '那晚，我只给空椅留了位子。'}</p>`
             : '');
@@ -416,22 +509,24 @@
             )
             .join('') || '<p>等打完第一手，再来翻翻看。</p>';
       } else if (name === 'menu') {
-        title = '老对手的邀约 · 1230.01';
+        title = '老对手的邀约 · 1230.02';
         body = `<p>${esc(Bookmarks.where(s))}</p><div class="r-actions">${gold('close', '继续游戏')}${btn('save', '保存进度')}${btn('load', '加载存档')}${btn('new', '新游戏')}</div>`;
       } else if (name === 'save' || name === 'load') {
         const save = name === 'save';
         title = save ? '保存进度' : '加载存档';
         body = '<small>每一步都会自动保存。手动存档可以保留另一条故事线。</small>';
         for (const id of save ? ['1', '2', '3'] : ['1', '2', '3', 'previous']) {
-          const slot = Bookmarks.read(id);
+          const { slot, occupied } = Bookmarks.capture(id);
           body += row(
             id === 'previous' ? '上一次离席' : '书签 ' + id,
             slot
               ? `<p>${esc(Bookmarks.where(slot.state))}</p><small>${esc(new Date(slot.at).toLocaleString('zh-CN'))}</small>`
-              : '<p>空白</p>',
+              : occupied
+                ? '<p>书签受损，无法读取。</p>'
+                : '<p>空白</p>',
             btn(
-              (save ? (slot ? 'overwrite:' : 'write:') : 'read:') + id,
-              save ? (slot ? '覆盖' : '保存') : '读取',
+              (save ? (occupied ? 'overwrite:' : 'write:') : 'read:') + id,
+              save ? (occupied ? '覆盖' : '保存') : '读取',
               '',
               !save && !slot,
             ),
@@ -450,19 +545,19 @@
         body = `<p>${day ? '还剩 ' + s.energy + ' 点体力。明晚恢复到 ' + Realms.dailyEnergy + ' 点，今晚的日常委托和急事会换掉。' : over ? '这个位置原来的进度将被替换。' : '当前进度会留在「上一次离席」，替换那里的旧进度。'}</p>${gold(day ? 'sleep' : over ? 'write:' + arg : 'reset:' + (arg || ''), '确认')}`;
       } else return;
       overlay = page;
-      sheet.innerHTML = `<div class="r-bar"><h2 id="r-heading">${esc(title)}</h2>${name === 'reply' ? '' : btn('close', '返回')}</div><div class="r-pages">${body}</div>`;
+      sheet.innerHTML = `<div class="r-bar"><h2 id="r-heading">${esc(title)}</h2>${name === 'reply' || name === 'lesson' ? '' : btn('close', '返回')}</div><div class="r-pages">${body}</div>`;
       if (!sheet.open) sheet.showModal();
       sheet.scrollTop = 0;
-      if (name === 'reply') {
+      if (name === 'reply' || (name === 'lesson' && r.lesson.step === 'result')) {
         const answer = sheet.querySelector('#r-answer');
-        RealmGrowth.animate(sheet.querySelector('#r-dice'), r.reply.result, () => {
+        RealmGrowth.animate(sheet.querySelector('#r-dice'), (r.lesson || r.reply).result, () => {
           answer.hidden = false;
         });
       }
     }
     function handle(e) {
       const b = e.target.closest('button');
-      if (!b || b.disabled) return;
+      if (!b || b.disabled || !b.isConnected) return;
       const s = get(),
         r = s.realm;
       if (b.dataset.wallet) {
@@ -514,6 +609,21 @@
               );
           }
           break;
+        case 'trace': {
+          const q = RealmStory.inquiry(s);
+          if (!q || q.id !== arg || overlay !== 'inquiry') return;
+          if (q.answer !== undefined && q.answer !== +k) {
+            sheet.querySelector('#r-rethink').textContent = q.help;
+            return;
+          }
+          const result = write(
+            '核对牌局',
+            () => RealmStory.investigate(s, arg, +k),
+            s.match ? '' : 'jobs',
+          );
+          if (result?.note) message(result.note);
+          return;
+        }
         case 'claim': {
           const j = write('委托', () => RealmEconomy.claim(s, arg));
           if (j && !r.scene) {
@@ -524,6 +634,24 @@
           }
           break;
         }
+        case 'reserve':
+          return write('命运契约', () => Apprentice.reserve(s, arg), 'vows');
+        case 'ask':
+          return write('私下请教', () => Apprentice.ask(s, arg));
+        case 'answer': {
+          const n = r.lesson?.n;
+          return write(
+            '偷师',
+            () => Apprentice.answer(s, arg === 'kit' ? 'back' : /^\d+$/.test(arg) ? +arg : arg),
+            arg === 'kit' ? 'manual:' + n : '',
+          );
+        }
+        case 'invite':
+          return write('约一手', () => Realms.start(s, +k, 5, arg));
+        case 'raise':
+          return write('研习', () => Apprentice.upgrade(s, arg), 'manual:' + arg);
+        case 'equip':
+          return write('随身手艺', () => Apprentice.equip(s, arg), 'arts:' + Arts.get(arg).game);
         case 'buy':
           return write('升级本领', () => RealmEconomy.buy(s, arg), 'growth');
         case 'subsidy':
@@ -539,30 +667,33 @@
           break;
         case 'recover':
           return write('回本委托', () => RealmEconomy.recovery(s), 'wallet');
+        case 'overwrite':
+        case 'read':
+          Bookmarks.expected(arg);
+          return open(id);
         case 'write': {
-          const ok = Bookmarks.write(arg, s);
+          const original = overlay === 'overwrite:' + arg ? Bookmarks.expected(arg) : null;
+          const ok = Bookmarks.write(arg, s, original);
           close();
           message(ok ? '已存到书签 ' + arg : '没有存好，请检查浏览器的储存空间。');
           break;
         }
         case 'reset': {
-          const target = arg ? Bookmarks.read(arg)?.state : Realms.init();
-          if (!target || !Bookmarks.write('previous', s)) {
-            close();
-            message('无法备份，已保留当前进度。');
-            return;
-          }
-          return write('换档', () => replace(Realms.normalize(Save.migrate(target, Game.init))));
+          const target = arg ? Bookmarks.decode(Bookmarks.expected(arg))?.state : Realms.init();
+          swap(target);
+          close();
+          return render();
         }
         default:
           open(id);
       }
     }
     sheet.addEventListener('cancel', (e) => {
-      if (overlay === 'reply') e.preventDefault();
+      if (overlay === 'reply' || overlay === 'lesson') e.preventDefault();
     });
-    sheet.addEventListener('click', handle);
-    app.addEventListener('click', handle);
+    const click = guard(handle);
+    sheet.addEventListener('click', click);
+    app.addEventListener('click', click);
     document.addEventListener('keydown', (e) => {
       if (sheet.open || get().realm.scene === 'film' || e.defaultPrevented) return;
       if (e.key === 'Escape') open('menu');
@@ -572,6 +703,16 @@
       }
     });
     render();
+    return () => {
+      if (!sheet.open) return;
+      const name = overlay.split(':')[0];
+      if (!['save', 'load', 'overwrite', 'read'].includes(name)) return;
+      open(['save', 'overwrite'].includes(name) ? 'save' : 'load');
+      const note = document.createElement('p');
+      note.setAttribute('role', 'status');
+      note.textContent = Bookmarks.updateNotice;
+      sheet.querySelector('.r-pages').prepend(note);
+    };
   }
   w.RealmUI = { mount };
 })(window);

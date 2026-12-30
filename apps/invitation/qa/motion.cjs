@@ -1,4 +1,5 @@
 'use strict';
+const waitSave = require('./wait-save.cjs');
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
@@ -34,6 +35,7 @@ const assert = require('node:assert/strict');
       assert.ok(box.y >= 0 && box.y + box.height <= viewport.height);
       await snap('reset-' + viewport.width);
       await act('close').click();
+      await p.locator('#panel').waitFor({ state: 'hidden' });
     }
     await p.evaluate(() => {
       const s = Game.init();
@@ -50,6 +52,7 @@ const assert = require('node:assert/strict');
     await next.click();
     assert.equal(await p.locator('.vn-count').innerText(), '1 / 3');
     await next.click();
+    await waitSave(p);
     assert.equal(await p.locator('.vn-name').innerText(), '你');
     await snap('talk');
     await p.evaluate(() => {
@@ -64,6 +67,7 @@ const assert = require('node:assert/strict');
     for (const hall of ['天幕', '港湾']) {
       await act('hall').click();
       await act('go:' + hall).click();
+      await waitSave(p);
       assert.equal(await p.locator('body').getAttribute('data-hall'), hall);
       assert.ok(await p.locator('.hall-passage').count());
       await p.locator('.hall-passage').waitFor({ state: 'detached' });

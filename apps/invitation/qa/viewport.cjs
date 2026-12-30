@@ -1,3 +1,4 @@
+const waitSave = require('./wait-save.cjs');
 const { chromium } = require('playwright'),
   { pathToFileURL } = require('node:url'),
   path = require('node:path'),
@@ -10,7 +11,10 @@ const { chromium } = require('playwright'),
     page.on('pageerror', (e) => errors.push(e));
     page.setDefaultTimeout(10000);
     const url = pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href + '?classic=1';
-    const click = async (name) => page.locator(`[data-act="${name}"]`).first().click();
+    const click = async (name) => {
+      await page.locator(`[data-act="${name}"]`).first().click();
+      await waitSave(page);
+    };
     for (const [width, height] of [
       [1280, 720],
       [2560, 1080],
@@ -22,8 +26,10 @@ const { chromium } = require('playwright'),
     ]) {
       await page.setViewportSize({ width, height });
       await page.goto(url);
-      await page.evaluate(() => localStorage.removeItem('invitation.pve.1'));
+      await waitSave(page);
+      await page.evaluate(() => window.Save.clear(localStorage));
       await page.reload();
+      await waitSave(page);
       if (await page.locator('[data-act="skip-tutorial"]').count())
         await page.locator('[data-act="skip-tutorial"]').click();
       const seats = () => page.locator('.art').count();
