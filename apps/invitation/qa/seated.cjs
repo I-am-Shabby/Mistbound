@@ -20,7 +20,7 @@ const { chromium } = require('playwright'),
         console.error(e);
       });
       await p.addInitScript(() => localStorage.setItem('invitation.seated-art.1', '15'));
-      await p.goto(pathToFileURL(path.resolve(__dirname, f)).href);
+      await p.goto(pathToFileURL(path.resolve(__dirname, f)).href + '?classic=1');
       if (await p.locator('[data-act="skip-tutorial"]').count())
         await p.locator('[data-act="skip-tutorial"]').click();
       const snap = async (n) => {

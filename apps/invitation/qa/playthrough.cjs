@@ -14,7 +14,9 @@ const { chromium } = require('playwright'),
     const errors = [];
     page.on('pageerror', (e) => errors.push(e));
     page.setDefaultTimeout(10000);
-    await page.goto(pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href);
+    await page.goto(
+      pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href + '?classic=1',
+    );
     const snap = (name) =>
       page.screenshot({ path: path.join(__dirname, 'shots', name + '.png'), fullPage: true });
     const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('invitation.pve.1')));

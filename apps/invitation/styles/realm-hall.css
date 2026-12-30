@@ -1,0 +1,103 @@
+/* Mount before the table/actor layer in its positioned container. */
+svg.realm-hall {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: #0b1527;
+}
+svg.realm-hall--playing .rh-painted {
+  filter: blur(clamp(3px, 0.48vw, 9px)) brightness(0.63) saturate(0.84);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .realm-hall:not(.realm-hall--playing) .rh-drift {
+    animation: rh-glide 12s ease-in-out infinite alternate;
+  }
+  .realm-hall:not(.realm-hall--playing) .rh-dust {
+    animation: rh-spark 7s ease-in-out infinite alternate;
+  }
+}
+@keyframes rh-glide {
+  from {
+    transform: translate(18px, 6px);
+  }
+  to {
+    transform: translate(-28px, -8px);
+  }
+}
+@keyframes rh-spark {
+  from {
+    transform: translate(0, 17px);
+    opacity: 0.26;
+  }
+  to {
+    transform: translate(7px, -18px);
+    opacity: 0.86;
+  }
+}
+/* Keep the floor in percentage coordinates. Only shorten the individual props
+   around their local bases when the parent is narrower than the artboard. */
+@media (max-aspect-ratio: 4/3) {
+  svg.realm-hall {
+    --rh-y: 0.68;
+  }
+  .rh-whale-art,
+  .rh-eclipse,
+  .rh-statue-art,
+  .rh-lantern-art,
+  .rh-booth-art,
+  .rh-inlay {
+    transform: scaleY(var(--rh-y));
+  }
+  .rh-lampstand-art {
+    transform: scaleY(0.83);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  svg.realm-hall {
+    --rh-y: 0.48;
+  }
+  .rh-lampstand-art {
+    transform: scaleY(0.68);
+  }
+  .rh-whale-art {
+    transform: scale(1.2, 0.57);
+  }
+  .rh-eclipse {
+    transform: scale(1.42, 0.68);
+  }
+}
+@media (max-aspect-ratio: 2/3) {
+  svg.realm-hall {
+    --rh-y: 0.34;
+  }
+  .rh-lampstand-art {
+    transform: scaleY(0.56);
+  }
+  .rh-whale-art {
+    transform: scale(1.2, 0.39);
+  }
+  .rh-eclipse {
+    transform: scale(1.54, 0.5);
+  }
+  .rh-inlay {
+    transform: scaleY(0.54);
+  }
+}
+/* Keep distant materials in the skylight; the playable tables carry the sharp edges. */
+.realm-hall:not(.realm-hall--playing) .rh-distance {
+  filter: saturate(0.77) brightness(0.94) blur(0.74px);
+}
+.realm-hall:not(.realm-hall--playing) .rh-gallery {
+  filter: saturate(0.74) brightness(0.8) blur(1.35px);
+}
+.realm-hall:not(.realm-hall--playing) .rh-balcony {
+  filter: saturate(0.8) brightness(0.78) blur(1.75px);
+}
+.realm-hall--inferno:not(.realm-hall--playing) .rh-distance {
+  filter: saturate(0.8) brightness(0.85) blur(0.8px);
+}

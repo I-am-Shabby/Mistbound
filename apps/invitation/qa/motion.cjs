@@ -15,7 +15,7 @@ const assert = require('node:assert/strict');
     const act = (id) => p.locator(`[data-act="${id}"]`).first();
     const snap = (name) =>
       p.screenshot({ path: path.join(__dirname, 'shots', `motion-${name}.png`) });
-    await p.goto(pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href);
+    await p.goto(pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href + '?classic=1');
     await act('skip-intro').waitFor();
     const start = Date.now();
     await snap('intro');

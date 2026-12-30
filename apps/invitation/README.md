@@ -1,10 +1,18 @@
 # 老对手的邀约
 
+**1230.1 · 天堂赌场与地狱赌场** · [版本说明与离线运行](docs/release/1230.1.md)
+
+第一次打开，从《没有点燃的蜡烛》开始。空椅给你 60 枚筹码，陪你打第一手 21 点。每晚只有 **6 点体力**。想多攒一点本钱，就去接委托；想弄清那张牌的来历，先学会观察。结局之后还可以回到牌桌。
+
+直接打开本目录的 index.html，或按版本说明生成离线单文件。旧存档默认续玩原来的故事。想换到新版，先保留书签，再选「新游戏」。
+
+## 旧版与资料
+
 **20261229 测试版** · [六个入口与离线用法](docs/release/20261229.md) · [中文游戏文案规范](docs/design/chinese-game-writing/SKILL.md) · [文案取样索引](docs/design/chinese-game-writing/references/study.md)
 
-想试新故事、好感掷骰和九道出千题，请从上面的测试版进入。下方在线试玩是原有的港湾与天幕两厅，含完整牌局和存读档。两者的进度分开保存。
+六入口版是早期独立试玩，进度与正式牌局分开保存。以下为港湾版旧档说明。
 
-[在线试玩](https://i-am-shabby.github.io/Mistbound/invitation/) · [玩法与主线剧情（含剧透）](docs/design/core/老对手的邀约_完整玩法与主线剧情.md) · [设计归档](docs/design/README.md) · [发布与回滚](docs/release/README.md)
+[主分支 Pages](https://i-am-shabby.github.io/Mistbound/invitation/) · [玩法与主线剧情（含剧透）](docs/design/core/老对手的邀约_完整玩法与主线剧情.md) · [设计归档](docs/design/README.md) · [发布与回滚](docs/release/README.md)
 
 ![第一晚的港湾牌厅](docs/media/packed-lobby.jpg)
 
