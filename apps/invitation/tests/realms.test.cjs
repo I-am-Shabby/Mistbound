@@ -619,10 +619,12 @@ function investigationTable(seat, n, legacy = false) {
   seed(n);
   // 旧版开局没有双招系统；读回这手时恢复新版模块，仍须能完成原来的指认。
   const duels = c.Duels;
-  if (legacy) delete c.Duels;
+  // Node 24 从外部 delete 后，虚拟机内仍可能读到原来的全局属性。
+  if (legacy) c.Duels = undefined;
   assert.ok(R.start(s, seat));
   c.Duels = duels;
   if (legacy) {
+    assert.equal(s.match.hand.duel, undefined);
     delete s.match.hand.art;
     Object.assign(s, api.reload(s));
   }
