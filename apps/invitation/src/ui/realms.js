@@ -416,7 +416,7 @@
             )
             .join('') || '<p>等打完第一手，再来翻翻看。</p>';
       } else if (name === 'menu') {
-        title = '老对手的邀约 · 1230.1';
+        title = '老对手的邀约 · 1230.01';
         body = `<p>${esc(Bookmarks.where(s))}</p><div class="r-actions">${gold('close', '继续游戏')}${btn('save', '保存进度')}${btn('load', '加载存档')}${btn('new', '新游戏')}</div>`;
       } else if (name === 'save' || name === 'load') {
         const save = name === 'save';
