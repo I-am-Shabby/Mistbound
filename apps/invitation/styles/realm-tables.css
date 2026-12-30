@@ -1,0 +1,223 @@
+/* 保留原有桌位、按钮热区和牌列尺寸。只在插入画稿后撤掉旧桌沿。 */
+#app .r-felt:has(> .rt-art),
+#app .r-cloth:has(> .rt-art) {
+  isolation: isolate;
+  border-color: transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+#app .r-seat:has(.rt-art)::before,
+#app .r-felt:has(> .rt-art)::before,
+#app .r-felt:has(> .rt-art)::after,
+#app .r-felt > .rt-art ~ .r-pips {
+  display: none;
+}
+#app .r-cloth:has(> .rt-art) {
+  position: relative;
+}
+/* 大厅投影随光源偏移，近地的硬阴影与倒影由 SVG 足底绘制。 */
+#app .rt-sky {
+  --rt-cast: -4px 5px 4px #101f3870;
+  --rt-flare: #ffdf9866;
+}
+#app .rt-ash {
+  --rt-cast: 0 6px 5px #180616b8;
+  --rt-flare: #ff592752;
+}
+#app .rt-art {
+  position: absolute;
+  display: block;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+  z-index: -1;
+}
+#app .r-felt > .rt-art {
+  left: -6%;
+  top: -13%;
+  width: 112%;
+  height: 134%;
+  filter: drop-shadow(var(--rt-cast));
+}
+#app .r-cloth > .rt-art {
+  left: -3%;
+  top: -10%;
+  width: 106%;
+  height: 123%;
+  filter: drop-shadow(0 9px 8px #07061594);
+}
+#app .r-cloth:has(> .rt-art) .r-pile > span {
+  display: inline-block;
+  max-width: 90%;
+  padding: 1px 10px 2px;
+  background: linear-gradient(90deg, transparent, #07101cc9 10% 90%, transparent);
+  text-shadow: 0 1px 3px #040815;
+}
+@media (max-width: 720px) {
+  #app .r-felt > .rt-art {
+    left: -7%;
+    width: 114%;
+    top: -16%;
+    height: 139%;
+  }
+  #app .r-cloth > .rt-art {
+    left: -2%;
+    width: 104%;
+    top: -9%;
+    height: 121%;
+  }
+  /* 竖屏收回两端雕件，避免与多张公共牌相挤。 */
+  #app .r-cloth .rt-shoulders {
+    transform: scale(0.73, 0.7);
+    transform-origin: 0 48%;
+  }
+  #app .r-cloth:has(> .rt-art) .r-pile > span {
+    max-width: 94%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app .r-seat:is(:hover, :focus-visible) .rt-art {
+    filter: drop-shadow(var(--rt-cast)) drop-shadow(0 0 6px var(--rt-flare));
+  }
+  #app .r-seat .rt-ash .rt-glints {
+    animation: rt-coals 3.5s ease-in-out alternate infinite;
+  }
+  #app .seat-1 .rt-glints {
+    animation-delay: -1s;
+  }
+  #app .seat-2 .rt-glints {
+    animation-delay: -2s;
+  }
+}
+@keyframes rt-coals {
+  from {
+    opacity: 0.64;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* 天堂桌悬空，星轨和座后的日轮将人、桌和地面倒影连在一起。 */
+#app.r-heaven .r-seat-base::after {
+  width: 40%;
+  left: 30%;
+  height: auto;
+  aspect-ratio: 1;
+  bottom: 49%;
+  border: 1px solid #ffebad;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      #153564 0 51%,
+      #b09054 52%,
+      #142e52 53% 59%,
+      #f5ce7a 60%,
+      transparent 61%
+    ),
+    repeating-conic-gradient(from 0deg, #ffe5a9 0deg 1deg, #274665d9 2deg 7.5deg);
+  box-shadow:
+    inset 0 0 0 2px #32405e,
+    inset 0 0 0 3px #daa966,
+    0 0 2px 1px #ffe69c,
+    0 0 20px #ffcf7680;
+}
+#app.r-heaven .r-seat-base::before {
+  transform: none;
+  left: -8%;
+  right: -8%;
+  top: 68%;
+  background:
+    radial-gradient(ellipse 42% 18% at 50% 50%, #8bc9ff57, transparent),
+    radial-gradient(ellipse 50% 37% at 50% 51%, #081531b8 12%, transparent 99%);
+}
+#app.r-heaven .r-seat .r-caption {
+  top: 101%;
+}
+#app.r-heaven .r-seat:is(:hover, :focus-visible) .r-caption {
+  top: 99%;
+}
+#app.r-heaven .r-cloth .rt-art {
+  height: 119%;
+  top: -9.5%;
+}
+#app.r-heaven .r-back {
+  background:
+    radial-gradient(ellipse at 50% 50%, #6fcaff55, transparent 52%),
+    repeating-conic-gradient(from 0deg, #153c7344 0deg 1deg, #0e2d59 2deg 14deg),
+    linear-gradient(135deg, #b89458, #4b93c2, #b48c57);
+  box-shadow:
+    inset 0 0 0 3px #143158,
+    inset 0 0 0 4px #ffdc87,
+    inset 0 0 0 6px #173053,
+    inset 0 0 0 7px #6481a0,
+    0 4px 7px #0611246b;
+  text-shadow: 0 0 9px #ffe7a8;
+}
+#app.r-heaven .r-back::before,
+#app.r-heaven .r-back::after {
+  content: '';
+  width: 33%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffdb93, transparent);
+  margin: 6% 0;
+}
+@media (max-aspect-ratio: 1/1) {
+  #app.r-heaven .r-seat-base::after {
+    width: 49%;
+    left: 25.5%;
+    bottom: 49%;
+  }
+  #app.r-heaven .r-seat .r-caption {
+    top: 97%;
+  }
+}
+@media (max-width: 720px) {
+  #app .r-cloth .sky-wing {
+    transform: scale(0.83, 0.7);
+    transform-origin: 0 45%;
+  }
+  #app .r-cloth .sky-fin {
+    transform: scale(0.52, 0.6);
+    transform-origin: 0 46%;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #app.r-heaven .r-seat .r-caption {
+    top: 92%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app .rt-sky .sky-spark {
+    animation: sky-glint 3.8s ease-in-out infinite alternate;
+  }
+  #app .seat-1 .sky-spark {
+    animation-delay: -2s;
+  }
+  #app .seat-2 .sky-spark {
+    animation-delay: -1s;
+  }
+  #app .rt-sky .sky-orbit {
+    animation: sky-float 4s ease-in-out infinite alternate;
+  }
+}
+@keyframes sky-glint {
+  from {
+    opacity: 0.48;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sky-float {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(9px);
+  }
+}

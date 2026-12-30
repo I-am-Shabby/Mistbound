@@ -1,0 +1,71 @@
+/* 单独嵌在好感事件里。模糊只落在托盘上，刻字、骰影和结果各在独立层。 */
+.rg-die {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 420px, 66vh);
+  aspect-ratio: 10 / 7;
+  margin: auto;
+  pointer-events: none;
+  user-select: none;
+  container-type: inline-size;
+}
+.rg-die .rg-tray {
+  position: absolute;
+  inset: 2%;
+  width: 96%;
+  height: 96%;
+  opacity: 0.8;
+  filter: blur(2.6px);
+  filter: blur(clamp(1.6px, 0.73cqw, 3px));
+}
+.rg-die::after {
+  content: '';
+  position: absolute;
+  inset: 5% 6%;
+  border-radius: 18%;
+  background: radial-gradient(ellipse, #ff511b70, #ba240733 45%, transparent 75%);
+}
+.rg-die .rg-shadow {
+  position: absolute;
+  z-index: 1;
+  left: 37%;
+  top: 63%;
+  width: 26%;
+  height: 12%;
+  border-radius: 50%;
+  background: #0b0005dc;
+  filter: blur(7px);
+}
+.rg-die canvas {
+  position: absolute;
+  z-index: 2;
+  left: 24%;
+  top: 8%;
+  width: 52%;
+  height: auto;
+  filter: drop-shadow(0 4px 4px #130006d6) drop-shadow(0 0 8px #ff4e1b80);
+}
+.rg-die .rg-score {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 9%;
+  width: fit-content;
+  max-width: 96%;
+  margin: auto;
+  padding: 0 5%;
+  background: linear-gradient(90deg, transparent, #20060de8 12% 88%, transparent);
+  color: #ffe6ae;
+  text-shadow: 0 1px 3px #230309;
+  text-align: center;
+  font:
+    600 16px/1.6 'Microsoft YaHei UI',
+    sans-serif;
+  font-size: clamp(12px, 4.5cqw, 19px);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rg-die canvas,
+  .rg-die .rg-shadow {
+    transform: none !important;
+  }
+}

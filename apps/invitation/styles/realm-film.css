@@ -1,0 +1,90 @@
+/* The host supplies a positioned, sized mount; the final frame stays below dialogue. */
+.realm-film {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #04060c;
+  color: #fff2d8;
+  user-select: none;
+  touch-action: manipulation;
+  font-family: 'Songti SC', SimSun, 'Noto Serif CJK SC', serif;
+}
+.realm-film .realm-film__screen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 120cqw;
+  max-width: 210cqh;
+  overflow: hidden;
+  pointer-events: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.realm-film[data-shot='12']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: var(--realm-film-open, 0);
+  background: linear-gradient(#3b83ae, #a4d9de 46%, #ffdfba 63%, #9ca4bd);
+}
+.realm-film[data-shot='12'] .realm-film__screen {
+  mask-image: linear-gradient(transparent, black 15%, black 85%, transparent);
+}
+.realm-film .realm-film__skip {
+  appearance: none;
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: auto;
+  min-height: 44px;
+  padding: 8px 17px;
+  border: 1px solid #fce3b774;
+  border-radius: 30px;
+  background: #0b101cca;
+  box-shadow: 0 4px 20px #02061240;
+  color: #fff0d7;
+  font:
+    500 14px/1.4 system-ui,
+    sans-serif;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+.realm-film .realm-film__skip::after {
+  content: '  »';
+  color: #f3c185;
+}
+.realm-film .realm-film__skip:hover {
+  background: #1a2535;
+  border-color: #ffdc9e;
+}
+.realm-film .realm-film__skip:focus-visible {
+  outline: 2px solid #ffe1a8;
+  outline-offset: 3px;
+}
+.realm-film.realm-film--still {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .realm-film .realm-film__skip {
+    display: none;
+  }
+}
+/* Keep both speakers and the whale's flukes in frame on narrow phones. */
+@container (aspect-ratio < 1) {
+  .realm-film[data-shot='3'] .realm-film__screen {
+    max-height: 83cqw;
+  }
+  .realm-film[data-shot='12'] .realm-film__screen {
+    max-height: 88cqw;
+  }
+}
+@container (aspect-ratio > 21/10) {
+  .realm-film[data-shot='12'] .realm-film__screen {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+}

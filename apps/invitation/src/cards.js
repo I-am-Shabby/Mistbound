@@ -97,6 +97,9 @@
     day = 1,
     final = false,
     level = 1,
+    hell = false,
+    realmTable = false,
+    echo = 0,
     npcReady = true,
   }) {
     if (
@@ -145,10 +148,42 @@
       playerPressure: 0,
       npcBluff: false,
     };
+    // 开局锁定桌规；旧断点不增加字段或随机抽取。
+    if (hell === true) h.hell = true;
     // 新手牌锁定策略；老存档没有 policy，按原有规则打完，不按姓名推断身份。
     const tuning = window.Balance?.opponents;
-    if (ordinary && tuning && variant === 'normal' && !final) {
+    if (ordinary && tuning && (variant === 'normal' || realmTable) && !final) {
       h.policy = { ...(day <= tuning.earlyDays ? tuning.early : tuning.later) };
+    }
+    // 两界普通客按天逐步收紧；技能检定用独立种子，不消耗洗牌或对手的随机数。
+    if (realmTable && h.policy) {
+      const step = Math.min(1, Math.max(0, (day - 2) / 6));
+      for (const k of Object.keys(h.policy))
+        h.policy[k] = tuning.early[k] + (tuning.later[k] - tuning.early[k]) * step;
+      // 连续小注不应轻易逼退普通客。余光只在翻牌后生效。
+      h.policy.caution -= 0.1;
+      if (hell && game === 'tx') h.policy.reserve = 0.06;
+      if (echo > 0 && stake <= 10) {
+        const lv = Math.min(3, Math.trunc(echo));
+        if (game === 'tx') {
+          h.policy.edge = lv * (hell ? 0.036 : 0.016);
+          if (hell) h.policy.reserve += 0.026 * lv;
+          say(
+            h,
+            '余光：翻牌后你下小注，对方拿着边缘牌时更容易弃牌。' +
+              (hell ? '在地狱，对方加注也更谨慎。' : ''),
+          );
+        } else {
+          const face = 1 + Math.floor(random({ rng: h.rng ^ 0x23de716b }) * 16),
+            limit = lv * (game === 'bj' ? 2 : 1);
+          const gift = game === 'bj' ? '看一次退路' : '一面完整的窗';
+          if (face <= limit && !h.tools.includes(gift)) h.tools.push(gift);
+          say(
+            h,
+            `余光 D16 掷出 ${face}（1–${limit} 生效）${face <= limit ? '，获得「' + gift + '」' + (game === 'bj' ? '，仅起手硬 12 到 16 点可用。' : '。') : '，这次没看清。'}`,
+          );
+        }
+      }
     }
     shuffle(h, h.deck);
     if (game === 'bj' && final && hidden(h) && npcReady) {
@@ -179,6 +214,8 @@
       else say(h, `庄家不足 17 必补，软 17 停牌。${advanced(h) ? '庄家起手全明。' : ''}`);
       if (variant === 'open' && npcReady)
         say(h, npc === '季禾' ? '季禾可换掉首次补牌。' : `${npc}停牌后可借一点，最高 21。`);
+      if (h.hell)
+        say(h, '硬 12–20 点可转送下一张牌，随后停牌。庄家若会爆牌，掷出 9–16 就把牌退给你。');
     } else if (game === 'bac') {
       initBac(h);
     } else {
@@ -445,8 +482,23 @@
     return n <= 19 && n >= (h.level >= 2 ? 17 : 18) && tool(h, '一点余地');
   }
   const canBorrow = (h) => [18, 19].includes(bj(h.bottom)) && tool(h, '借一点');
-  function stand(h) {
+  function stand(h, transfer = false) {
     h.stood = true;
+    if (transfer) {
+      // 转送与退牌一次结清，不提供看完再取消的窗口。退牌是公开桌规，不占双方的手法位。
+      h.transferred = true;
+      delete h.peeked;
+      const card = last(h.deck);
+      say(h, `你把 ${card} 转给庄家。`);
+      if (bj([...h.top, card]) > 21 && roll(h, '庄家', '退牌', 0, 9, false)) {
+        draw(h, h.bottom);
+        say(h, `庄家把 ${card} 退了回来，你必须收下。`);
+        if (bj(h.bottom) > 21) return scoreBj(h);
+      } else {
+        draw(h, h.top);
+        say(h, `庄家收下了 ${card}。`);
+      }
+    }
     say(
       h,
       `你在 ${soft(h.bottom) ? '软' : ''}${bj(h.bottom) + h.plus} 停牌，庄家亮出 ${h.top[1]}。`,
@@ -540,6 +592,8 @@
     }
     if (n < 21) add('hit', '要牌', () => hit(h));
     add('stand', '停牌', () => stand(h));
+    const transfer = h.hell && !h.transferred && n >= 12 && n < 21 && !soft(h.bottom);
+    if (transfer) add('transfer', '转送下张并停牌', () => stand(h, true));
     if (h.bottom.length === 2) {
       if (canDeceive(h) && n >= 12 && n <= 16 && !soft(h.bottom)) {
         add(
@@ -561,8 +615,9 @@
         });
     }
     if (n === 21) return '已到 21 点，请停牌。';
+    const risk = transfer ? ' 转送会让庄家爆牌时，庄家有一半机会退牌。退回的牌不能换。' : '';
     if (h.peeked)
-      return `牌顶 ${h.peeked} · 要牌后 ${bj([...h.bottom, h.peeked])} 点。停牌则留给庄家。`;
+      return `牌顶 ${h.peeked} · 要牌后 ${bj([...h.bottom, h.peeked])} 点。停牌则留给庄家。` + risk;
     // 只排除玩家已见过的牌；庄家暗牌仍在未知牌池中。
     const visible = h.bottom.concat(advanced(h) ? h.top : h.top.slice(0, 1), h.discard);
     const unknown = pack.filter((c) => !visible.includes(c));
@@ -570,7 +625,7 @@
     const warning =
       advanced(h) && bj(h.top) >= 17 ? '庄家已停在 ' + bj(h.top) + ' 点' : '庄家不足 17 必补';
     const rule = h.policy?.stand16 ? window.Balance.opponents.hints.bj : warning + ' · ';
-    return `${rule}未见牌中 ${bust}/${unknown.length} 张会让你爆牌。`;
+    return `${rule}未见牌中 ${bust}/${unknown.length} 张会让你爆牌。` + risk;
   }
 
   // 简化百家乐。window 只改展示索引，庄闲实体牌和补牌顺序不动。
@@ -579,9 +634,16 @@
   const side = (h, i) => (i === 0 ? h.top : h.bottom);
   const visible = (h, i) => Number(h.window === i);
   const front = (h, i) => side(h, i)[visible(h, i)];
+  const stopFee = (h) => h.stake / 5;
+  const needsDraw = (h, i) => bac(side(h, i)) <= 5;
   function initBac(h) {
     Object.assign(h, { phase: advanced(h) ? 'peek' : 'pick', window: -1, shown: [false, false] });
     say(h, '庄、闲各自看起手个位，0–5 补一张，6–9 不补。');
+    if (h.hell)
+      say(
+        h,
+        `选边后不能改。亮起补牌灯时，可花 ${stopFee(h)} 枚拦下一侧的补牌，最多亏 ${h.stake} 枚。`,
+      );
     let peek = -1;
     if (trick(h) && h.npcReady) {
       const target = Math.floor(random(h) * 2);
@@ -634,12 +696,25 @@
       `复盘：${h.npc}锁定${sides[h.prediction]}，${h.prediction === tip ? '说出了倾向' : '故意说了另一边'}。`,
     );
   }
-  function settleBac(h, pick) {
+  function lockBac(h, pick) {
     h.pick = pick;
     say(h, `你选${sides[pick]}${h.final ? `，${h.npc}选${sides[h.prediction]}` : ''}。`);
+    // 锁边后只公开补牌灯。终局选同边必平，不提供无效的付费动作。
+    if (h.hell && !(h.final && pick === h.prediction) && [0, 1].some((i) => needsDraw(h, i))) {
+      h.phase = 'intervene';
+      return;
+    }
+    settleBac(h);
+  }
+  function settleBac(h, stop = -1) {
+    const pick = h.pick;
     for (const i of [0, 1]) {
       const cards = side(h, i),
         n = bac(cards);
+      if (i === stop) {
+        say(h, `${sides[i]}起手 ${n} 点，你拦下了这次补牌。`);
+        continue;
+      }
       if (n <= 5) draw(h, cards);
       say(h, `${sides[i]}起手 ${n} 点，${n <= 5 ? '补到 ' + last(cards) : '不补'}。`);
     }
@@ -649,9 +724,20 @@
     const detail = h.final
       ? `，你选${sides[pick]}、${h.npc}选${sides[h.prediction]}`
       : `，你选${sides[pick]}`;
-    finish(h, outcome * h.stake, `庄 ${a} 点，闲 ${b} 点${detail}`);
+    // 只从返还额扣费；暗招罚款再由 finish 按剩余额度结算。
+    const fee = stop < 0 ? 0 : Math.min(stopFee(h), (1 + outcome) * h.stake);
+    const cost = stop < 0 ? '' : `，拦牌实扣 ${fee} 枚${fee ? '' : '（已封顶）'}`;
+    finish(h, outcome * h.stake - fee, `庄 ${a} 点，闲 ${b} 点${detail}${cost}`);
   }
   function bacMenu(h, add, use) {
+    if (h.hell && h.phase === 'intervene') {
+      add('deal', '照常补牌', () => settleBac(h));
+      sides.forEach((s, i) => {
+        if (needsDraw(h, i))
+          add('stop' + i, `拦${s}补牌 · ${stopFee(h)} 枚`, () => settleBac(h, i));
+      });
+      return `已选${sides[h.pick]}。可拦一侧，让它保留起手点数。和局也扣费，最多亏 ${h.stake} 枚。`;
+    }
     if (h.phase === 'peek') {
       sides.forEach((s, i) =>
         add('peek' + i, `看${s}走势`, () => {
@@ -664,7 +750,7 @@
       );
       return '进阶桌：先深读一侧走势，再选择庄或闲；信息更可靠，但仍不是明牌。';
     }
-    sides.forEach((s, i) => add('pick' + i, `选${s}`, () => settleBac(h, i)));
+    sides.forEach((s, i) => add('pick' + i, `选${s}`, () => lockBac(h, i)));
     accuse(h, add);
     if (!h.final && !h.bacIntelUsed && h.variant === 'normal')
       sides.forEach((s, i) =>
@@ -759,6 +845,8 @@
       return h.trace.proof
         ? `记录确证：${sides[h.trace.target]}窗错位，可直接叫穿。`
         : '叫穿错位可看全该侧两张牌，不改点数。也可直接选边。';
+    if (h.hell)
+      return `先选边，再看哪侧要补牌。可花 ${stopFee(h)} 枚拦一次。${h.final ? '双方选同边直接算和。' : ''}`;
     return '选边后各自补牌，只比个位。' + (h.final ? '双方选同边或点数相同记平。' : '同点退回。');
   }
 
@@ -828,6 +916,39 @@
     if (pairs.length) return score(1, pairs[0], ...ranks.filter((r) => r !== pairs[0]).slice(0, 3));
     return score(0, ...ranks);
   }
+  // 地狱德州：A 算 1，不计顺子和同花。先凑五个不同点数，缺牌才从最小对子补起。
+  const lowRank = (c) => (rank(c) === 14 ? 1 : rank(c));
+  const lowRule = '七选五比小：A 算 1，顺子和同花不算。散牌胜对子。';
+  function lowFive(ranks) {
+    // 七张牌中总能去掉四条里的至少一张，最小组合最多有三张同点。
+    const counts = Array(14).fill(0),
+      picked = Array(14).fill(0);
+    for (const r of ranks) counts[r]++;
+    let left = 5;
+    for (let n = 1; n <= 3 && left; n++) {
+      for (let r = 1; r <= 13 && left; r++) {
+        if (counts[r] < n) continue;
+        picked[r]++;
+        left--;
+      }
+    }
+    // 先比三条或对子本身，再比踢脚；花色不破同分。
+    const keys = [];
+    let type = 0;
+    for (let n = 3; n >= 1; n--) {
+      for (let r = 13; r >= 1; r--) {
+        if (picked[r] !== n) continue;
+        if (n === 3) type = 3;
+        if (n === 2) type = type === 3 ? 6 : type + 1;
+        for (let i = 0; i < n; i++) keys.push(r);
+      }
+    }
+    return { type, keys, weight: keys.reduce((w, r) => w * 15 + r, type) };
+  }
+  function lowName(best) {
+    const ranks = best.keys.map((r) => (r === 1 ? 'A' : faces[r - 2]));
+    return `${best.type ? categories[best.type] : '散牌'} ${ranks.join('·')}`;
+  }
   const limit = (h) => h.cap || h.stake; // 旧存档没有 cap
   const pot = (h) => h.mine + h.theirs;
   const style = (h) =>
@@ -848,6 +969,10 @@
     });
     say(h, `双方各下底注 1 枚，每人整手最多 ${limit(h)} 枚。翻前你先，翻后${h.npc}先。`);
     say(h, `牌风：${h.policy ? window.Balance.opponents.hints.tx : txHabit(h.npc).note}`);
+    if (h.hell) {
+      say(h, lowRule + '散牌从最大一张往下比，越小越好。最小的是 5、4、3、2、A。');
+      say(h, '一对胜两对，两对胜三条，三条胜葫芦。同牌型先比成组的牌，再比剩下的牌。');
+    }
     if (advanced(h)) say(h, '翻牌后双方同时公开一张自选底牌。');
     if (hidden(h)) say(h, '合法诈唬不能叫穿。');
     if (h.variant === 'open' && h.npcReady && h.npc === '周岑')
@@ -859,6 +984,16 @@
   }
   function showdown(h) {
     h.showdown = true;
+    if (h.hell) {
+      const me = lowFive(h.bottom.concat(h.board).map(lowRank)),
+        them = lowFive(h.top.concat(h.board).map(lowRank));
+      const outcome = Math.sign(them.weight - me.weight);
+      return finish(
+        h,
+        outcome * h.mine,
+        `比小：你${lowName(me)}，${h.npc}${lowName(them)}${outcome ? '' : '，平分底池'}`,
+      );
+    }
     const me = poker(h.bottom.concat(h.board)),
       them = poker(h.top.concat(h.board));
     const outcome = Math.sign(me.weight - them.weight);
@@ -877,7 +1012,10 @@
     finish(h, (player ? -1 : 1) * matched, `${player ? '你' : h.npc}弃牌`);
   }
   function chooseShow(h) {
-    const impact = (c) => rank(c) + (h.board.some((b) => rank(b) === rank(c)) ? 12 : 0);
+    const impact = (c) => {
+      const pair = h.board.some((b) => rank(b) === rank(c));
+      return h.hell ? 14 - lowRank(c) - (pair ? 13 : 0) : rank(c) + (pair ? 12 : 0);
+    };
     const best = impact(h.top[0]) > impact(h.top[1]) ? 0 : 1;
     return random(h) < 0.68 ? best : 1 - best;
   }
@@ -981,6 +1119,64 @@
       type: best.type,
     };
   }
+  // 只从完整牌组扣除已知牌。前几街独立抽样，不消耗实际发牌或行动随机数。
+  // 河牌按点数枚举可能的底牌，用每个点数剩余的张数加权。
+  function lowAssessment(hand, board, shown) {
+    const mine = hand.map(lowRank),
+      table = board.map(lowRank),
+      seen = shown ? [lowRank(shown)] : [];
+    const known = [...mine, ...table, ...seen];
+    const counts = Array(14).fill(4);
+    for (const r of known) counts[r]--;
+    let points = 0,
+      total = 0,
+      shared = false,
+      lockedTie = false;
+    function compare(own, other, ways) {
+      points += (1 + Math.sign(other - own)) * ways;
+      total += 2 * ways;
+    }
+    if (table.length === 5) {
+      const own = lowFive([...table, ...mine]).weight;
+      shared = own === lowFive(table).weight;
+      let ties = 0;
+      const check = (cards, ways) => {
+        if (!ways) return;
+        const other = lowFive(cards).weight;
+        if (own === other) ties += 2 * ways;
+        compare(own, other, ways);
+      };
+      for (let a = 1; a <= 13; a++) {
+        if (shown) check([...table, ...seen, a], counts[a]);
+        else {
+          for (let b = a; b <= 13; b++) {
+            const ways = a === b ? (counts[a] * (counts[a] - 1)) / 2 : counts[a] * counts[b];
+            check([...table, a, b], ways);
+          }
+        }
+      }
+      lockedTie = ties === total;
+    } else {
+      const pool = [];
+      for (let r = 1; r <= 13; r++) {
+        for (let n = 0; n < counts[r]; n++) pool.push(r);
+      }
+      const sampler = { rng: known.reduce((s, r) => s * 17 + r, 1) };
+      const missing = 5 - table.length;
+      for (let trial = 0; trial < 96; trial++) {
+        for (let i = 0; i < missing + 2 - seen.length; i++) {
+          const j = i + Math.floor(random(sampler) * (pool.length - i));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const river = table.concat(pool.slice(0, missing));
+        const other = seen.concat(pool.slice(missing, missing + 2 - seen.length));
+        compare(lowFive(river.concat(mine)).weight, lowFive(river.concat(other)).weight, 1);
+      }
+    }
+    const v = points / total;
+    const contribution = v > 0.6 ? '小牌占优' : v < 0.4 ? '小牌落后' : '比小胜负难料';
+    return { v, shared, lockedTie, contribution };
+  }
   const txHabit = (npc) =>
     npc === '陈遇'
       ? {
@@ -1044,9 +1240,14 @@
   function readClaim(h, claim) {
     const shown = h.myShow < 0 ? null : h.bottom[h.myShow];
     const pair = shown && h.board.some((c) => rank(c) === rank(shown));
+    const credible = h.hell ? shown && !pair && lowRank(shown) <= 5 : pair;
     const doubt =
       (h.npc === '陈遇' ? 0.42 : h.npc === '许算盘' ? 0.22 : 0.32) +
-      (claim === 'strong' ? (pair ? -0.18 : 0) + (h.raises >= 2 ? 0.28 : 0) : pair ? 0.4 : 0);
+      (claim === 'strong'
+        ? (credible ? -0.18 : 0) + (h.raises >= 2 ? 0.28 : 0)
+        : credible
+          ? 0.4
+          : 0);
     const reverse = random(h) < doubt;
     h.review.push(
       `复盘：${streets[h.street]}你${claim === 'strong' ? '报强' : '示弱'}，${h.npc}${reverse ? '反着读了这句话' : '信了你的说法'}。`,
@@ -1055,7 +1256,8 @@
   }
   function npcTx(h, responding, claim) {
     const cost = h.mine - h.theirs;
-    const read = txAssessment(h.top, h.board, h.myShow < 0 ? null : h.bottom[h.myShow]);
+    const assess = h.hell ? lowAssessment : txAssessment;
+    const read = assess(h.top, h.board, h.myShow < 0 ? null : h.bottom[h.myShow]);
     const v = read.v,
       bias = style(h),
       habit = txHabit(h.npc);
@@ -1098,13 +1300,18 @@
       h.theirs = h.mine;
       say(h, cost ? `${h.npc}跟注 ${cost} 枚。` : `${h.npc}过牌。`);
       h.review.push(
-        `复盘：河牌皇家同花顺完全来自公牌，双方最佳五张已锁平；${h.npc}不会把公共牌当成私有优势继续加注。`,
+        h.hell
+          ? `复盘：剩下的暗牌无论是什么，双方比小都打平，${h.npc}不再加注。`
+          : `复盘：河牌皇家同花顺完全来自公牌，双方最佳五张已锁平；${h.npc}不会把公共牌当成私有优势继续加注。`,
       );
       if (responding) nextStreet(h);
       return;
     }
     // 普通客面对小注偏谨慎，仅提高边缘牌的跟注门槛，不改诈唬和加注。
-    const caution = odds <= 0.25 && !sharedLock ? (h.policy?.caution ?? 0) : 0;
+    const caution =
+      odds <= 0.25 && !sharedLock
+        ? (h.policy?.caution ?? 0) + (h.street ? (h.policy?.edge ?? 0) : 0)
+        : 0;
     if (cost && !bluff && pressure < caution + 0.13 + odds * 0.93) {
       h.review.push(
         `复盘：${h.npc}在${streets[h.street]}选择收紧；依据是${source}，同时跟注价格约占底池 ${Math.round(odds * 100)}%。`,
@@ -1113,7 +1320,10 @@
     }
     let raise =
       bluff ||
-      (!sharedLock && (cost ? pressure > 0.76 : random(h) < v * 0.72 + bias + habit.open - 0.04));
+      (!sharedLock &&
+        (cost
+          ? pressure > 0.76 + (h.policy?.reserve ?? 0)
+          : random(h) < v * 0.72 + bias + habit.open - 0.04 - (h.policy?.reserve ?? 0)));
     if (sharedLock) raise = false;
     if (raise && h.mine < limit(h) && !tempo) {
       h.usual = cost ? 0 : usualOpen(h);
@@ -1276,6 +1486,7 @@
       else if (h.game === 'bac') hint = bacMenu(h, add, use);
       else hint = txMenu(h, add, use);
     }
+    if (h.hell && h.game === 'tx' && !h.done && !h.pending) hint = lowRule + ' ' + hint;
     if (actions.some((a) => ['skim', 'sleight', 'sneak0', 'sneak1', 'tell'].includes(a.id))) {
       hint += h.npcCall ? ` 暗招被抓：收手罚 1，反驳失败罚 ${fine(h)}。` : ' 对方已无叫穿。';
     }
@@ -1360,6 +1571,8 @@
           (show
             ? ` · ${bac(cards)} 点${h.done ? '' : bac(cards) <= 5 ? ' · 待补' : ' · 停牌'}`
             : '');
+        if (h.hell && h.phase === 'intervene' && !show)
+          v[zone + 'Label'] += needsDraw(h, i) ? ' · 待补' : ' · 停牌';
       }
       v.boardLabel = `${h.npc} · ${h.final ? '各选一边' : '庄闲比点'}`;
     } else {

@@ -20,7 +20,8 @@ const assert = require('node:assert/strict');
   };
   try {
     await p.goto(
-      pathToFileURL(path.resolve(__dirname, process.argv[2] || '../dist/index.html')).href,
+      pathToFileURL(path.resolve(__dirname, process.argv[2] || '../dist/index.html')).href +
+        '?classic=1',
     );
     await snap('teach');
     await act('prologue-hit');

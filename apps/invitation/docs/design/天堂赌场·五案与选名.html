@@ -1,0 +1,3103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light only" />
+    <title>天堂赌场 · 五条故事线与 NPC 选名</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: white;
+        color: #111;
+        margin: 0;
+        font:
+          16px/1.75 system-ui,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 806px;
+        margin: auto;
+        padding: 30px 28px 80px;
+      }
+      button,
+      a,
+      select,
+      input,
+      summary {
+        font: inherit;
+        color: inherit;
+        touch-action: manipulation;
+      }
+      button,
+      a,
+      summary,
+      select {
+        cursor: pointer;
+      }
+      button,
+      select,
+      input {
+        border: 1px solid #aaa;
+        background: #fff;
+        border-radius: 5px;
+        padding: 8px 14px;
+        min-height: 44px;
+        max-width: 100%;
+      }
+      button:hover,
+      a:hover,
+      summary:hover {
+        background: #f5f5f5;
+      }
+      button:focus-visible,
+      summary:focus-visible,
+      a:focus-visible {
+        outline: 2px solid black;
+        outline-offset: 2px;
+      }
+      a {
+        text-decoration: none;
+      }
+      .dark,
+      .dark:hover,
+      button[aria-pressed='true'] {
+        background: #101010;
+        color: white;
+        border-color: #111;
+      }
+      nav,
+      .line {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+      }
+      nav {
+        border-bottom: 1px solid #ccc;
+        padding: 0 0 15px;
+      }
+      nav a,
+      .actions a {
+        display: inline-block;
+        padding: 8px 0;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 14px;
+      }
+      h1 {
+        font-size: clamp(26px, 5vw, 36px);
+        line-height: 1.4;
+        margin: 20px 0 10px;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 21px;
+        margin-top: 20px;
+      }
+      small,
+      .muted,
+      .kicker {
+        font-size: 14px;
+        color: #555;
+      }
+      .kicker {
+        letter-spacing: 0.08em;
+      }
+      h1:focus {
+        outline: 0;
+      }
+      summary,
+      .item {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 17px 0;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after,
+      .item:after {
+        content: '+';
+        font: 22px Arial;
+        flex: none;
+      }
+      details[open] > summary:after {
+        content: '−';
+      }
+      .item:after {
+        content: '→';
+      }
+      details,
+      .item {
+        border-bottom: 1px solid #ccc;
+        scroll-margin-top: 12px;
+      }
+      .ruled {
+        border-top: 2px solid #111;
+        margin-top: 20px;
+      }
+      .desc {
+        display: block;
+        margin-top: 4px;
+        font-size: 16px;
+        color: #333;
+        font-weight: 400;
+      }
+      .item b,
+      summary b {
+        font-size: 18px;
+        line-height: 1.45;
+      }
+      .num {
+        font-size: 14px;
+        color: #555;
+        display: inline-block;
+        margin-right: 14px;
+        letter-spacing: 0.05em;
+      }
+      .chapter[open] > summary {
+        border-bottom: 1px dashed #bbb;
+        margin-bottom: 17px;
+      }
+      .prose {
+        line-height: 1.95;
+        font-size: 17px;
+      }
+      .prose strong {
+        font-weight: 750;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 12px 0;
+        align-items: center;
+        font-size: 15px;
+      }
+      .plain {
+        border: 0;
+        padding: 7px 0;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .hook {
+        border-left: 2px solid #111;
+        padding-left: 15px;
+        margin: 19px 0;
+      }
+      .body {
+        padding-bottom: 10px;
+      }
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 16px;
+        border-radius: 5px;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 14px;
+      }
+      .toolbar input {
+        flex: 1 1 165px;
+        min-width: 0;
+      }
+      #choices {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        padding: 2px 0 20px;
+      }
+      .grid button,
+      #choices button {
+        font-size: 15px;
+        line-height: 1.35;
+        padding: 9px 3px;
+      }
+      .picked {
+        border-top: 1px solid #ccc;
+        padding-top: 15px;
+        margin: 20px 0;
+      }
+      .picked .line {
+        margin-bottom: 12px;
+      }
+      #feedback {
+        min-height: 27px;
+        margin: 0 0 10px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .row label {
+        font-weight: bold;
+      }
+      .row select {
+        flex: 1;
+      }
+      .hint {
+        margin-top: 18px;
+      }
+      .mini {
+        font-size: 14px;
+      }
+      .tight {
+        margin-bottom: 0;
+      }
+      .intro {
+        margin-top: 20px;
+      }
+      details[hidden],
+      section[hidden],
+      button[hidden] {
+        display: none;
+      }
+      #cast {
+        margin-top: 16px;
+      }
+      #cast p {
+        font-size: 15px;
+      }
+      #cast b {
+        display: inline-block;
+        min-width: 75px;
+      }
+      #nameLink {
+        white-space: nowrap;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      @media (max-width: 580px) {
+        main {
+          padding: 18px 18px 52px;
+        }
+        .prose {
+          font-size: 16px;
+        }
+        .grid,
+        #choices {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .item b,
+        summary b {
+          font-size: 17px;
+        }
+        .desc {
+          font-size: 15px;
+        }
+        .num {
+          margin-right: 9px;
+        }
+        .item,
+        summary {
+          padding: 15px 0;
+          gap: 9px;
+        }
+        nav .cta,
+        .cta {
+          padding: 8px 11px;
+        }
+        nav,
+        .bar {
+          font-size: 15px;
+        }
+        .row select {
+          max-width: 100%;
+          min-width: 0;
+        }
+        .toolbar {
+          gap: 6px;
+        }
+        h1 {
+          margin-top: 16px;
+        }
+        .actions {
+          font-size: 14px;
+        }
+        .kicker {
+          font-size: 13px;
+        }
+      }
+      .hub {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin: 12px 0 17px;
+      }
+      .hub a:not(.dark) {
+        border: 1px solid #999;
+      }
+      .hub button {
+        flex: 1 1 auto;
+      }
+      .hub a:hover {
+        border-color: black;
+      }
+      .aside {
+        margin: 20px 0;
+        border-top: 1px solid #ccc;
+      }
+      .aside a,
+      .clue a,
+      #story .muted a,
+      .quest a,
+      .lesson a {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .aside,
+      .quest[open],
+      .clue {
+        padding-bottom: 12px;
+      }
+      .layout {
+        background: #efefec;
+        border-radius: 6px;
+        padding: 12px 15px;
+        line-height: 2.5;
+        margin: 5px 0 16px;
+      }
+      .pip {
+        display: inline-block;
+        min-width: 36px;
+        text-align: center;
+        line-height: 2;
+        background: white;
+        border-radius: 4px;
+        padding: 3px 4px;
+        margin: 3px 0;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 0 #0002;
+        font:
+          600 17px/2 Georgia,
+          serif;
+      }
+      .pip.red {
+        color: #a32428;
+      }
+      #d16 {
+        width: 100%;
+        max-width: min(650px, 83vh);
+        margin: 12px auto 0;
+        border-radius: 13px;
+        display: block;
+        aspect-ratio: 50/33;
+        background: transparent;
+      }
+      #d16[hidden] {
+        display: none;
+      }
+      #control {
+        max-width: 438px;
+        margin: 12px auto;
+        align-items: center;
+        justify-content: center;
+      }
+      #outcome:not(:empty) {
+        border-left: 3px solid #151515;
+        padding: 8px 12px;
+        margin: 18px 0;
+        scroll-margin: 15px;
+      }
+      #night h1 {
+        font-size: 26px;
+      }
+      #scene,
+      #workshop {
+        border-top: 2px solid;
+        margin-top: 12px;
+        padding-top: 12px;
+        scroll-margin-top: 10px;
+      }
+      #scene p {
+        margin-top: 8px;
+      }
+      #throw {
+        scroll-margin: 12px;
+      }
+      .sale {
+        margin: 10px 0;
+      }
+      .sale span {
+        font-size: 15px;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.52;
+      }
+      #scenario,
+      #puzzle {
+        min-width: 0;
+        width: 60%;
+      }
+      .clue p {
+        margin-bottom: 12px;
+      }
+      .clue {
+        line-height: 1.95;
+      }
+      .why:not(:empty) {
+        border-left: 2px solid;
+        padding-left: 12px;
+      }
+      @media (max-width: 500px) {
+        #home .hub a:first-child {
+          flex-basis: 100%;
+        }
+        #home .hub a {
+          flex: 1 1 auto;
+          font-size: 15px;
+        }
+        #seats button,
+        #ledger button {
+          font-size: 14px;
+          padding: 7px 10px;
+        }
+        #target {
+          font-size: 15px;
+        }
+        .layout {
+          padding: 10px;
+        }
+        #scene .hub button {
+          padding-inline: 8px;
+        }
+        #night nav {
+          font-size: 14px;
+        }
+      }
+      #regulars {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+        gap: 6px;
+        padding: 8px 0 20px;
+      }
+      #regulars button,
+      #sample button {
+        padding: 10px 5px;
+      }
+      #castbook h2 {
+        margin: 24px 0 12px;
+      }
+      #castbook .line h2 {
+        margin: 0;
+      }
+      #castbook .line {
+        margin-top: 25px;
+        flex-wrap: wrap;
+      }
+      #identities {
+        line-height: 2.1;
+      }
+      #majors summary {
+        line-height: 1.7;
+      }
+      #majors p {
+        margin-top: 0;
+      }
+      #castbook nav,
+      #night nav {
+        flex-wrap: wrap;
+      }
+      #night nav {
+        gap: 10px;
+      }
+      #night nav a {
+        font-size: 14px;
+      }
+      #home {
+        padding-top: clamp(4px, 6vh, 75px);
+      }
+      #home h1 {
+        font:
+          700 clamp(34px, 6vw, 54px)/1.25 'Songti SC',
+          SimSun,
+          serif;
+        letter-spacing: 0.04em;
+        margin: 26px 0 10px;
+      }
+      #home .edition {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 2px solid;
+        padding-bottom: 12px;
+        font-size: 14px;
+      }
+      #doors {
+        margin: 30px 0 15px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      #doors a {
+        display: block;
+        position: relative;
+        text-decoration: none;
+        border: 1px solid #aaa;
+        border-radius: 7px;
+        padding: 19px 21px;
+        transition: background 0.14s;
+      }
+      #doors a::after {
+        content: '↗';
+        position: absolute;
+        top: 17px;
+        right: 18px;
+        font-size: 20px;
+      }
+      #doors b {
+        display: block;
+        font-size: 20px;
+      }
+      #doors small {
+        display: block;
+        margin-top: 6px;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      #doors a:is(:hover, :focus-visible) {
+        background: #111;
+        color: white;
+        border-color: #111;
+      }
+      #doors a:is(:hover, :focus-visible) small {
+        color: white;
+      }
+      #night .guide {
+        font-size: 15px;
+        margin: 0 0 12px;
+      }
+      #night .guide summary {
+        padding: 5px 0;
+      }
+      #night .guide p {
+        margin: 8px 0;
+      }
+      #night #target {
+        flex-wrap: wrap;
+      }
+      nav {
+        flex-wrap: wrap;
+      }
+      @media (max-width: 610px) {
+        #home {
+          padding: 0;
+        }
+        #doors {
+          grid-template-columns: 1fr;
+          gap: 8px;
+          margin-top: 18px;
+        }
+        #doors a {
+          padding: 10px 35px 10px 14px;
+        }
+        #doors b {
+          font-size: 17px;
+        }
+        #doors small {
+          font-size: 14px;
+          margin: 0;
+        }
+        #doors a::after {
+          top: 9px;
+          right: 13px;
+        }
+        #home h1 {
+          margin: 16px 0 5px;
+        }
+        #home p {
+          margin: 6px 0;
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section id="home">
+        <div class="edition"><span>老对手的邀约</span><span>测试版　20261229</span></div>
+        <h1 tabindex="-1">天堂赌场</h1>
+        <p>
+          「这儿有人吗？」邻座把外套拿开，给我让了个位置。<br />我坐下才发现，窗外游过一头鲸，背上驮着一整座城。
+        </p>
+        <div id="doors">
+          <a href="#stories"><b>读五个故事</b><small>同一张牌桌，五段不同的身世。</small></a
+          ><a href="#night"
+            ><b>试玩两界牌桌</b><small>选一句回应，掷骰子，看他愿不愿意帮你。</small></a
+          ><a href="#moves"><b>偷师与出千</b><small>看穿对手的手法，试着翻盘。</small></a
+          ><a href="#people"><b>接一份委托</b><small>八位常客，各有一件放不下的事。</small></a
+          ><a href="#castbook"><b>翻开人物册</b><small>认识牌客，约一个人来打牌。</small></a
+          ><a href="art.html"
+            ><b>挑选人物立绘</b><small>十个人，五种画风。放大看，选一张。</small></a
+          >
+        </div>
+      </section>
+      <section id="stories" hidden>
+        <nav><a href="#home">← 首页</a><a href="#names" id="nameLink">NPC 名字合集 →</a></nav>
+        <h1 tabindex="-1">五个故事</h1>
+        <p>五个故事从同一张牌桌开始。挑一个往下读，点开每一幕看全文。也可以先读下面的开场。</p>
+        <div id="list" class="ruled"></div>
+        <div class="intro">
+          <details>
+            <summary><b>共同开场 · 这儿坐不坐？</b></summary>
+            <div id="opening" class="prose"></div>
+          </details>
+          <details>
+            <summary>
+              <b>我为什么会来到这里？ <small>含剧透</small></b>
+            </summary>
+            <div id="truths"></div>
+          </details>
+          <details>
+            <summary><b>他们在牌桌上叫什么？</b></summary>
+            <div id="cast"></div>
+          </details>
+        </div>
+        <p class="muted hint">
+          独立故事选稿。每案六幕和一篇尾声，第四幕起含身世线索，点开摘要阅读。桌边花名可在名字合集中试换。
+        </p>
+      </section>
+      <section hidden id="reader">
+        <nav>
+          <a href="#stories">← 五个故事</a><a href="#names" class="cta dark">NPC 名字合集 →</a>
+        </nav>
+        <div id="story"></div>
+      </section>
+      <section hidden id="names">
+        <nav>
+          <a href="#home" id="return">← 五个故事</a><a href="#favorites" id="jump">已选 0 ↓</a>
+        </nav>
+        <h1 tabindex="-1">NPC 名字合集</h1>
+        <p>
+          10 种风格，每类 30
+          个。点名字加入候选，再点一次取消。也可以给某个角色试换称号，回到故事里听听顺不顺口。
+        </p>
+        <div class="toolbar">
+          <input
+            type="search"
+            id="search"
+            aria-label="搜索名字"
+            placeholder="搜索名字，例如：鸦、雾、九"
+          /><button id="expand">全部展开</button>
+        </div>
+        <div class="row">
+          <label for="mode">点名字时</label
+          ><select id="mode">
+            <option value="">加入或移出候选</option>
+          </select>
+        </div>
+        <p id="feedback" role="status" class="muted"></p>
+        <div id="pool" class="ruled"></div>
+        <div id="favorites" class="picked">
+          <div class="line">
+            <strong id="count">我的候选</strong
+            ><button id="download" class="dark">保存名单 .txt</button>
+          </div>
+          <div id="choices"></div>
+          <div id="assign"></div>
+          <p class="muted hint">
+            选择只保留在当前页面。关闭或刷新前，请先保存名单。名单包含候选名字、所属风格和试用角色。
+          </p>
+          <div class="actions">
+            <a id="return2" href="#home">← 返回故事</a
+            ><button id="top" class="plain">回到名字顶部 ↑</button>
+          </div>
+        </div>
+      </section>
+      <section id="people" hidden>
+        <nav><a href="#home">← 首页</a><a href="#night">去牌桌 →</a></nav>
+        <h1 tabindex="-1">常客与长线委托</h1>
+        <p>第一次见面，先听听他碰到了什么麻烦。再找他两次，最后一次由你拿主意。</p>
+        <p>
+          <strong>先看故事：</strong
+          >点开两种做法，比较结果。<strong>自己选：</strong>点「去找」到试桌赴约。第一次花 1
+          点体力，后两次各花 2 点。办完得 8 枚筹码，好感达到 40 再多得 2
+          枚。骰子只影响好感，不会让委托失败。
+        </p>
+        <div id="quests" class="ruled"></div>
+        <div class="actions"><a href="#home">← 首页</a><a href="#moves">看看偷来的手艺 →</a></div>
+      </section>
+      <section id="moves" hidden>
+        <nav><a href="#home">← 首页</a><a href="#night">坐下一局 →</a></nav>
+        <h1 tabindex="-1">偷来的九门手艺</h1>
+        <p>
+          每种牌都有三道题。先看桌上的牌，想想原本为什么会输，再选一步来改变结果。<strong
+            >这里答错了可以重来，不花筹码。</strong
+          >
+        </p>
+        <details>
+          <summary><b>怎样学会一招，带到试桌上用？</b></summary>
+          <p>
+            点「去牌桌练这一招」，在试桌上答对一次，再花 <strong>12 枚</strong>学会。买完至少要留 5
+            枚。升到二级花 22 枚，出手时加 1 点；三级花 36
+            枚，用完后只要再见两位牌客就能恢复，原来要见三位。
+          </p>
+          <p>
+            学会后每次出手花 1
+            点体力。<strong>先选对改哪张牌或哪一步，再掷骰子。</strong>点数加上加成达到目标就能出手。掷出
+            1 一定失手，掷出 16 一定能出手，但选错了仍然会输。赢了赚 5 枚，输了扣 5 枚。
+          </p>
+          <p>
+            九招共用一次出手机会。等手法恢复时，可以去找夜猫子或失声演员，办完他们的委托，部分题目就有提示了。
+          </p>
+        </details>
+        <div id="lessons"></div>
+      </section>
+      <section id="night" hidden>
+        <nav>
+          <a href="#home">← 首页</a><a href="#castbook">人物册</a><a href="#people">委托</a
+          ><a href="#moves">九门手艺</a>
+        </nav>
+        <h1 tabindex="-1">两界试桌</h1>
+        <p class="muted">
+          这里可以试剧情、好感和九道明牌题。想从发牌打到结算？<a
+            href="https://i-am-shabby.github.io/Mistbound/invitation/"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><u>打开港湾牌厅完整版 ↗</u></a
+          >
+        </p>
+        <details class="guide">
+          <summary><b>第一次来？看看这一手怎么玩</b></summary>
+          <p>
+            <b>想看故事：</b
+            >选「同桌相识」，读完对方的话，点一句你想说的，再点掷骰。前三段故事每见三位牌客就有新线索。单独约人能做委托，但不算进这三次。
+          </p>
+          <p>
+            <b>想试出千：</b
+            >选「偷师残局」。先免费答题，再花筹码学这一招。试桌用的是固定的明牌局，可以反复练习。
+          </p>
+          <p>每个故事的进度分开保存在这个浏览器里。想换个故事，直接用下面的菜单。</p>
+        </details>
+        <div class="row">
+          <label for="scenario">故事</label
+          ><select id="scenario"></select>
+        </div>
+        <div class="line" id="ledger"></div>
+        <div id="seats"></div>
+        <small id="tableHint"></small>
+        <div id="scene"></div>
+        <div id="throw">
+          <div id="target" class="line"></div>
+          <canvas
+            id="d16"
+            width="1000"
+            height="660"
+            role="img"
+            aria-label="十六面骰子，示意"
+          ></canvas>
+          <div id="control" class="hub"></div>
+          <div id="outcome" role="status"></div>
+        </div>
+        <div id="workshop"></div>
+        <details>
+          <summary><b>好感、体力和骰子怎么算？</b></summary>
+          <p>
+            每晚有 <b>10 点体力</b>。见面和出手各花 1 点，第二次、第三次跟进委托各花 2
+            点。体力不够就点「结束一天」，下一晚接着玩。
+          </p>
+          <p>
+            掷一颗 16 面骰子，把点数和加成相加。例如目标是 8，掷出 7，加 1 就够了。<b
+              >没达到目标也能继续故事。</b
+            >
+          </p>
+          <p>
+            不到目标，好感不变；刚好够或多 1～2 点，加 5；多 3～5 点，加 10；多 6 点以上，加
+            15。两种例外只看骰面：<b>掷出 1 不加，掷出 16 加 20</b>。好感最高 100。
+          </p>
+          <p>
+            好感到了 40，见面从 3 枚涨到 5 枚，交委托也多拿 2 枚。如果对方教过你一招，好感到 20
+            时那一招掷骰加 1，到 75 时少等一手，到 100 时第一次失手可以免费重掷一次。
+          </p>
+          <p>这张试桌单独存档，不影响港湾牌厅。试换的名字只在本次打开时有效。</p>
+        </details>
+        <div class="actions">
+          <button id="resetNight" class="plain">重开这一案</button><a href="#home">回首页 ↑</a>
+        </div>
+        <p id="storageNote" role="status"></p>
+      </section>
+      <section id="castbook" hidden>
+        <nav><a href="#home">← 首页</a><a href="#night">去牌桌 →</a></nav>
+        <h1 tabindex="-1">两厅人物册</h1>
+        <p>
+          点一个名字，约他到试桌见面。想换个名字读故事？<a href="#names"
+            ><u>从 300 个名字里挑一个</u></a
+          >。
+        </p>
+        <div class="line">
+          <h2>普通牌客 · 28 人</h2>
+          <button id="shuffle">随机换一桌</button>
+        </div>
+        <div id="sample" class="hub"></div>
+        <details>
+          <summary><b>看全部 28 个花名 · 点名字约桌</b></summary>
+          <div id="regulars"></div>
+        </details>
+        <h2>十位特殊牌客</h2>
+        <p><a href="art.html" class="cta dark">对照五套画像 →</a></p>
+        <p class="muted">
+          点开称号，看他们的故事和招式设想。想动手试试，去「偷师与出千」里挑一道题。最下面写着他们的真实身份，想自己猜的话，先别打开。
+        </p>
+        <div class="ruled" id="majors"></div>
+        <details>
+          <summary><b>真实身份与花名对照 · 含身世剧透</b></summary>
+          <p id="identities"></p>
+        </details>
+      </section>
+    </main>
+    <script>
+      'use strict';
+      const roster = {
+        母: ['白鸦', '散客', '会把掉在桌上的眼泪折成白鸟。鸟飞走了，她还在望着那人离开的方向。'],
+        父: ['雾手', '常客', '爱点冰水。赢了把筹码摞成五枚一叠，输了就散着揣进口袋。'],
+        友: ['空椅', '老对手', '嘴上说不留座，外套却总搭在你旁边。他最难改的毛病是替朋友做主。'],
+        饭: [
+          '半碗',
+          '盛愿人',
+          '她把亡魂没许完的愿熬成羹。她习惯输一手吃一口，轮到你开口求助时，她会把牌扣下。',
+        ],
+        灯: ['黑蜡', '守星人', '黑蜡烛映得出被偷换过的星光。谁都来找他验牌，他却最讨厌替人断案。'],
+        班: [
+          '月食',
+          '蚀门守卫',
+          '能弄来两座赌场的空位。你敢拒绝她一次，她才肯把委托的真正代价说清。',
+        ],
+        点: ['一刻钟', '逆时人', '他能把明天的一分钟换成今天的一点。他每次都要等对方当面说可以。'],
+        账: ['铁算盘', '账房', '算得清每个人赚了多少，最怕有人问他从中拿了几成。'],
+        梨: ['酥皮', '阳间同事', '每周四带来一只烤坏的面包。知道我想搬走，愿意陪我去看房。'],
+      };
+      const opening = `**0—5 秒。** 蛋糕上写着「祝我二十四岁生日快乐」。我提着它站在饭桌边，没人给我挪个位置。妈妈盯着电视说：「你租的房子，我给退了。」我刚说了声「可是」，她就把音量调大了。
+**5—10 秒。** 电梯一直往上。镜子里，我的袖口沾着奶油。手机上写给{梨}的「今晚能让我住一晚吗」还没发出去。楼下的保安抬头，猛地扔下了手里的杯子。黑屏。远处有人问：「能听见我说话吗？」
+**10—14 秒。** 「能听见吗？我问你，这儿坐不坐？」白筹码在桌面上转。一个人从邻座抱走了外套。一头披着星沙的巨鲸正从窗外游过，鲸背上驮着整片灯火，还有反写的四个字：**天堂赌场**。
+他把一颗薄荷糖压在我的 7♣ 上，另一张牌是 5♥，对面明牌 6♦。「要不要再来一张？」我问他第一次打这牌要了几张。他说一口气要了六张。我问赢了没有。他摇摇头：「所以你最好别听我的。」散桌时，他连说好留给我的那颗糖也拿走了。下次见面我才知道，大家都叫他{友}。
+隔壁桌缺一个人，我过去凑数。一个长翅膀的客人正在许愿，想把去年冬天落下的那场雪看完。第三手还没发，他膝头已经落白了。我把外套递给对面那人。他冻得牙齿直打颤，身上却连一片雪都没有。
+有人一直在叫我的名字。{友}听了一会儿，替我把牌扣下。「医院那边还在救你呢。听见了就应一声。」
+「可我还没打完。」
+「睡个午觉都能来。喏，隔壁那位，数学课还没下呢。」`;
+      // 每案：标题、引子、真相、七段剧情。第一人称正文只在故事进展到相应节点后揭开身世。
+      const routes = [
+        [
+          '松手的时候别告诉我',
+          '老太太说她还不会骑车。可她每次按铃，都能单手拐过那个最窄的弯。',
+          '老太太想再跟亡夫学一回车。天堂把亡魂送进梦里，地狱要人逆水拉船。{友}替人拉纤，老太太不肯到家，他就上不了岸。我去查纤契，才知道生父母拿我抵过船钱，养父母少给我吃一顿，就能少拉一趟。',
+          [
+            [
+              '师傅得我自己挑',
+              '老太太在天堂赌场赢了个愿望，偏要请去世八年的丈夫教她骑车。',
+              '「学骑车啊？我教您。」\n「你不行。得我家老头教，他答应我的。」老太太跨上车，两只脚悬在半空。「等了他八年，怎么我这腿倒短了？」\n{父}放下冰水，让我去借扳手调低车座。等我回来，河水已经漫过了桌脚。**水里伸出一只手，托住了后座。**车铃在水下叮了一声。\n老太太回头一瞧，笑得假牙掉进了车筐。',
+              '水底下有人急了：「看前头！你老看我干什么？」',
+            ],
+            [
+              '干衣裳给错了人',
+              '我抱着干衣裳追进梦里，老头的白衬衫连袖口都没湿。',
+              '槐花往下落，老头跟在车后头跑。我转身要走，岸边有个小伙子问：「那件能给我吗？」他一松手，船就往下游滑。我赶紧把衣裳垫到他磨破的肩膀底下。\n回到牌桌，{父}正要换两枚零钱。我掏出湿筹码，{友}摸了摸上头的绳印：「他替人拉纤呢。**天堂送亡魂过河入梦，地狱管收船钱。谁接了这活，谁就得逆着水把船拉到梦醒。**」',
+              '我隔着窗朝小伙子招手。他也想抬手，绳子又把他拽弯了腰。',
+            ],
+            [
+              '离家还差三步',
+              '{友}说替那小伙子拉到院门口。院门近得连门牌都看得清。',
+              '{友}把外套塞给我：「拿一下，就几步路。」\n{父}补了张十，懊恼地拍了下桌子。我一分神，快到家的人又骑回了路口。\n第三回我盯住了车把。离家还有三步，老太太腾出一只手按铃，车子拐回路口，槐花全飞回了树上。**她早会骑了。她想让老头再陪她跑一圈。**\n我冲到船边。深礁从鳃下拔了片银鳞递给我：「拿好，**逆流的渡魂鳞**。」',
+              '鳞片上浮出几个字：离家还有三步。过了好久，还是三步。',
+            ],
+            [
+              '水底那张牌桌',
+              '第四次和{父}同桌，我总算看清他袖子里藏着什么。',
+              '{父}一发牌，银鳞就沿牌面钻进他袖口，带出半条河。水底下，纤绳缠满了{友}全身。我去抓他露在外面的指尖，抓到的却是自己的倒影。\n「贴住倒影，别松手！」{班}按住我的手，「**你生父{父}，人称『戏法师』，生母{母}，人称『女皇』。**这俩是两界最好的骗子，当年就是这么翻到河底的。」\n只有地狱赌场能解纤契。再响一声铃，朋友就要长进绳里了。',
+              '我把银鳞贴上自己的倒影。河水翻了个面，我一屁股坐进了水下的空椅子。',
+            ],
+            [
+              '省下来的晚饭',
+              '旧纤契上有我家的地址。翻过来，背面记满了我没吃上的饭。',
+              '那年除夕，生父「戏法师」{父}和生母「女皇」{母}偷偷送了一船亡魂回家过年。怕地狱罚他们拉纤，**他俩拿还裹在襁褓里的我抵了船钱，当晚就逃了。**\n收下我的船户，就是我养父母。他们每少给我一顿饭，地狱就少派他们一趟船。难怪有些晚上，他们吃过了，锅里连水都没有。\n「后来呢？一直赎不起？」\n{母}说：「赎得起。我怕你问，头一晚怎么没回来接你。」',
+              '契尾还有一行：孩子长大以后，可以指定一户人家接替拉纤。',
+            ],
+            [
+              '先别按铃',
+              '我赢了。只要在养家的地址下面签个名，朋友就能上岸。',
+              '二十一点。我手里十五，补来一张八，爆了。我用掉那次盲换，翻开是五。二十点，赢了。\n{账}把写着地址的纸推过来：「签个名。往后她想骑多久，这家人就得拉多久。」\n我真想签。笔尖在纸上洇出一个黑点。我看见老头跑得一瘸一拐，磨穿的鞋底一张一合。\n我把纸翻过来，写了四个字，举给老太太看：**回头看看。**\n她捂住车铃，等老头跟上来。「松手的时候别告诉我啊。」',
+              '老头松了手。车进了院，纤绳也松了。院里叮铃两声，一声问，一声答。',
+            ],
+            [
+              '外套里少了两样东西',
+              '出院后，我在阳间租了间小屋，买了辆二手自行车。',
+              '头一回骑车上班，刚到路口，一个老太太就从我身边超过去了。她车筐里有条手绢，包着一副假牙。\n那晚我做梦，又坐回天堂赌场。{友}披着那件皱巴巴的外套，朝我摊开手。我摸出车钥匙。\n「谁要你的车？我兜里那两颗糖呢？」\n**我数了两枚筹码放进他手心，拉开椅子坐下。**',
+              '这回是他十五点。他把牌朝我这边歪了歪：「换不换？」',
+            ],
+          ],
+        ],
+        [
+          '另一扇窗也亮着灯',
+          '我往窗缝里塞了一枚筹码，想看看当年换条路会怎样。玻璃那头也响了一声。',
+          '在天堂，花筹码就能看见自己没选的那种日子。地狱却从点灯人的日历上扣时间。{灯}替我开窗，只剩今晚。我想退窗救他，却发现生父母骗来了两种人生，把这边的我送了人。养家靠卖我被迫放弃的前程发了财。',
+          [
+            [
+              '船长在看什么',
+              '裁缝想知道，十七岁那年要是跟船走了，现在能不能看见鲸。',
+              '「能啊，您往左看。」我替裁缝擦了擦她在天堂赌场赢来的窗子。海面上喷起一排水柱。窗里那个没去学裁缝的姑娘，如今已经当了船长，正朝着鲸群拉响汽笛。\n{父}催人押闲，裁缝连头都没回。我怕挡着她，往旁边挪了一步。**船长也跟着我挪了一步，脸贴在玻璃上，一个劲儿往裁缝膝头瞧。**',
+              '裁缝低头，拿一块新布给熟睡的小孙女擦了擦口水。',
+            ],
+            [
+              '袖子再放长一点',
+              '船长在玻璃上画了条鲸。裁缝把蓝布对折，咔嚓剪了下去。',
+              '「袖子得放长点，小孩长得快。」裁缝说。船长添了两片鳍。小姑娘醒来，穿着新雨衣满屋子游。{父}刚赢了一手，举手问：「照我这身量，也能做一件吗？」\n{灯}来换灯泡，我给他扶梯子。灯丝红通通的，竟是一页日历。\n「看一眼还得扣日子？扣谁的？」\n「我的。**天堂给你看另一种人生，地狱就从点灯的人这儿扣时间。**」钳子一合，剪掉了一个星期天。',
+              '「那天我还约了人吃饭。」他让我接一下饭盒。盒底烫手。',
+            ],
+            [
+              '两枚筹码',
+              '我想看看，要是一直学画，我如今靠什么吃饭。',
+              '{父}问能不能借我的空碟装瓜子壳。我把碟子推过去，往窗缝里塞了枚刚赢的筹码。叮。对面也塞了一枚。\n{灯}拧亮最后一盏灯。窗里也是牌桌，另一个我穿着一身挺括的西装。她急得扑到玻璃上，呵了口气，飞快地写道：**快关灯！给你点灯的人活不过今晚！**\n我拔掉插头，灯反而更亮了。万花筒从镜架上摘下最后一颗眼珠，把**第七枚瞳孔**放进我手心。',
+              '我踮起脚看灯丝。只剩今晚那一页，已经烧到十一点了。',
+            ],
+            [
+              '闭上左眼',
+              '第四回和{父}押注，我在瞳孔里看见两个人并肩往外走。',
+              '{父}把筹码推到闲家。第七枚瞳孔睁开了。里头那人跟他一模一样，旁边还站着{母}。\n「**『戏法师』{父}是你生父，『女皇』{母}是你生母。**」{班}说，「两界最好的骗子。学他们，闭上一只眼，走进另一只眼里那条你没选的路。去地狱、回天堂都行。」\n{灯}伸手来扶我。他的手已经透了光，连底下的牌点都看得清。要拿回他的明天，得去地狱赌场退窗。我闭上左眼，迈了过去。',
+              '对面灯火通明。另一个我坐在庄家那边，正替我吹生日蜡烛。',
+            ],
+            [
+              '那张退学单',
+              '我记得签退学单那天，养父母难得带我下了趟馆子。',
+              '「那顿饭，花的是卖你那扇窗的钱。」另一个我把账翻给我看。养家逼我退了学，转头就把我当画家的那扇窗卖了。我当初越想学，窗就越值钱。\n我问生父「戏法师」{父}和生母「女皇」{母}：「你们那时在哪儿？」\n他俩既想养个孩子，又想过没人拖累的日子，就耍了个花招，让赌场把两种人生都给了他们。**他们把那边的我留在身边，把这边的我送了人。**\n「别光看我这身衣服。」她卷起袖子，手臂上全是练琴时挨的尺印。',
+              '她问：「那边也没让我自己挑。咱俩换换，你愿意吗？」',
+            ],
+            [
+              '赢来的画室',
+              '我押的是闲家。押中了，我就有权换进窗里那间朝南的画室。',
+              '百家乐开牌。庄家三点补了六，闲家一点补了二。我把两张补牌对调，庄家三加二，闲家一加六。七比五，我赢了。\n窗里，太阳晒着画架。我一只脚都跨过去了，她问：「那我去哪儿？」\n我把脚收了回来。「这边这扇，我退了。你呢？」\n她也把筹码推了回去。**两扇窗都退了，点灯人的日子全还给了他。**\n趁玻璃还没合拢，我俩一人捡了支铅笔，给对方画了张像。',
+              '闹钟响了又停。{灯}翻了个身，把好不容易赎回来的早晨睡了过去。',
+            ],
+            [
+              '星期天有空了',
+              '回到阳间，我挑了堂最便宜的素描课。第一堂画鸡蛋。',
+              '我照着鸡蛋画了半天，越看越像个土豆。老师端详了好一会儿，在上面添了根芽。我回到出租屋，把画贴在阳光最好的一面墙上。\n星期天午睡，我又梦见天堂赌场。**头一回见{灯}没穿工装。**他拎着一摞饭盒来赴约，还没坐下就问：「吃完打不打百家乐？」\n我把速写本翻到背面：「打。今天我记分。」',
+              '他把第三只饭盒推到我面前：「猜猜，这盒是鸡蛋还是土豆？」',
+            ],
+          ],
+        ],
+        [
+          '借我一句，汤要凉了',
+          '我借给一位亡母一句家常话，儿子应了，话就还了。下一句他没应，怎么也有了他的签名？',
+          '亡魂得向活人借话才能在梦里开口。听的人不应，地狱就让出借人一直说不出那句话。{饭}向{点}借了句原谅，有人却拿它伪造母子和解的证词。我小时候也有人替我答应离家。生父母出钱，养家按年收钱，要我一直闭嘴。',
+          [
+            [
+              '一勺葱花',
+              '天堂赌场散了桌，灶边还留着一碗愿羹。',
+              '亡魂{饭}给大家盛完汤，朝墙上一指。墙上正映着她儿子的梦，他还在饭桌边打盹。我问她想跟他说什么。她一张嘴，吐出一把葱花。\n{父}端碗路过：「哎，我这碗可别放。」\n她瞪了他一眼，用勺子拨着葱花，拼出一个「借」字。我这才懂了。**天堂让亡魂进梦，想在梦里开口，得先向活人借句话。**\n我凑到碗边说：「汤要凉了。这句借您。」',
+              '梦里传出她的声音。儿子翻了个身，眼都没睁：「妈，我不吃葱。」',
+            ],
+            [
+              '还欠一声回答',
+              '我想催对家趁热喝，张了半天嘴，只把眼镜哈白了。',
+              '{父}还在理牌。梦里那孩子应过声，喝完了汤，我才把「汤要凉了」说出口。\n{点}递给我一张纸擦眼镜：「**你把哪句话借出去，地狱就让你说不出哪句。得听的人应了，话才还得回来。**」\n{饭}把一张旧病危通知书摊在灶台上。儿子赶到医院时，她已经咽了气。从那以后，他每晚都在梦里跟她说对不起。',
+              '她捧起碗，挨个儿问过去：「谁肯借我一句『我原谅你』？」',
+            ],
+            [
+              '明明只借了一回',
+              '我盯着儿子的嘴。他没出声，钟楼上却响起了他的声音。',
+              '「就说一回，行吗？」{饭}点了头，{点}才把那句话借给她。{父}在桌边叫我：「还打不打？我可要去吃饭了。」\n梦里，{饭}说：「我原谅你。」儿子捂着嘴直摇头。钟楼上却有人用他的嗓子，照样说了第二遍。\n**一张和解书从钟口落下来，母子俩的名字都签好了。**收声婆伸手一捞，趁钟还在颤，把**无舌钟的余音**塞进了我手心。',
+              '{点}指着那只碗，想把话讨回来。一张嘴，满屋子都是钟声。',
+            ],
+            [
+              '谁叫他们抄的',
+              '第四次和{父}同桌，我听见手心里的余音也学着他敲桌子。',
+              '{父}敲了两下桌子，示意过牌。他压根没张嘴。钟里却传出他的声音：「抄一份，就算两个人都答应了。」\n{班}听出来了：「**你生父是『戏法师』{父}，你生母是『女皇』{母}。**这俩是两界最好的骗子。快把余音倒过来念，顺着声音走，两界都能去！」\n只借一回却说了两回，天一亮，{点}就得赔上整副嗓子。只有地狱赌场的德州桌能撤掉伪证。我倒着念完，脚下多了道楼梯。',
+              '楼梯下面，一个小孩子用我的声音说：「我愿意。」',
+            ],
+            [
+              '我还没出生呢',
+              '那声「我愿意」有录下来的日期。我算了两遍，比我还大两岁。',
+              '生父「戏法师」{父}和生母「女皇」{母}替亡魂造假，收了筹码，就能让家属在录音里说愿意原谅。小时候我撞见过一回。他们怕我学给别人听，**把别人那声「我愿意」换成我的嗓音，哄人相信是我自己要走。**接走我的养父母，专做替人封口的生意。\n我总算知道，为什么我在饭桌上一提受了什么委屈，电视就忽然开得那么响。每盖住一句，亲生父母就多付一年钱。',
+              '{母}一手按住和解书：「你撤了它，连当年我们说的那些话，你也听得见。」',
+            ],
+            [
+              '这张七，谁都别用',
+              '德州摊牌了。母子俩的签名底下，压着同一张公共牌。',
+              '河牌是张七，上面写着「彼此原谅」。我问：「您儿子也说过这话吗？」\n{饭}把碗从儿子嘴边端开。「你让他说。」\n**我把那张七从公共牌里撤了。两边都不能再用，和解书上的签名也没了。**\n{点}试着咳了一声，又咳了一声。钟没响。儿子终于开了口。\n「妈，我攒的学费，你给弟弟花了。我到现在还生气。」\n她点点头。「嗯。那天你没赶回来，妈不怪你。」',
+              '钟碎了。生父的声音从里面漏出来：「孩子还小，送出去就忘了。」',
+            ],
+            [
+              '这句我自己要用',
+              '回到阳间，我把打了又删的那句话发给了{梨}。',
+              '「今晚能住你那儿吗？」\n她回了条语音。先是水响，接着锅盖磕着锅沿，最后才听见一声「来啊」。我从头听了三遍。\n那晚入梦，我又坐上天堂赌场的德州桌。{饭}端着愿羹，照例问我借不借话。\n「今天不借。我有句话自己要用。」\n**她把牌扣在桌上，等我说。**\n「我那碗，能不能多给点葱？」',
+              '她笑得勺子都歪了。隔桌的{点}也笑了，清清楚楚地说：「这手我跟。」',
+            ],
+          ],
+        ],
+        [
+          '天使也怕烫',
+          '天堂有位专替人受烫伤的天使。今晚她把手伸到我面前，问我能不能帮她吹吹。',
+          '在天堂许愿，疼得由天使先受着。地狱替她们存着转出去的疼。我那对亲生父母拿刚出生的我试了第一根主羽，又把我送给一家靠报伤领钱的人。如今{友}替我碰了羽尖，整座天堂的伤都落到了他身上。',
+          [
+            [
+              '一张会跑的饼',
+              '有张葱油饼长了两条腿，正在天堂赌场里找下楼的路。',
+              '二十一点桌上，{父}又要了张牌。爆了。他倒不急，掀起桌布问我：「刚才跑过去那张，是葱油的吧？」\n我俩钻到桌底，我堵这头，他堵那头。婆婆急得直拍桌子：「让它走呀！我孙女该放学了。」\n「您这手，能烙饼了？」\n婆婆把手摊给我看。她原先烫得连铲子都攥不住，来天堂就求再出一天摊。天使往她掌心一亲，**那块疤就挪到了天使手上。**\n婆婆朝饼拍了两下巴掌。那两条小腿一转弯，顺着云梯跑回了阳间。',
+              '天使等婆婆走远，才把食指递给我：「劳驾，帮我吹一吹。轻点儿。」',
+            ],
+            [
+              '吹到第三下',
+              '我正给天使吹手，隔壁送面粉的小伙子却叫起疼来。',
+              '吹到第三下，天使的指尖白了。小伙子的食指上鼓起个泡。{父}把压着牌角的冰水递过去：「快，贴着杯子。」\n小伙子膝上搁着一只痛匣，是地狱寄放在天堂的。他给我看匣底的价签：「两年工钱。今天刚攒齐。」\n他娘临走前的半年，夜夜疼得睡不着。有位天使就夜夜抱着她，替她疼。\n「我想**替那位天使赎回一处伤**。可我娘……」他把手指翻过来，又翻过去，「我娘没烫过啊。」',
+              '价签翘起个角。我揭开一看，底下还有一张。两张都盖了收讫的章，同一处烫伤卖了两遍。',
+            ],
+            [
+              '羽毛翻了个身',
+              '我们拿着两张价签去后厨对账。炉边排着长队，天使们正一根根拔羽毛。',
+              '「这把不跟了。」{父}扣下牌，「谁帮我添碗羹？」\n在天堂盛愿羹的亡魂{饭}领我进了后厨。排到炉前的天使扒开翅膀，挑出带伤的那根，拔下来搁进汤勺里。\n一根羽毛在勺里翻了个身。背面还长着一根小的，小的背后又有一根。\n「我替你试试烫不烫。」{友}捞起最小的那根。整锅羽毛一下子全钻进他袖口，连人带勺拽进了炉里。\n守炉人拦腰抱住我，把一枚**反面长羽的烙印**塞给我：「天亮就封炉了！快拿它去找那两个做买卖的！」',
+              '我趴在炉口喊他的名字。底下远远传来{友}的声音：「手收回去！我还没摸着底！」',
+            ],
+            [
+              '桌布底下的雪',
+              '第四回跟{父}同桌，我把烙印搁在桌布上。桌布烫穿了，洞里在下雪。',
+              '{父}一切牌，烙印就咬住了他的手。洞里往下飘的全是白羽。底下那张赌桌旁，{母}撑开了伞。\n「一切牌就把天堂的牌桌翻到地狱去了！」{灯}认得这手戏。**切牌的是「戏法师」，撑伞的是「女皇」。**两界最好的两个骗子，今晚到齐了。\n「我朋友只捡了一根羽毛，怎么整锅都跟他走？」\n「天堂替人圆愿，地狱替天使存着转出去的疼。他俩把全城的伤都串在一根主羽上。谁碰羽尖，谁就得全接下来。」\n「怎么救他？」\n「天亮封炉前，得去地狱赌场撤押。只有主羽原主能撤。」',
+              '「原主呢？」{母}把伞往我这边一偏。伞骨上印着一只小脚丫，日期是我出生那天。',
+            ],
+            [
+              '我小时候很值钱',
+              '地狱赌场存着我小时候的账。那年我只摔了一跤，家里却领了两回钱。',
+              '{账}把伞骨往契书上一按。两个脚印严丝合缝。主羽原主那栏写着我的名字。往下是**生父「戏法师」{父}，生母「女皇」{母}。**\n他们想让天使花钱买一夜安睡，拿刚出生的我试了第一根主羽。天使睡了，我替她疼。\n「你一哭，我们就忍不住给你解咒。」\n「送了人，听不见，就能接着卖了？」\n两个人都没接话。\n养父母按伤领钱。我指着账上挨在一起的两笔：「左膝？我只摔了一跤，怎么报了两回？」\n问完我就想起来了。每次膝盖快结痂，他们就把抹布扔给我，叫我跪着擦地。',
+              '「我签了，{友}就能出来？」我问。「能。整炉的疼也会一起回到那些天使身上。」',
+            ],
+            [
+              '请先问问她',
+              '小伙子卷起了袖子。我按住桌上的牌：「等等，咱们还没问过她。」',
+              '百家乐桌上有两张补牌。只要把两张牌的归属对调，{友}身上那一整炉的疼就能转给下一个人。\n「给我吧。」送面粉的小伙子把手伸过来。\n我请来他找了两年的那位天使。「撤了押，你们以前送进炉里的疼，可就全都回来了。要不……」\n她摇了摇头。我刚要收起契书，她却把翅膀往我怀里一塞。\n**「替我拿一下。他娘托我抱抱他，我得把两只手都腾出来。」**\n她把小伙子搂进怀里，下巴抵住他的肩，朝我点了点头。\n「撤吧。」\n我签下名字。',
+              '炉门一开，{友}一头栽进我怀里。天使疼得浑身打颤。小伙子紧紧抱着她，她也没撒手。',
+            ],
+            [
+              '吹凉了再吃',
+              '出院那晚，有人敲我的门。门开了，得低下头才能看见来接我的是谁。',
+              '白天我才把新地址发给{梨}，夜里做梦，一张葱油饼就找上门来，领着我回了天堂赌场。\n天使们在打牌。牌桌旁多了张轮值表，愿意替她们疼一会儿的人，挨个去找{点}。\n「你呢？替多久？」\n「我头一回，能先试半分钟吗？」\n「能。**说好半分钟，到点就停。**」\n我陪那位天使坐了一轮，把饼掰开，吹凉了才递给她。{友}腾出一只手给我发牌。灯下一照，手背上还有一丝丝羽纹。',
+              '「今晚我替你——」他咬了口饼，慢慢嚼完。「还是你自己说吧。要不要牌？」',
+            ],
+          ],
+        ],
+        [
+          '十二点零一分',
+          '午夜一到，天堂赌场里什么都能变回原样。只有朋友鬓边的白头发，一回比一回多。',
+          '天堂能让人重过一夜。换下来的时间全送到地狱，得有人一秒一秒过完。亲生父母为了赌输就能重来，把我留在养父母家守钟。如今{友}坐上了我的位子。只要我肯再向他借二十四年，就能回到他们送走我的那天。',
+          [
+            [
+              '松手的那一下',
+              '穿婚纱的新娘在赌场里学骑车。她爹刚松开后座，就喊：「再来一遍！」',
+              '「让让，借条道！」{父}端着冰水往我这边挤。长廊那头，一个姑娘拎着婚纱骑过来。车小得可怜，每蹬一下，膝盖都快碰着下巴。她爹扶着后座在后头跑。\n明早她就要出嫁了，今晚特地来天堂，陪过世的父亲圆个愿。\n铃铛一响，**父女俩就回到十五年前的夏天。**他教她蹬车，扶她起步，手刚离开后座就喊停。车又回到长廊那头。\n第七趟经过我身边，姑娘悄声说：「我六岁就会骑了。」',
+              '「我知道。」老头喘得说不出整句来，「我就怕……下回她回头，爸没跟上。」',
+            ],
+            [
+              '多出来的七碗羹',
+              '这回当爹的终于松了手。姑娘骑到长廊尽头，桌上却多出了七碗夜宵。',
+              '{父}把筹码往怀里拢：「好歹给我留个搁胳膊的地儿。」\n盛愿羹的亡魂{饭}提起勺子。七只碗里，各浮着一轮快落山的太阳。\n一个送信的老人揉着膝盖坐下来，一口气喝完七碗。「那车可真难追。」\n「刚才扶车的明明是她爸呀？」\n「他喊一回重来，天堂就把刚过的那段日子送去地狱。**送下去多少，就得雇人一秒不差地过完。**那七趟，都归我跑。」\n他把裤腿往下一放，盖住肿起来的膝盖，笑了：「这七趟挣的，正好够买票。」',
+              '他要坐车去看外孙。怕我看不清，他用指甲在车票上划了道印儿。十二点零一分发车。',
+            ],
+            [
+              '永远差一分钟',
+              '车来了四回，老人一回也没上成。我和朋友说好了，这次非得听见第十三响。',
+              '「最后一把，真不打了。」{父}打了个哈欠。连这个哈欠我都听了四遍。\n钟敲满十二下，车就倒着开回车库。车票飞回窗口，老人手里又是那把零钱。\n「你去追车。」{友}从我面前拿走值班牌，「就一分钟，我替你坐。」\n我追到钟楼，扶着门框回头看。他还坐在原处，两边鬓角却全白了。\n钟摆悬在半空，一动不动。断钟人用肩膀把它顶开，从缝里取出**第十三响的钟舌**，塞进我手心。',
+              '隔着钟壳，{友}冲我竖起一根手指。我也比了个一。没敢问他，一分钟，还是一年？',
+            ],
+            [
+              '从钟声的缝里下去',
+              '{父}又要说那句老话。这回他只说了两个字，我手里的钟舌就响了。',
+              '{父}刚走到桌边，才说了声「最后」，第十三响就从我手心传了出去。满厅的人都在倒着走。只有他和{母}迎着人群，一步步朝我走来。\n「这俩连钟都能骗过去。论骗人，两界里谁也比不过他们。」{班}指给我看。**每回都说最后一把的是「戏法师」，他身旁那位是「女皇」。**\n我跟着他们踩上往回转的分针，绕到钟面背后。这里就是地狱赌场。这二十四年里，楼上每重来一回，楼下就多出一夜。\n{友}替我坐上了守钟席。除非我亲手停钟，他得一个人把这些夜晚全熬完。',
+              '我凑近头一夜的钟面。一个男人抱着襁褓站在门外，抬手又放下。数到二十七回，门还没响。',
+            ],
+            [
+              '第二十八次敲门',
+              '前二十七回，他都没舍得敲下去。第二十八回，他敲了。再从门里出来时，两手空空。',
+              '「戏法师，孩子给我吧。女皇，劳驾您在这儿签个字。」\n我认出了那扇门。我就在那屋里长大。**抱着我的{父}是我生父，签字的{母}是我生母。**\n他们把亲生孩子押给地狱守钟，赌输了就能把整晚重来一遍。孩子得在别人家过夜，钟才肯走。\n养父母拿着分红，夜夜把我锁在家里。我好不容易盼来一张住校通知，他们当着我的面撕了。\n「那上回呢？我连房子都租好了，他们又替我退了。」\n母亲低下头：「那回，是我让人给他们加了钱。」',
+              '父亲把新牌递给我：「还剩一次。你来发。回到门口，这回爸一定抱你回家。」',
+            ],
+            [
+              '这手算数吗',
+              '我能回去当一回有人接放学的小孩。只要再向朋友借二十四年。',
+              '德州桌上，最后一张公共牌翻了过来。牌面上是那扇门。把这张河牌拿出去，就能回到敲门以前。代价是替我守钟的人得再熬二十四年。\n{友}隔着钟面朝我点头。一头白发，嘴巴还一张一合，教我怎么赢。\n我把牌从桌上揭起来。放学的时候，别人家的孩子隔着校门老远就知道该往哪儿跑。我也想试试。\n「爸，要是养到一半，你又后悔了呢？」\n「那就再来嘛。」他答得真快。\n**我把河牌放回原处，摊开了自己的底牌。**\n钟停了。{友}推开玻璃，一步一步走了出来。',
+              '我盯着他的鬓角，等了好一会儿，还是白的。他伸手摸了摸：「这几年啊，得慢慢讲给你听了。」',
+            ],
+            [
+              '车开了',
+              '后来我每晚都盼着早点睡。朋友还欠我好些年的故事，一晚只肯讲一点。',
+              '我在阳间醒来。康复后，我租了间朝东的屋子。\n搬进去的头一晚，我梦见了天堂赌场。钟上是十二点零一分。车开了。送信的老人坐在窗边，朝我挥了挥票。穿婚纱的姑娘骑着车，在前头给他带路。\n{友}把邻座上的外套抱回膝头，给我俩各发了一手牌。「守钟第三年，我学会了织毛衣。」\n「毛衣呢？」\n「先拿围巾练的手。你脚边那条。」\n我从桌下往外拉，拉了半天。**好家伙，够绕赌场一整圈。**我把另一头围上：「那第四年呢？」',
+              '「赢了就告诉你。」他把发错的牌抽回去，看看我，又把牌推了回来。「算了，这手算数。」',
+            ],
+          ],
+        ],
+      ];
+      const styles = [
+        [
+          '赌桌花名',
+          '适合牌技鲜明的常客、师父和荷官',
+          '半副牌 逆庄 空门 里手 红背 过三 差一点 四张王 黑桃七 方片六 拆对 反手 茶底 暗桩 短筹 零点 换面 尾张 瘸脚A 双十 点金指 盲眼J 赔一半 满贯 错花 门清 老底牌 不跟 第五张 留一手',
+        ],
+        [
+          '港湾夜色',
+          '适合夜渡上的乘客、船员和失物柜看守',
+          '雾手 碎潮 白锚 旧港 灯塔七号 压舱石 浮标 夜航 蓝锈 盐粒 雾笛 暗礁 退潮 鱼骨灯 潮汐表 沉帆 黑码头 雷雨 逆风 半截桨 搁浅 浅滩 灰鲸 尾浪 雨棚 空泊位 深蓝 海盐糖 无风带 末班船',
+        ],
+        [
+          '飞禽与走兽',
+          '适合隔着几桌就能认出的角色',
+          '白鸦 黑鹭 盲狐 折耳 红隼 银貂 灰雀 乌鹊 夜猫子 雪豹 蓝鹊 斑鸠 纸老虎 独角鹿 金丝雀 鱼鹰 黑兔 长尾 鹿角 蝉蜕 小獾 糖狐狸 赌鸥 逆鳞 铁嘴鹦鹉 乌鸦嘴 缺牙狼 铜燕 灯蛾 瘦鲨',
+        ],
+        [
+          '旧物与机关',
+          '适合修理师、钟表匠和藏着往事的牌友',
+          '空椅 灯芯 换铃 缺角 铁算盘 黄铜扣 旧怀表 反光镜 火柴盒 雨伞 骨瓷杯 旧唱针 坏发条 黑胶片 铅字 铁皮盒 时针 裂纹 钥匙孔 半截蜡 白手套 一根弦 铜哨 软尺 暗格 双面镜 别针 袖扣 旧门铃 慢一拍',
+        ],
+        [
+          '夜宵摊绰号',
+          '适合和主角一起吃饭、互相赊账的朋友',
+          '半碗 酥皮 不加葱 鱼丸 双黄蛋 焦糖 冰豆花 老汽水 糖霜 温酒 咸柠七 甜饼 烧仙草 奶盖 小馄饨 黑咖啡 三分糖 粉圆 黄油卷 椰子冻 苦橙 一口酥 杏仁茶 薄荷糖 锅巴 米酿 小烧卖 乌龙茶 面包边 加个蛋',
+        ],
+        [
+          '天堂的职衔',
+          '适合引路人、贵宾和表面体面的管理者',
+          '守云人 晨祷师 缝翼者 白塔钟官 赦免师 拾光使 第七席 羽冠侍者 银阶蚀门守卫 颂歌匠 日轮司仪 雪衣主教 福音贩子 候星官 借光者 金盏夫人 圣烛侍 白昼代理 云端裁缝 许愿师 晚霞引座 曙光使徒 唱名人 纯白庄家 无罪客 圣堂门童 燃灯使 玫瑰司书 失翼长 天光牧人',
+        ],
+        [
+          '地狱的行当',
+          '适合地下牌桌的掮客、债主和守夜人',
+          '金喉 截音 烧账人 收声婆 吞灯客 骨骰匠 典梦人 拾灰者 失物商 断钟人 黑蜡师 刻债匠 夜班鬼 沉井客 摆渡婆 守炉人 阴影买手 烟囱爵士 剪舌师 催钟使 赊月人 余烬夫人 无脸掮客 门缝先生 掌秤人 食言者 黄泉邮差 铸币鬼 倒卖明天 借命郎',
+        ],
+        [
+          '舞台与骗局',
+          '适合伪装者、魔术师和双人搭档',
+          '假面 太太的影子 幕后人 笑匠 纸月亮 失焦 魔术帽 白谎 黑谎 空袖子 第三只手 红幕 倒彩 旁白 替身 失声演员 双簧 逆光 错位 小丑王 伪证人 万花筒 空镜 口技师 盲点 彩排 假观众 不在场 最后一排 谢幕',
+        ],
+        [
+          '数字与暗号',
+          '适合匿名玩家、神秘访客和出千高手',
+          '零号客 负一层 叁号门 404 二十一 十二点半 七又二分之一 九秒钟 13号座 六点整 零零七 盲区K 红桃Q 代号零 八分音符 0303 双零 一刻钟 失联24 0号站台 余数七 一号线 三缺一 逆时针X 十三月 七号信箱 第九晚 过期票根42 空白代码 九命半',
+        ],
+        [
+          '梦境与诗意',
+          '适合身世线、记忆线和难忘的过客',
+          '小满月 昨夜雪 没有星期天 海底来信 借来的春天 星尘 梦游者 空白日 迟来的雨 白日梦 日落以后 远灯 听风 旧日回声 月食 失眠海 穿堂风 未寄信 玻璃岛 雨停之前 别来无恙 云上客 拾梦 早班月亮 纸上雪 长夜尽头 雾中花 无名夏天 晚安 明日见',
+        ],
+      ].map(([label, hint, words]) => [label, hint, words.split(' ')]);
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)],
+        pad = (n) => String(n).padStart(2, '0');
+      const favorites = new Set(),
+        assigned = new Map(),
+        categories = new Map();
+      const nameOf = (k) => assigned.get(k) || roster[k][0];
+      const text = (s) =>
+        s
+          .replace(/\{(.)\}/gu, (_, k) => nameOf(k))
+          .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      const paragraphs = (s) =>
+        s
+          .split('\n')
+          .map((p) => `<p>${text(p)}</p>`)
+          .join('');
+      function home() {
+        $('#list').innerHTML = routes
+          .map(
+            ([title, pitch], i) =>
+              `<a class="item" href="#route${i + 1}"><span><b><span class="num">${pad(i + 1)}</span>${title}</b><span class="desc">${text(pitch)}</span></span></a>`,
+          )
+          .join('');
+        $('#opening').innerHTML = paragraphs(opening);
+        $('#truths').innerHTML = routes
+          .map(([title, , truth], i) =>
+            i === 0
+              ? `<p>五案中，亲生父母都是两界最好的骗子。前三回只在普通桌遇见，座次、报酬、好感和其他人一样。第三幕拿到信物，再遇到那位常客，他才第一次露出破绽。即使输了牌，你也能拿到线索。</p>` +
+                `<p><strong>${pad(i + 1)}　${title}</strong><br>${text(truth)}</p>`
+              : `<p><strong>${pad(i + 1)}　${title}</strong><br>${text(truth)}</p>`,
+          )
+          .join('');
+        $('#cast').innerHTML = Object.entries(roster)
+          .sort((a, b) => '友饭父灯点班母账梨'.indexOf(a[0]) - '友饭父灯点班母账梨'.indexOf(b[0]))
+          .map(([key, [, role, desc]]) => `<p><b>${nameOf(key)}</b>${role}　${desc}</p>`)
+          .join('');
+      }
+      const stage = ['第一幕', '第二幕', '第三幕', '第四幕', '第五幕', '第六幕', '尾声'];
+      let lastPage = 'home',
+        anchor = null;
+      function renderRoute(i) {
+        const [title, pitch, truth, chapters] = routes[i];
+        $('#story').innerHTML =
+          `<div class="line intro"><small>方案 ${pad(i + 1)}　／　六幕与尾声</small><button class="plain mini" id="fold">全部收起</button></div><h1 tabindex="-1">${title}</h1><p>${text(pitch)}</p><div class="muted">从普通牌桌开始。点开一幕阅读，也可<a href="#night" data-start="${i}">坐下来试这一案</a>。</div><div class="ruled">` +
+          chapters
+            .map(
+              ([title, summary, body, hook], j) =>
+                `<details class="chapter"><summary><span><b><span class="num">${stage[j]}</span>${text(title)}</b><span class="desc">${text(summary)}</span></span></summary><div class="body prose">${paragraphs(body)}<p class="hook"><strong>${text(hook)}</strong></p><div class="interlude">${j < 3 ? sideTeaser(i, j) : ''}</div><div class="actions"><button class="plain hide">收起这一段</button><button class="plain next">${j === 6 ? '本篇目录 ↑' : '下一段 ↓'}</button></div></div></details>`,
+            )
+            .join('') +
+          `</div><div class="actions"><a href="#stories">← 五个故事</a><a href="${i === 4 ? '#names' : '#route' + (i + 2)}">${i === 4 ? '挑选 NPC 名字' : '下一个故事'} →</a></div>`;
+        $('#fold').onclick = () => $$('.chapter').forEach((d) => (d.open = false));
+        const focus = (d) => {
+          d.querySelector('summary').focus({ preventScroll: true });
+          d.scrollIntoView();
+        };
+        $$('.chapter').forEach((d, j) => {
+          d.querySelector('.hide').onclick = () => {
+            d.open = false;
+            focus(d);
+          };
+          d.querySelector('.next').onclick = () => {
+            d.open = false;
+            const next = d.nextElementSibling;
+            if (next) {
+              next.open = true;
+              focus(next);
+            } else {
+              $('#fold').click();
+              $('#reader h1').focus();
+              scrollTo(0, 0);
+            }
+          };
+        });
+      }
+      function renderNames() {
+        $('#mode').insertAdjacentHTML(
+          'beforeend',
+          Object.entries(roster)
+            .map(([k, [base, role]]) => `<option value="${k}">试换${role} · ${base}</option>`)
+            .join(''),
+        );
+        $('#pool').innerHTML = styles
+          .map(([label, hint, words], i) => {
+            for (const word of words) categories.set(word, label);
+            return `<details class="style" ${i === 0 ? 'open' : ''}><summary><span><b><span class="num">${pad(i + 1)}</span>${label}</b> <small>30</small><span class="desc">${hint}</span></span></summary><div class="grid">${words.map((n) => `<button aria-pressed="false" data-word="${n}">${n}</button>`).join('')}</div></details>`;
+          })
+          .join('');
+      }
+      function selection() {
+        const chosen = [...favorites];
+        $$('.grid button').forEach((b) =>
+          b.setAttribute('aria-pressed', favorites.has(b.dataset.word)),
+        );
+        $('#jump').textContent = '已选 ' + chosen.length + ' ↓';
+        $('#count').textContent = '我的候选 · ' + chosen.length;
+        $('#choices').innerHTML = chosen
+          .map((n) => `<button data-remove="${n}" aria-label="移除${n}">${n} ×</button>`)
+          .join('');
+        $('#assign').innerHTML = [...assigned]
+          .map(
+            ([key, n]) =>
+              `<div class="line"><span>${roster[key][1]}：<strong>${n}</strong></span><button class="plain" data-reset="${key}">恢复${roster[key][0]}</button></div>`,
+          )
+          .join('');
+        $('#download').disabled = !chosen.length;
+      }
+      function remove(n) {
+        favorites.delete(n);
+        for (const [k, v] of assigned) if (v === n) assigned.delete(k);
+        $('#feedback').textContent = `已移除「${n}」及其试用。`;
+      }
+      $('#pool').onclick = (e) => {
+        const n = e.target.dataset.word;
+        if (!n) return;
+        const k = $('#mode').value;
+        if (k) {
+          const taken = Object.keys(roster).find(
+            (x) => x !== k && (nameOf(x) === n || roster[x][0] === n),
+          );
+          if (
+            taken ||
+            poolNames.includes(n) ||
+            majors.some((m) => m[2] === n && n !== roster[k][0]) ||
+            ['金喉', '截音', '小满月'].includes(n)
+          ) {
+            $('#feedback').textContent = '此称号已由其他角色使用，请换一个。';
+            return;
+          }
+          if (n === roster[k][0]) assigned.delete(k);
+          else assigned.set(k, n);
+          favorites.add(n);
+          $('#feedback').textContent = `${roster[k][1]}改用「${n}」。返回故事即可查看。`;
+        } else if (favorites.has(n)) remove(n);
+        else {
+          favorites.add(n);
+          $('#feedback').textContent = `已加入「${n}」 · ${categories.get(n)}`;
+        }
+        selection();
+      };
+      $('#choices').onclick = (e) => {
+        if (e.target.dataset.remove) {
+          remove(e.target.dataset.remove);
+          selection();
+        }
+      };
+      $('#assign').onclick = (e) => {
+        if (e.target.dataset.reset) {
+          const k = e.target.dataset.reset;
+          assigned.delete(k);
+          $('#feedback').textContent = '已恢复「' + nameOf(k) + '」。';
+          selection();
+        }
+      };
+      $('#mode').onchange = () => {
+        const k = $('#mode').value;
+        $('#feedback').textContent = k
+          ? `${roster[k][1]}目前叫「${nameOf(k)}」。点一个名字试用，同时加入候选。`
+          : '点名字加入或移出候选。';
+      };
+      $('#jump').onclick = (e) => {
+        e.preventDefault();
+        $('#favorites').scrollIntoView();
+      };
+      $('#top').onclick = () => {
+        scrollTo(0, 0);
+        $('#search').focus({ preventScroll: true });
+      };
+      function syncExpand() {
+        const list = $$('.style:not([hidden])');
+        $('#expand').textContent = list.every((d) => d.open) ? '全部收起' : '全部展开';
+        $('#expand').disabled = !list.length;
+      }
+      $('#expand').onclick = () => {
+        const open = $('#expand').textContent === '全部展开';
+        $$('.style:not([hidden])').forEach((d) => (d.open = open));
+        syncExpand();
+      };
+      $('#search').oninput = (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        let total = 0;
+        $$('.style').forEach((d, i) => {
+          let matches = 0;
+          for (const b of d.querySelectorAll('button')) {
+            b.hidden = !b.dataset.word.toLowerCase().includes(q) && !styles[i][0].includes(q);
+            if (!b.hidden) matches++;
+          }
+          total += matches;
+          d.hidden = !matches;
+          d.open = q ? matches > 0 : i === 0;
+          d.querySelector('small').textContent = matches;
+        });
+        $('#feedback').textContent = q
+          ? total
+            ? `找到 ${total} 个名字`
+            : '没有匹配的名字，试试其他字。'
+          : '';
+        syncExpand();
+      };
+      $('#download').onclick = () => {
+        const parts = [
+          '天堂赌场 · NPC 候选名单',
+          '',
+          ...[...favorites].map((n) => `${n}　／　${categories.get(n)}`),
+          '',
+          '试读称号',
+          ...Object.keys(roster).map((k) => `${roster[k][1]}：${nameOf(k)}`),
+        ];
+        const link = document.createElement('a');
+        link.download = '天堂赌场-NPC候选名单.txt';
+        link.href = URL.createObjectURL(
+          new Blob(['\ufeff' + parts.join('\r\n')], { type: 'text/plain;charset=utf-8' }),
+        );
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+      };
+      // 每位牌友有三段可独立完成的委托，末段的选法会改写再会。
+      const people = [
+        [
+          '夜猫子',
+          '渡梦人',
+          '黑马该去哪儿',
+          '小满七年没做过噩梦了。今儿，她梦里那匹黑马找到了夜猫子的船。',
+          '「帮我把它嘴里那张纸取出来，得知道它找谁，我才好开船。」夜猫子拉着匹瘦马。它一听见岸上打下课铃，就使劲往船头挤，喷了我一脸粉笔灰。',
+          '纸上是小满七年前没做完的算术题。她许愿夜夜好梦，地狱就替她养着这匹噩梦。如今她当了老师，站在对岸喊：「我来养！算错了你可别再追我了！」夜猫子问我：「送它过河？还是交给马倌？他包草料，条件是让它去吓逃课的孩子。」',
+          ['牵它上船，送去小满的学校', '交给马倌，往后专管逃课'],
+          [
+            '小满故意在黑板上算错一道题。黑马抬起前蹄，她往旁边一让。**它把错的那个数擦了。** 再碰见夜猫子，他递给我一张算术卷：「马老师说，坐过船的都得交。」',
+            '马倌给它添了两槽燕麦。头一天当差，它就把三个逃课的孩子撵回了学校。夜猫子捎来孩子们的口信：「明天我们准时到，能让它也来吗？带了胡萝卜。」',
+          ],
+          '夜猫子送我【夜瞳】。做夜猫子教的出千题时，可以查看提示。',
+        ],
+        [
+          '九命半',
+          '缝魂师',
+          '谁替她攥着绳',
+          '九命半在屋顶给雷公拔刺，底下有个小东西怕得连声喊救命。',
+          '「帮我接着点儿！地狱把我那点怕高的毛病送回来了。」九命半站在窗沿上，把针线筐递给我。筐里缩着半条小魂，两只手死死攥着一根绳，另一头拴在她腰上。',
+          '九命半掰开小魂的手，掌心全是老茧。「怪不得我上房从来不怕。每回我踩空，都是它替我拉着绳。」她递来针线：「缝回心口，往后高处得我自己怕。缝个活扣挂袖口，我还能上房，可它一拽，我就得停。你帮我缝吧。」',
+          ['缝回心口，让她自己感受害怕', '在袖口打活扣，让小魂喊停'],
+          [
+            '九命半刚爬两级梯子就退了下来。第二天，她在院里摊开一床被子，冲天上招手：「雷公，趴下！今后拔刺都得下来排队。」',
+            '袖子一紧，九命半立刻收了脚。一片松瓦擦着鞋尖掉下去。下了屋顶，袖子又紧了。**这回小魂指着糖葫芦，伸出了两根手指。**',
+          ],
+          '九命半给了我一截偷天线。如果一招 21 点手法都还没买，学「借命换牌」能省 4 枚。',
+        ],
+        [
+          '一根弦',
+          '牵命人',
+          '娘刚睡下',
+          '一根弦的娘生前许过愿，儿子一有事她就能赶到。她去世后，这愿还管用。',
+          '「快替我按住腕上这根线，别惊动我娘。」一根弦让我看他手指上那根小木刺。「她刚睡下，犯不着跑一趟。」红线那头传来一个老太太的声音：「我那只鞋呢？」',
+          '他娘还是背着药箱来了。天堂只管送她来，回坟的路费全赊在地狱。一根弦问我：「你能帮我改改这根线吗？掉个头，以后娘有事就换我跑，跑一趟还一笔。也能请娘把线解下来抵清路费，可这就是我俩最后一面了。」',
+          ['把线掉头，换儿子赶路还债', '请娘解线抵债，跟儿子道别'],
+          [
+            '头一晚，他跑过去替娘挠了个背。第二晚，替她穿了根针。今晚他索性抱了床被子过去：「娘，您往里挪挪。等您睡着了我再回。」',
+            '老太太解了线，收好药箱，又坐了下来。「走之前，给娘说说，最近过得怎么样？」他从早饭吃了什么讲起。天亮后我再没见过她。那根小木刺，他还夹在账本里。',
+          ],
+          '一根弦教我悬丝穿针。稳手自动加 1，最高 3 级。已经满级就多拿 6 枚。',
+          0,
+        ],
+        [
+          '铁嘴鹦鹉',
+          '亡魂代言人',
+          '这句对不起，说给谁听',
+          '一位过世的母亲想向老大道歉。铁嘴鹦鹉每回捎话，说到一半嘴就锁上了。',
+          '「帮我看看，这小锁上刻的是谁的名字？」铁嘴鹦鹉把脸凑过来。「老太太托我给三个儿子带句话。我刚说到学费，咔嚓！再开口就只会说娘疼你们仨。」',
+          '锁上刻着老大的名字。他向天堂许愿，只让弟弟们听好话。地狱存着娘的原话：「老大，娘拿你上学的钱供了两个弟弟，欠你一句对不起。」铁嘴问我：「你替我叫人吧。叫齐了，弟弟们就都知道了。只叫老大，这事往后说不说归他。」',
+          ['叫齐三兄弟，当面开锁传话', '单请老大进屋，关门再开锁'],
+          [
+            '老二去查当年的学费，老三找来夜校的报名单。俩人刚要替哥哥填，铁嘴拿喙压住了笔。**「这回先问问老大，他想学什么？」**',
+            '老大听完又请铁嘴说了一遍。他没告诉弟弟们。后来他给娘写了封信，信封上那几个字擦了又描。铁嘴小声说：「他在夜校刚学会写他娘的名字。」',
+          ],
+          '铁嘴鹦鹉教我辨真声。识局自动加 1，最高 3 级。已经满级就多拿 6 枚。',
+          1,
+        ],
+        [
+          '咸柠七',
+          '忘川酿酒师',
+          '别让他再求第八回',
+          '咸柠七已经拒绝同一个人七回了。客人却以为，自己今天才第一次见她。',
+          '「帮我把酒缸里的戒指捞出来，别让客人一口喝下去。」咸柠七递来漏勺。捞到第七枚时，柜台前的男人指着酒标上的画像问：「姑娘，画的是你吧？能打听一下，你成亲了吗？」',
+          '「这七年，每年春天他都来求婚。我说不嫁，他就喝忘川酒把我忘了。来年看见画像，又来一遍。」客人同意把这事弄明白。咸柠七指着第八杯：「帮我留个准话。刻在瓶上，他不用想起伤心事。也能把地狱存着的七回记忆兑回去，让他自己记住。」',
+          ['在画像下刻明她已回绝七次', '把七次求婚的记忆兑回杯里'],
+          [
+            '来年春天，他读了两遍瓶上的字，把戒指收回衣袋。「那……能问问这酒什么味儿吗？」**咸柠七头一回有机会给他介绍自家的酒。**',
+            '喝完这杯，他哭到店里收了摊。他把七枚戒指装好，给咸柠七道了歉。第二年春天，他路过店门，朝她点了点头，没再进去。',
+          ],
+          '咸柠七送我忘川头酿。学第一门百家乐手法时，学费少收 4 枚。',
+        ],
+        [
+          '白手套',
+          '引渡人',
+          '请等一等，箱里还有人',
+          '白手套在天堂门口查验行李。老爷说箱子是空的，里头却有人叫白手套的小名。',
+          '「麻烦你拦一下那位老爷，我得开箱看看。」白手套刚把箱子按在地上，里头就有人喊：「小白，挪挪脚，爹的手还在外头！」他一松手，箱子又往上飘。',
+          '箱里是当管家的爹。他答应替老爷背一辈子的亏欠，换儿子当引渡人，老爷就能一身轻地进天堂。白手套把寄存单递给我：「劳驾，请老爷签字认回这笔账，我爹就能出来。要不替我交回徽章，撤了这笔买卖。爹能出来，我也得走。」',
+          ['把单子递给老爷，请他签收亏欠', '交回引渡徽章，替白手套辞职'],
+          [
+            '老爷签完字，箱子沉得他两只手都提不动。老管家刚要搭把手，儿子先挽住了他。如今白手套照常守门，他爹每天来送饭，两手各拎一盒，没空替人提箱子。',
+            '徽章一交，箱盖就开了。父子俩一块儿出了门。后来我坐上他们合撑的渡船，老管家照例来接行李，儿子在船尾咳嗽了一声。他笑了：「劳驾，您自己拿。」',
+          ],
+          '白手套教我过关说辞。交涉自动加 1，最高 3 级。已经满级就多拿 6 枚。',
+          2,
+        ],
+        [
+          '失声演员',
+          '岔路剧场的默角',
+          '台上那个会唱歌的我',
+          '失声演员平常演的都是别人没选的那种日子。这回台上的面包师，长着他自己的脸。',
+          '失声演员拉我坐到第一排，在票背写：「劳驾，替我看看，台上那个我在唱给谁听？」台上的面包师朝烤炉那边唱个不停。身旁的演员也跟着一张一合地动嘴，一点声音都没有。',
+          '面包师正哄一盆发不起来的面团。演员当年许愿让满场观众为他屏息，代价是把嗓子留在地狱。他在票上添了一行：「请你管这支幕间烛。等它烧完，我就留下演默剧。现在吹灭，我就去台上那一生，做个会唱歌的面包师。」',
+          ['护着烛火烧完，陪他看完戏', '现在吹灭蜡烛，送他去做面包师'],
+          [
+            '烛火熄了，他留在我身边。第二天，他上台演那盆面团，从小小一团慢慢鼓起来。全场都憋着气，直到后排有个人笑出了猪叫。**他朝那人鞠了一躬，又鼓了一回。**',
+            '灯一暗，旁边的座位就空了。隔天清早，我循着跑调的歌声找到面包铺。他递来一个热面包，开口问我：「这回听清了吧？」我说听清了，隔两条街就听清了。',
+          ],
+          '失声演员留给我【幕间烛】。做失声演员教的出千题时，可以查看提示。',
+        ],
+        [
+          '瘦鲨',
+          '吞誓人',
+          '这顿饭管多久',
+          '瘦鲨替人吞下没守住的誓，靠地狱给的保管费吃饭。今天他吐出一颗会哭的珍珠。',
+          '「劳驾，替我瞧瞧珠子里是哪家的孩子。」瘦鲨把珍珠搁在我手心。里面的小孩边抽鼻子边保证，以后再也不哭了。瘦鲨摸了摸自己的眼角：「听着怪耳熟的。」',
+          '珠子里是小时候的瘦鲨。娘去世那天，他答应爹不再哭，天堂真让他一滴泪都流不出来了。「帮我敲开它，誓就解了，你得陪我哭完这一宿。要是裹进饭团让我咽回去，地狱就管我一辈子饭。我也一辈子哭不出来。你说呢？」',
+          ['敲破珍珠，留下陪他哭一夜', '把珍珠捏进饭团，给他咽下去'],
+          [
+            '他从娘走的那天哭起，一直哭到天亮。早饭得自己买了。他掰给我半个馒头，忽然又掉了两滴泪。「这回没伤心。就是她蒸的馒头，也爱在顶上掐这么一下。」',
+            '从此地狱顿顿送饭。瘦鲨挑了块最嫩的鱼肚夹给我，自己在旁边切了三大盆洋葱，眼睛还是干的。「你明天来，捎点芥末试试？」',
+          ],
+          '瘦鲨送我一颗鲨齿。学第一门德州手法时，学费少收 4 枚。',
+        ],
+      ];
+      const keys = [
+        ['深礁', '逆流的渡魂鳞'],
+        ['万花筒', '第七枚瞳孔'],
+        ['收声婆', '无舌钟的余音'],
+        ['守炉人', '反面长羽的烙印'],
+        ['断钟人', '第十三响的钟舌'],
+      ];
+      function sideTeaser(i, j) {
+        const k = [
+            [0, 5, 6],
+            [6, 1, 2],
+            [3, 7, 4],
+            [5, 4, 0],
+            [2, 1, 7],
+          ][i][j],
+          p = people[k];
+        return `<details class="aside"><summary><span><small>散桌以后 · ${p[0]}</small><br><b>${p[2]}</b></span></summary>${paragraphs(p[4])}<a href="#people" data-person="${k}">看看后来发生了什么 →</a></details>`;
+      }
+      $('#quests').innerHTML = people
+        .map(
+          ([n, job, t, h, a, b, opts, ends, pay], i) =>
+            `<details class="quest"><summary><span><small>${n}　/　${job}</small><br><b>${t}</b><span class="desc">${h}</span></span></summary><div class="prose"><p>${text(a)}</p><p>${text(b)}</p>${opts.map((opt, j) => `<details><summary>${opt}</summary>${paragraphs(ends[j])}</details>`).join('')}<p class="hook">${pay}</p><p><a href="#night" data-visit="${i}">去找${n} →</a></p></div></details>`,
+        )
+        .join('');
+
+      // 明牌教学：先看失败的原局，再决定改变哪一步。最后三项是门槛、见招者、进阶效果。
+      const tricks = [
+        [
+          '21 点',
+          '借命换牌',
+          '九命半从袖口抽出一缕猫魂，替我穿好针。「趁荷官还没判你爆牌，把它缝进刚补的那张。猫替你挨这一下，你就拿牌堆顶那张。」',
+          '我 9♣ 6♦　补 8♠｜庄家 10♣ 9♦｜牌堆顶 5♥',
+          '我刚补到 8♠。判爆牌前有一次换牌机会：保留 8♠，或用牌堆顶的 5♥ 替换它。选完就停牌。怎样才能比庄家点数高，又不超过 21 点？',
+          ['收针，保留 8♠', '缝入猫魂，把 8♠ 换成 5♥'],
+          1,
+          '庄家有 19 点。我起手 9＋6＝15 点。留下 8♠，15＋8＝23，超过 21 点就爆牌，直接输。换成 5♥，15＋5＝20，比庄家多 1 点，我赢。',
+          10,
+          1,
+          '二级：出手判定 +1；三级：冷却缩短 1 手。',
+          '先算两张起手牌的总点数。把两种补牌分别加上去，别把它们一起算进去。',
+          '荷官收走了 8♠。九命半的袖口少了一声呼噜，地狱送来的当票上，猫爪印还没干。',
+          '针穿过了猫影，没穿过牌。猫抖抖毛，8♠ 还在我手里。',
+        ],
+        [
+          '21 点',
+          '牵命过指',
+          '一根弦把木偶放在我和庄家中间，用线拴住我俩的小指。「等他停牌再拉。他掌心少一颗痣，你手里就多一点。」',
+          '我 9♥ 8♣｜庄家 10♦ 10♠',
+          '我和庄家都已停牌。每拉紧一个线结，庄家减 1 点，我加 1 点。这次能拉一结或两结。拉几结，我的点数才能超过庄家？',
+          ['拉紧两个线结', '拉紧一个线结'],
+          0,
+          '原来我有 17 点，庄家有 20 点。拉一结，我变成 18 点，庄家变成 19 点，我还差 1 点。拉两结，我有 19 点，庄家只剩 18 点，我反超 1 点。',
+          11,
+          2,
+          '二级：出手判定 +1；三级：冷却缩短 1 手。',
+          '把我和庄家的点数并排写。每拉一结，给我加完分，别忘了从庄家那边扣分。',
+          '庄家低头数掌心的痣，木偶的小指已经暖了。地狱收走那截线时，线头还跟着庄家的脉搏跳。',
+          '木偶先松了小指，线结全滑了回去。庄家掌心的痣一颗没少，双方的点数都没变。',
+        ],
+        [
+          '21 点',
+          '梦客搭车',
+          '夜猫子拉开后车门，朝我招招手。「给这位梦客挑个座吧。他挨着哪张牌，后视镜里就多一张。荷官连倒影也算。」',
+          '我 9♠ 6♣　补 3♥｜庄家 10♥ 10♣',
+          '我刚补到 3♥。让梦客坐在 3♥ 或 6♣ 旁边，那张牌就算两次，随后停牌。选哪张能超过庄家，又不超过 21 点？',
+          ['让 3♥ 多算一次', '让 6♣ 多算一次'],
+          0,
+          '我原有 9＋6＋3＝18 点，庄家有 20 点。多算一次 3♥，18＋3＝21，我赢。多算一次 6♣，18＋6＝24，超过 21 点，爆牌就输了。',
+          10,
+          0,
+          '二级：出手判定 +1；三级：冷却缩短 1 手。',
+          '先算手里三张牌一共有几点，再看离 21 点还有多少余地。',
+          '荷官把倒影也数进去了。梦客笑着下了车，地狱寄存柜里那只闹钟再也没响。',
+          '后座的闹钟响了。梦客一醒，倒影就散了，荷官只数了原来的三张牌。',
+        ],
+        [
+          '百家乐',
+          '忘川洗点',
+          '咸柠七倒了一杯用忘川水酿的酒，拿杯底压住一张牌。「看得见吧？等荷官数到这儿，他就忘了这张值几点。」',
+          '庄 2♣ 9♦　补 9♠｜闲 4♥ 3♣　停牌',
+          '我押庄。补牌已结束，结算前可用杯底盖住庄的一张牌，让它算 0 点，不再补牌。庄闲各把牌点相加，只比总和的个位。盖哪张能让庄赢？',
+          ['盖住庄补的 9♠', '盖住庄起手的 2♣'],
+          1,
+          '闲有 4＋3＝7 点。庄原来是 2＋9＋9＝20，只算 0 点。盖住 9♠，庄剩 2＋9＝11，只算 1 点，仍输给闲。盖住 2♣，庄剩 9＋9＝18，算 8 点，比闲多 1 点，庄赢。',
+          11,
+          4,
+          '二级：出手判定 +1；三级：冷却缩短 1 手。',
+          '每次只看杯底外的两张庄牌。相加后读个位，再跟闲比。',
+          '酒杯一抬，牌上留下个圆印。地狱酒窖添了一瓶新酒，酒标上写的正是荷官漏掉的点数。',
+          '一粒柠檬籽垫起杯沿，酒漏了。荷官把庄的三张牌全算了进去。',
+        ],
+        [
+          '百家乐',
+          '替身谢幕',
+          '失声演员在帷幕后摆好两名替身，各捧一张补牌。他让两人换了个位置，又指指台下。账本上的两笔分数也跟着换了。',
+          '庄 7♣ 6♦　补 6♠｜闲 5♥ 6♣　补 2♦',
+          '我押闲。双方都补完牌了。落幕时，牌留在原处，可以照原局计分，也可以只对调两张补牌的分数。庄闲各取总点数的个位，怎样才能让闲赢？',
+          ['照原局：庄算 6♠，闲算 2♦', '换替身：庄算 2♦，闲算 6♠'],
+          1,
+          '庄起手 7＋6＝13，算 3 点；闲起手 5＋6＝11，算 1 点。照原局，庄 3＋6＝9，闲 1＋2＝3，闲输。对调补牌后，庄 3＋2＝5，闲 1＋6＝7，闲赢。',
+          11,
+          6,
+          '二级：出手判定 +1；三级：冷却缩短 1 手。',
+          '拿两张票根，一张写庄的起手点数，一张写闲的。换一场戏，只改各自加上的第三张牌。',
+          '帷幕落下，桌上的牌都没动，账本上两张补牌却换了主人。失声演员把这场戏的底片交给了地狱。',
+          '帷幕卡住了。两个替身还没换位就鞠躬退场，账本照原局计分。',
+        ],
+        [
+          '百家乐',
+          '一票渡魂',
+          '白手套把一张单程船票塞到闲家的牌底。「船只去庄家那边。牌魂带着点数过河，留在闲家手里的就是张空壳。」',
+          '庄 8♦ 6♣　补 7♥｜闲 5♠ 2♣　停牌',
+          '我押庄。补牌结束后，选闲家的一张牌，把它的点数转给庄家。闲减几点，庄就加几点。不再补牌，双方只比总点数的个位。渡哪张能让庄赢？',
+          ['把闲的 5♠ 渡给庄', '把闲的 2♣ 渡给庄'],
+          0,
+          '庄原有 8＋6＋7＝21，算 1 点；闲有 5＋2＝7 点。渡 5♠，庄 21＋5＝26，算 6 点，闲剩 2 点，庄赢。渡 2♣，庄 21＋2＝23，算 3 点，闲剩 5 点，庄输。',
+          12,
+          5,
+          '二级：出手判定 +1；三级：冷却缩短 1 手。',
+          '先看闲家留在岸上的那张值几点，再把上船那张的点数加到庄家，取个位。',
+          '一串湿脚印从闲家通到庄家。白手套撕下单程船票的票根，交给地狱保管。',
+          '渡船在桌缝里搁浅。牌魂攀着缆绳爬回闲家，点数也原样带了回去。',
+        ],
+        [
+          '德州扑克',
+          '吞誓缺一口',
+          '瘦鲨要我按住一张底牌发誓：「这张牌，一点也不会少。」我刚说完，他就咬走了誓词里的「一」。牌上的点数跟着少了 1。',
+          '我 9♥ 4♣｜对手 K♦ K♣｜公共牌 5♠ 6♦ 7♣ 10♥ K♠',
+          '五张公共牌已发齐。比牌前，我可以把自己的一张底牌降 1 点，花色不变。双方各从自己的底牌和公共牌中选最强的五张。改哪张能赢过对手的三条 K？',
+          ['让瘦鲨把 4♣ 咬成 3♣', '让瘦鲨把 9♥ 咬成 8♥'],
+          1,
+          '对手有三条 K，我原来只有 K 高牌。把 4♣ 改成 3♣，3 和 5 之间缺了 4，凑不成五张连续的牌，仍是 K 高牌，我输。把 9♥ 改成 8♥，就有 4、5、6、7、8。顺子比三条大，我赢。',
+          11,
+          7,
+          '二级：出手判定 +1；三级：冷却缩短 1 手。',
+          '找出公共牌里连着的三个点数。每次只改一张底牌，再看两张底牌能不能把它们接成连续五张。',
+          '牌角留下了一排细牙印。地狱的誓词簿里，那个「一」还在两行字之间游。',
+          '瘦鲨打了个嗝，把那个「一」吐了回来。底牌上没留下牙印，点数也没变。',
+        ],
+        [
+          '德州扑克',
+          '借魂绣花',
+          '九命半用针从一张底牌里挑出一缕牌魂，又把线穿进另一张。「我只给它绣个一样的花色。牌上的数，你自己留着。」',
+          '我 6♠ 2♦｜对手 A♦ J♥｜公共牌 3♦ 4♦ 5♦ 7♦ Q♣',
+          '五张公共牌已发齐。比牌前，我可以让两张底牌中的一张改用另一张的花色，点数不变。双方各从底牌和公共牌里选最强的五张。怎么改才能赢过对手的 A 高同花？',
+          ['照着 2♦，把 6♠ 绣成 6♦', '照着 6♠，把 2♦ 绣成 2♠'],
+          0,
+          '我原来的方块同花最大是 7，输给对手的 A 高同花。绣出 6♦，我能用 3♦、4♦、5♦、6♦、7♦ 组成同花顺，赢过同花。绣出 2♠，我只剩四张方块，最强是 3 到 7 的普通顺子，打不过同花。',
+          12,
+          1,
+          '二级：出手判定 +1；三级：冷却缩短 1 手。',
+          '先把点数连续的五张牌排出来。普通顺子赢不了同花，再看看这五张的花色。',
+          '九命半收了针，两张底牌底下只剩一颗心在跳。地狱的针线盒里，换下来的旧花色还是热的。',
+          '线头一滑，两张牌一起打了个喷嚏。再翻过来，6 还是黑桃，2 还是方块。',
+        ],
+        [
+          '德州扑克',
+          '亡者撤证',
+          '铁嘴鹦鹉把喙贴上空椅背，替亡魂开了口：「我没发过这张牌。」荷官把手伸向桌子正中，等我点出那张公共牌。',
+          '我 Q♣ Q♦｜对手 K♥ 9♣｜公共牌 K♣ K♦ 4♣ Q♥ 4♠',
+          '五张公共牌已发齐。比牌前，让亡魂撤回其中一张，双方都不能再用它，也不补牌。每人从自己的两张底牌和剩下的四张公共牌里选最强的五张。撤哪张我能赢？',
+          ['撤掉第 4 张公共牌 Q♥', '撤掉第 5 张公共牌 4♠'],
+          1,
+          '原局都是葫芦。我有三张 Q 和一对 K，对手有三张 K 和一对 4。葫芦先比三张，K 大过 Q，我输。撤 Q♥，我只剩 K、Q 两对，对手仍是葫芦，我输。撤 4♠，我保住葫芦，对手没了那对 4，只剩三条 K，我赢。',
+          13,
+          3,
+          '二级：出手判定 +1；三级：冷却缩短 1 手。',
+          '把双方的葫芦各拆成三张和一对。从两边同时划去同一张公共牌，再看各自还凑得出什么。',
+          '天堂兑现了空椅上那人的愿望。桌上只剩四张公共牌。地狱的证物袋里多了一张 4♠，还夹着一根羽毛。',
+          '铁嘴鹦鹉的喙里冒出两个声音，一个说发过，一个说没发过。荷官没撤牌，五张公共牌全留在桌上。',
+        ],
+      ];
+      const movePrices = [12, 22, 36],
+        trainPrices = [14, 26, 42],
+        skills = ['稳手', '识局', '交涉'];
+      function cardLine(s) {
+        return s
+          .split('｜')
+          .map(
+            (t) =>
+              `<div>${t.replace(/(10|[2-9AKQJ])([♣♠♥♦])/g, (_, v, c) => `<span class="pip ${'♥♦'.includes(c) ? 'red' : ''}">${v}${c}</span>`)}</div>`,
+          )
+          .join('');
+      }
+      const buttons = (arr, attr) =>
+        arr.map((x, i) => `<button ${attr}="${i}">${x}</button>`).join('');
+      $('#lessons').innerHTML = tricks
+        .map(
+          ([g, n, source, cards, q, opts, answer, how, dc, npc, up], i) =>
+            `${i % 3 ? '' : `<h2>${g}</h2>`}<details class="lesson"><summary><span><b>${n}</b><span class="desc">${source}</span></span></summary><div class="layout">${cardLine(cards)}</div><p>${q}</p><div class="hub">${buttons(opts, 'data-answer')}</div><p class="why" role="status"></p><p class="muted">稳手目标 ${dc}　／　${up}</p><p><a href="#night" data-practice="${i}">去牌桌练这一招 →</a></p></details>`,
+        )
+        .join('');
+      $$('.lesson').forEach(
+        (el, i) =>
+          (el.onclick = (e) => {
+            if (e.target.hasAttribute('data-answer'))
+              el.querySelector('.why').textContent =
+                (+e.target.dataset.answer === tricks[i][6] ? '对了。' : '再看一眼。') +
+                tricks[i][7];
+          }),
+      );
+
+      // 八角偏方面体。每面有自己的局部坐标，停下时把所投点数的法线对准视线。
+      function createDie(canvas) {
+        const ctx = canvas.getContext('2d'),
+          { PI, sin, cos, hypot, atan, min, max, exp } = Math,
+          tau = 2 * PI;
+        // 地狱骰盘：透明画布，静态雕花在独立图层轻微柔焦，不影响骰面的刻字。
+        const mat = document.createElement('canvas'),
+          etch = document.createElement('canvas');
+        for (const layer of [mat, etch]) {
+          layer.width = 1000;
+          layer.height = 660;
+        }
+        const f = etch.getContext('2d');
+        function paint(g, colors) {
+          colors.forEach((c, i) => g.addColorStop(i / (colors.length - 1), c));
+          return g;
+        }
+        let seed = 271828;
+        function noise() {
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          return seed / 4294967296;
+        }
+        const metal = [
+          '#562721',
+          '#e1a260',
+          '#64281e',
+          '#af6140',
+          '#381618',
+          '#8f442d',
+          '#efaa64',
+          '#542117',
+        ];
+        const shade = (x, y, X, Y, ...colors) => paint(f.createLinearGradient(x, y, X, Y), colors),
+          edge = shade(80, 31, 920, 640, ...metal);
+        function path(points) {
+          const q = new Path2D();
+          for (const v of points) q.lineTo(...v);
+          q.closePath();
+          return q;
+        }
+        function draw(q, fill, stroke, w = 1) {
+          if (typeof q === 'string') q = new Path2D(q);
+          if (fill) {
+            f.fillStyle = fill;
+            f.fill(q);
+          }
+          if (stroke) {
+            f.strokeStyle = stroke;
+            f.lineWidth = w;
+            f.stroke(q);
+          }
+        }
+        function tray(d, z = 0) {
+          const a = 20 + d,
+            b = 1000 - a,
+            t = 17 + d + z,
+            u = 613 - d + z,
+            k = 132 - d * 0.52;
+          return path([
+            [a + k, t],
+            [b - k, t],
+            [b, t + k],
+            [b, u - k],
+            [b - k, u],
+            [a + k, u],
+            [a, u - k],
+            [a, t + k],
+          ]);
+        }
+        function gem(x, y, r, c) {
+          draw(
+            path([
+              [x, y - r * 1.5],
+              [x + r, y],
+              [x, y + r * 1.5],
+              [x - r, y],
+            ]),
+            c,
+            '#30121a',
+            1,
+          );
+        }
+        function disc(x, y, r, fill, stroke, w) {
+          const q = new Path2D();
+          q.arc(x, y, r, 0, tau);
+          draw(q, fill, stroke, w);
+        }
+        const flare = (x, y, r, c) =>
+          disc(x, y, r, paint(f.createRadialGradient(x, y, 0, x, y, r), [c, '#e4160500']));
+        f.lineJoin = 'round';
+        f.lineCap = 'round';
+        for (let z = 28; z >= 0; z -= 4)
+          draw(tray(0, z), z === 24 || z === 8 ? edge : '#160d16', '#0d0712', 2);
+        draw(tray(0), '#170f1a', edge, 6);
+        draw(
+          tray(7),
+          shade(0, 0, 120, 600, '#5f3332', '#25101b', '#100d17', '#47232a', '#130c13'),
+          edge,
+          2,
+        );
+        draw(tray(15), '#170d15', '#08060b', 4);
+        draw(tray(18), shade(0, 0, 260, 550, '#1a0c13', '#44151c', '#27111b', '#2a0d14'), edge, 2);
+        draw(tray(43), '#16090d', edge, 4);
+        draw(
+          tray(51),
+          shade(0, 45, 0, 560, '#100710', '#62362b', '#1d0b15', '#110a13', '#5d2521'),
+          edge,
+          6,
+        );
+        draw(tray(64, 5), '#10070e', '#f18a453b', 2);
+        const pad = tray(73, 7);
+        draw(
+          pad,
+          paint(f.createRadialGradient(469, 258, 12, 500, 311, 426), [
+            '#97312b',
+            '#641626',
+            '#3a1020',
+            '#180a16',
+            '#0d080e',
+          ]),
+          '#070508',
+          3,
+        );
+        f.save();
+        f.clip(pad);
+        f.shadowBlur = 34;
+        f.shadowColor = 'black';
+        f.shadowOffsetY = 12;
+        draw(pad, null, '#080308e6', 21);
+        f.restore();
+        draw(tray(90, 7), null, '#c670466b', 2);
+        draw(tray(96, 7), null, '#c6704644', 1.3);
+        f.save();
+        f.translate(500, 326);
+        f.scale(1, 0.73);
+        for (const r of [154, 208, 219, 245, 252]) disc(0, 0, r, null, '#f59a6237', 1.9);
+        for (let i = 0; i < 32; i++) {
+          f.rotate(PI / 16);
+          gem(0, -232, i % 4 ? 3 : 7, '#dd835656');
+          if (i % 4 === 0) draw('M0 -218 L51 -119 L0 -175 L-51 -119 Z', null, '#fcba8036', 2);
+        }
+        f.restore();
+        // 中边的剔金荆棘和熔火眼；在四条边重复相同铸件。
+        function border(x, y, r, len) {
+          f.save();
+          f.translate(x, y);
+          f.rotate(r);
+          const gilt = shade(0, -28, 0, 31, '#421820', '#db864f', '#7f3725', '#ffc481', '#4e241a');
+          for (const side of [-1, 1]) {
+            f.save();
+            f.scale(side, 1);
+            for (let i = 0; i < len; i++) {
+              f.save();
+              f.translate(i * 55 + 38, 0);
+              draw('M0 1 Q14 -18 36 -4 L58 0 Q40 3 31 1 Q15 -5 3 10 L14 0Z', gilt, '#1a0b10', 1.2);
+              draw(
+                'M19 1 Q37 13 49 4 L43 10 Q56 3 61 -2 Q42 17 19 1M7 1 Q11 -6 10 -13 L21 -6',
+                null,
+                '#be6945',
+                1.8,
+              );
+              gem(30, 5, 3, '#fa6a22');
+              f.restore();
+            }
+            draw(
+              'M12 -3 Q31 -10 55 -26 L47 -13 L73 -17 L37 -2 L52 11 L22 7 L8 20 Z',
+              gilt,
+              '#18070c',
+              2,
+            );
+            f.restore();
+          }
+          draw('M-44 0 L-16 -14 L0 -24 L16 -14 L44 0 L16 15 L0 27 L-16 15Z', '#130a13', gilt, 4);
+          flare(0, 0, 39, '#ff3104c0');
+          draw(
+            'M-27 0 Q0 -26 27 0 Q0 26 -27 0',
+            shade(0, -13, 0, 15, '#7c1009', '#ffa624', '#ff4a08', '#680904'),
+            '#f2823d',
+            2,
+          );
+          gem(0, 0, 5, '#29070c');
+          disc(-5, -5, 2.3, '#fff4ac');
+          f.restore();
+        }
+        border(500, 47, 0, 5);
+        border(500, 583, PI, 5);
+        border(50, 315, -PI / 2, 2);
+        border(950, 315, PI / 2, 2);
+        // 四角铸造的角魔面甲、骨翼与红宝石。
+        function horned(x, y, r) {
+          f.save();
+          f.translate(x, y);
+          f.rotate(r);
+          const bone = shade(
+            0,
+            -59,
+            0,
+            54,
+            '#d69b60',
+            '#804030',
+            '#e7a969',
+            '#743124',
+            '#361320',
+            '#be7043',
+          );
+          const dark = shade(0, -66, 0, 32, '#692926', '#0e0a10', '#471d20', '#160e14');
+          for (const side of [-1, 1]) {
+            f.save();
+            f.scale(side, 1);
+            draw(
+              'M5 12 Q45 -21 122 6 Q100 5 87 27 Q72 18 62 33 Q51 19 27 41 L8 48Z',
+              dark,
+              bone,
+              3,
+            );
+            draw(
+              'M9 20 Q57 3 108 7 L83 11 L87 24 L71 11 L62 28 L57 14 L32 37 L35 20 L14 32',
+              null,
+              bone,
+              2.6,
+            );
+            draw('M14 9 C60 -6 82 -19 66 -50 Q61 -20 31 -26 Q8 -29 0 -4 Z', bone, '#160711', 3);
+            draw('M24 0 Q62 -12 66 -45 Q64 -12 36 -19 L17 -8Z', dark, '#faaf63', 1.4);
+            for (let i = 0; i < 4; i++) {
+              f.save();
+              f.translate(25 + i * 8, -13 - 1.7 * i);
+              f.rotate(-i * 0.19);
+              draw('M0 -10 Q8 -5 5 8', null, '#381421', 2.5);
+              f.restore();
+            }
+            draw('M0 -25 L14 -14 L36 -9 L26 9 L32 21 L19 24 L11 49 L0 60Z', bone, '#290f12', 2.5);
+            draw('M0 -18 L26 -7 L8 6 L0 30Z', dark);
+            draw('M5 9 L31 -2 L18 13 L11 15Z', '#1a0710', '#562019', 3);
+            flare(17, 8, 19, '#ff2207f0');
+            draw('M9 9 L25 2 L18 10 L11 12Z', '#ffb334', '#ff4d00', 1.6);
+            draw('M4 17 L21 20 L13 26 L10 44 L7 27 L0 22Z', dark);
+            draw('M3 31 L6 42 L3 49 Z', '#f4bb7a');
+            f.restore();
+          }
+          gem(0, -10, 8, '#82150e');
+          gem(0, -12, 4, '#ff9735');
+          f.restore();
+        }
+        for (const [x, y, a] of [
+          [105, 101, -1],
+          [895, 101, 1],
+          [895, 529, 3],
+          [105, 529, -3],
+        ])
+          horned(x, y, (a * PI) / 4);
+        for (const x of [189, 811]) {
+          f.save();
+          f.translate(x, 317);
+          f.scale(x < 500 ? 1 : -1, 1);
+          for (const side of [-1, 1]) {
+            f.save();
+            f.scale(1, side);
+            draw(
+              'M-28 0 Q10 -45 3 -80 Q30 -51 12 -27 L36 -45 Q38 -12 6 0 L23 -24 L-8 0',
+              null,
+              '#d9825455',
+              2.5,
+            );
+            gem(0, -102, 5, '#fc81456f');
+            f.restore();
+          }
+          gem(0, 0, 12, '#af4f384d');
+          f.restore();
+        }
+        const pixels = f.getImageData(0, 0, 1000, 660);
+        for (let i = 0; i < pixels.data.length; i += 4) {
+          if (!pixels.data[i + 3]) continue;
+          const n = (noise() + noise() - 1) * 23;
+          for (let j = 0; j < 3; j++) pixels.data[i + j] += n;
+        }
+        f.putImageData(pixels, 0, 0);
+        const soft = mat.getContext('2d');
+        soft.filter = 'blur(3.15px)';
+        soft.drawImage(etch, 0, 0);
+
+        const R = 154,
+          k = PI / 8,
+          pole = 1.06,
+          slope = (2 * pole) / (1 + cos(k)),
+          b = atan(slope),
+          L = R * hypot(1, slope),
+          w = R * sin(k),
+          h = L * cos(k);
+        const faces = [1, 12, 7, 14, 3, 10, 5, 16, 8, 13, 2, 11, 6, 15, 4, 9].map((value, i) => {
+          const a = i * k,
+            s = i % 2 ? -1 : 1,
+            c = cos(a),
+            d = sin(a);
+          return {
+            value,
+            o: [0, 0, s * pole * R],
+            u: [s * d, -s * c, 0],
+            v: [c * cos(b), d * cos(b), -s * sin(b)],
+            n: [c * sin(b), d * sin(b), s * cos(b)],
+            target: [a, s > 0 ? b : PI - b, s > 0 ? 0 : PI],
+          };
+        });
+        function kite(p) {
+          ctx.beginPath();
+          [
+            [0, 0],
+            [w, h],
+            [0, L],
+            [-w, h],
+          ].forEach(([x, y]) => ctx.lineTo(x * (1 - p), y * (1 - p) + L * 0.7 * p));
+          ctx.closePath();
+        }
+        function render([a, t, g], x = 0, y = 0, lift = 0, faceUp = 0, shine = 0, impact = 0) {
+          const rotate = ([X, Y, Z]) => {
+            const r = cos(a) * X + sin(a) * Y,
+              u = sin(a) * X - cos(a) * Y,
+              v = cos(t) * r - sin(t) * Z;
+            return [cos(g) * u - sin(g) * v, sin(g) * u + cos(g) * v, sin(t) * r + cos(t) * Z];
+          };
+          ctx.clearRect(0, 0, 1000, 660);
+          ctx.drawImage(mat, 0, 0);
+          ctx.save();
+          ctx.translate(500 + x, 312 + y);
+          // 落地的接触阴影和侧上方照明产生的长投影随高度分别变化。
+          function shadow(dx, dy, rx, ry, alpha) {
+            ctx.save();
+            ctx.translate(dx, dy);
+            ctx.scale(rx, ry);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = paint(ctx.createRadialGradient(0, 0, 0, 0, 0, 1), [
+              '#020405',
+              '#010604e6',
+              '#01030485',
+              '#01040500',
+            ]);
+            ctx.fillRect(-1, -1, 2, 2);
+            ctx.restore();
+          }
+          shadow(
+            30 + lift * 53,
+            51 + lift * 13,
+            188 + lift * 30,
+            136 - lift * 18,
+            0.81 - lift * 0.49,
+          );
+          shadow(2, 87, 138 + lift * 12, 82, 0.92 * (1 - lift));
+          shadow(0, 122, 89, 34, 0.79 * (1 - lift) ** 2);
+          ctx.translate(0, -lift * 69 + impact * 3);
+          const size = 1.03 + lift * 0.126 + y * 0.00042;
+          ctx.scale(size, size);
+          const details = faces
+            .map((face) => ({ face, n: rotate(face.n) }))
+            .filter((o) => o.n[2] > 0.001)
+            .sort((a, b) => a.n[2] - b.n[2]);
+          for (const {
+            face,
+            n: [nx, ny, nz],
+          } of details) {
+            const o = rotate(face.o),
+              u = rotate(face.u),
+              v = rotate(face.v),
+              focus = face.value === faceUp;
+            const l =
+              0.31 +
+              0.56 * max(0, -0.47 * nx - 0.56 * ny + 0.68 * nz) +
+              0.16 * nz ** 8 +
+              0.16 * max(0, nx * 1.3 - ny * 0.4);
+            const rgb = (r, g, b) => `rgb(${r * l},${g * l},${b * l})`;
+            ctx.save();
+            ctx.transform(u[0], u[1], v[0], v[1], o[0], o[1]);
+            kite(0);
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 1.6;
+            ctx.strokeStyle = '#220a12';
+            ctx.stroke();
+            ctx.fillStyle = paint(ctx.createLinearGradient(-30, 0, 35, L), [
+              '#fff1aa',
+              '#e14216',
+              '#ffb842',
+              '#792116',
+              '#ffac40',
+              '#ffd591',
+            ]);
+            ctx.fill();
+            kite(0.065);
+            ctx.fillStyle = paint(
+              ctx.createLinearGradient(-34, 55, 44, L),
+              focus
+                ? ['#160d1d', '#6c0912', '#c33110', '#590610', '#190815']
+                : [
+                    rgb(29, 24, 46),
+                    rgb(85, 78, 96),
+                    rgb(24, 21, 32),
+                    rgb(11, 8, 20),
+                    rgb(92, 33, 25),
+                  ],
+            );
+            ctx.fill();
+            ctx.strokeStyle = focus ? '#ffed88' : rgb(206, 102, 48);
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+            ctx.clip();
+            kite(0.13);
+            ctx.strokeStyle = focus ? '#ffa633' : '#ee653661';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.save();
+            ctx.translate(0, L * 0.347);
+            ctx.fillStyle = focus ? '#fff4a3' : rgb(248, 139, 60);
+            if (focus) {
+              ctx.shadowColor = '#ff6313';
+              ctx.shadowBlur = 8;
+            }
+            ctx.fill(
+              new Path2D(
+                'M0 -26L4 -8 0 -3 -4 -8Z M-13 -11Q-12 1 0 0Q12 1 13 -11Q16 0 8 5L6 14 0 22 -6 14 -8 5Q-16 0 -13 -11M-7 4L-2 11 -2 7Z M7 4L2 11 2 7Z',
+              ),
+              'evenodd',
+            );
+            ctx.restore();
+            for (const side of [-1, 1]) {
+              ctx.save();
+              ctx.scale(side, 1);
+              ctx.translate(0, L);
+              ctx.strokeStyle = focus ? '#ffbe46' : '#f46a2c';
+              ctx.lineWidth = 1.5;
+              ctx.stroke(
+                new Path2D(
+                  'M51 -16L38 -24 33 -22 24 -34 28 -24 23 -23 17 -14 M37 -24L39 -33 34 -42 40 -55 M11 -126L7 -116 12 -111 9 -104',
+                ),
+              );
+              ctx.restore();
+            }
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = `bold ${face.value >= 10 ? 56 : 65}px Georgia,serif`;
+            ctx.fillStyle = '#080410';
+            ctx.fillText(face.value, 0, L * 0.695 + 3, 67);
+            ctx.fillStyle = focus ? '#fff7bf' : rgb(240, 167, 105);
+            if (focus) {
+              ctx.shadowColor = '#ff8b16';
+              ctx.shadowBlur = 10;
+            }
+            ctx.fillText(face.value, 0, L * 0.695, 67);
+            if ([6, 9].includes(face.value)) ctx.fillRect(-10, L * 0.695 + 29, 20, 3);
+            ctx.shadowBlur = 0;
+
+            const gloss = max(0, -0.32 * nx - 0.31 * ny + 0.894 * nz) ** 34;
+            if (gloss > 0.012 || (focus && shine)) {
+              ctx.globalAlpha = min(0.55, gloss * 0.34 + (focus ? shine * 0.39 : 0));
+              const z = focus ? L * (1.6 - 1.65 * shine) : L * (0.52 + nx * 0.6);
+              ctx.fillStyle = paint(ctx.createLinearGradient(-45, z - 27, 45, z + 27), [
+                '#fff0',
+                '#fff9d6',
+                '#fff0',
+              ]);
+              ctx.fillRect(-w, 0, 2 * w, L);
+            }
+            ctx.restore();
+          }
+          if (shine > 0) {
+            ctx.save();
+            ctx.translate(49, 73);
+            ctx.scale(shine, shine);
+            ctx.fillStyle = '#fff5bf';
+            ctx.shadowColor = '#ffbc31';
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            for (let i = 0; i < 8; i++) {
+              let r = i % 2 ? 3 : 19;
+              ctx.lineTo(r * cos((i * PI) / 4), r * sin((i * PI) / 4));
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+        let pose = faces[7].target,
+          dir = 1;
+        render(pose, 0, 0, 0, 16);
+        return async (value) => {
+          const target = faces.find((x) => x.value === value).target,
+            from = pose,
+            reduce = matchMedia('(prefers-reduced-motion: reduce)');
+          dir = -dir;
+          const delta = target.map(
+            (v, i) =>
+              Math.atan2(sin(v - from[i]), cos(v - from[i])) + tau * [dir * 8, 4, dir * 4][i],
+          );
+          canvas.setAttribute('aria-label', '投掷中');
+          const start = performance.now();
+          await new Promise((done) => {
+            let raf = 0;
+            function finish() {
+              cancelAnimationFrame(raf);
+              document.removeEventListener('visibilitychange', onVisibility);
+              done();
+            }
+            function onVisibility() {
+              if (document.hidden) finish();
+            }
+            document.addEventListener('visibilitychange', onVisibility);
+            function frame(now) {
+              const t = max(0, min(1, (now - start) / 1320));
+              if (t >= 1 || reduce.matches || document.hidden) return finish();
+              const arc = (a, b) => (t < a || t > b ? 0 : (4 * (t - a) * (b - t)) / (b - a) ** 2);
+              const lift =
+                arc(0, 0.305) +
+                0.48 * arc(0.305, 0.565) +
+                0.19 * arc(0.565, 0.737) +
+                0.056 * arc(0.737, 0.84);
+              const pos = [
+                [0, 0, 0],
+                [0.305, 208, -6],
+                [0.565, -101, 22],
+                [0.737, 25, -4],
+                [0.84, -5, 0],
+                [0.937, 0, 0],
+                [1, 0, 0],
+              ];
+              const end = pos.findIndex((p) => p[0] > t),
+                [a, x, y] = pos[end - 1],
+                [b, u, v] = pos[end];
+              const q = (t - a) / (b - a),
+                j = q * (1.16 - 0.16 * q);
+              const knock = [0.305, 0.565, 0.737, 0.84].reduce(
+                (n, p, i) =>
+                  n +
+                  (t > p
+                    ? [0.21, -0.17, 0.09, -0.055][i] * exp(-26 * (t - p)) * sin(61 * (t - p))
+                    : 0),
+                0,
+              );
+              const spin = 1 - (1 - min(t / 0.87, 1)) ** 1.85,
+                tilt = t > 0.79 ? 0.105 * exp(-17 * (t - 0.79)) * sin(58 * (t - 0.79)) : 0;
+              render(
+                from.map(
+                  (v, i) =>
+                    v + delta[i] * spin + (i === 1 ? -knock : knock) + tilt * (i === 2 ? 1 : -0.42),
+                ),
+                dir * (x + (u - x) * j),
+                y + (v - y) * j,
+                lift,
+                t > 0.835 ? value : 0,
+                arc(0.843, 1),
+                knock,
+              );
+              raf = requestAnimationFrame(frame);
+            }
+            frame(start);
+          });
+          pose = target;
+          render(pose, 0, 0, 0, value);
+          canvas.setAttribute('aria-label', '十六面骰子，点数 ' + value);
+        };
+      }
+
+      // 独立试读存档。每一案各自记录，不接触游戏的自动档和书签。
+      const slot = 'tales.night.v2.',
+        rollDie = createDie($('#d16')),
+        el = (id) => document.getElementById(id);
+      const rand = (n) => Math.floor(Math.random() * n),
+        d16 = () => 1 + (crypto.getRandomValues(new Uint8Array(1))[0] & 15);
+      const shuffled = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+          let j = rand(i + 1);
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      };
+      // 称号和桌边花名分开；翻到第五幕才揭明两位常客的关系。
+      const majors = [
+        [
+          '愚者',
+          '不被规则束缚的变数',
+          '空椅',
+          '他把外套往椅背上一搭，空椅就长出四条狗腿，专找那些没人等的客人。“位子给你留着，明晚还是咱俩！”客人让椅子一路拱进门，才插上话：“我就来还件衣裳。”',
+          '第四把椅子',
+          '三手约战一开场，椅子就叼来三张牌型牌。头一回他替你抽。再战时，瞧他拽住椅子没？这次第一张归你翻。',
+        ],
+        [
+          '戏法师',
+          '操纵表象的人',
+          '雾手',
+          '催债的鬼来了。他扶了扶眼镜，朝冰水吹了口气。雾里，欠债人昨天果然准时还了钱。鬼道了谢，鞋底却粘着一小截跳房子的格子。这回，他又拿谁的童年抵了债？',
+          '雾中重影',
+          '雾里两次补牌同时发生。挑一处雾迹倒放，别追着牌看。比方说，牌往右去了，影子却缩回他左手指缝里。指出是左手留下的影子，就能叫他还原这一手。',
+        ],
+        [
+          '女祭司',
+          '保守秘密的人',
+          '听雪',
+          '雪落到她舌尖，你咽下去的半句话，她就听全了。“答应我，别说出去。”她对那孩子点了点头。十年后，替他背了黑锅的孩子来问她：“那天我说冤枉，您也听见了吧？”',
+          '帷幕后雪',
+          '掀开月帘，你能独自听一回发牌时的真话。有人说“我没碰过牌”，你听见的却是“我挪过一张”？想让全桌也听见，你得先当众说一句自己的真话。',
+        ],
+        [
+          '女皇',
+          '给予与占有',
+          '白鸦',
+          '她给输光的客人披上羽衣，细细拢好领口。“还听得见风吗？”客人摇头。门外，老朋友拢着手喊他来凑一桌，喊到嗓子都哑了。她又替他掖了掖领口。',
+          '羽衣庇护',
+          '白羽能衔回你刚打出的那张牌。先看看她的影子伸向哪儿：它已经在挑下一张了。收下这张退牌，下一手就由它替你选。想自己选，趁鸟还没落地，亲手放它走。',
+        ],
+        [
+          '国王',
+          '权力与秩序',
+          '月食',
+          '日蚀投下一座王座。她坐在上头，每晚只开一次通往地狱的门缝。那晚姐姐迟了一步。门里的人听见她叫了声“姐”，等了半天，也没见她把手抬起来。',
+          '蚀印',
+          '开局选一条桌规封进月影，双方都不能再改。她姐姐来找你商量：“规矩照旧，今晚让我例外，成吗？”听出来了吧，只通融一回也是改。如今印在你手里。',
+        ],
+        [
+          '教皇',
+          '信仰与教条',
+          '典梦人',
+          '他拿金钥匙替客人重开美梦，又拿银钥匙把旧梦锁进旁人的枕头。客人醒来，枕下有颗糖。隔壁那人哭了一夜，早上摸了摸枕头底下，也有一颗。',
+          '复诵',
+          '上一手能在梦里重演，你只能改一个决定。比如上次跟了，这回改成弃牌，就不能再改别处。听见旁观的人喊“让我醒醒”，你也可以不等这手演完，提前敲响散场钟。',
+        ],
+        [
+          '隐士',
+          '孤独与智慧',
+          '黑蜡',
+          '他的灯芯里困着一颗只说真话的星。每揭破一桩骗局，他就忘掉一个请他吃过饭的人。今晚灯一放下，老友正好端来两碗愿羹。他看了看自己那碗：“头一回见面，您怎么知道我不吃葱？”',
+          '星火照影',
+          '举起星灯，上一手被动过的那张明牌就会亮。比如两张明牌并排搁着，只有左边亮了，你就知道哪张动过，至于谁动的，灯可没说。也可以吹灭灯，陪他趁热喝完愿羹。',
+        ],
+        [
+          '倒吊人',
+          '牺牲与逆转',
+          '一刻钟',
+          '他倒悬在沙漏里，把自己的明天一粒粒借出去。多年前有人问：“明天借我，好吗？”他说好。那人天天来领。他隔着玻璃敲了敲：“你倒是再问我一回呀。”',
+          '倒流沙',
+          '一粒沙换一点牌分。差一点就够了？先问对方这回肯不肯借一粒。上回点过头，这回可不算。等到再战，轮到你拿主意：肯不肯还他一分钟？',
+        ],
+        [
+          '恶魔',
+          '契约与诱惑',
+          '金喉',
+          '他一开嗓，你就闻见家里那锅饭烧出了锅巴。你忍不住跟着哼，哼到从前家里人接唱的那一句，他停了。一张契纸从他金灿灿的喉咙里飘出来，正落在你手边。',
+          '预支福音',
+          '还在冷却的手艺能提前用一次，代价是接下来两手都锁住它。比如第三手借来用，第四、第五手就都用不了。头一回大胜，锁链会唱着你的名字问：“再来一回？”',
+        ],
+        [
+          '审判者',
+          '结算与裁决',
+          '铁算盘',
+          '号角一响，每枚筹码都能把从前的主人唤回来。他嫌后排的老人听不清，还特地往那边多吹了一遍。至于自己袖里的几枚，他早拿棉花替它们塞好了耳朵。',
+          '亡筹作证',
+          '选一手，押了多少、退了多少、最后得了多少，都能逐枚唤回来对账。比如该退两枚，你手里却有三枚。先把多拿的那枚退回去，听听，他袖里藏的筹码也跟着出声了。',
+        ],
+      ];
+      // 显示顺序独立于牌客编号；保留委托、好感与偷师所用的角色编号。8 号由剧情排桌。
+      const guestNames = new Map([
+        [3, people[3][0]],
+        [2, people[2][0]],
+        [4, people[4][0]],
+        [5, people[5][0]],
+        [11, '催钟使'],
+        [7, people[7][0]],
+        [9, '半副牌'],
+        [10, '红背'],
+        [13, '守炉人'],
+        [12, '黑桃七'],
+        [17, '碎潮'],
+        [18, '白锚'],
+        [21, '雾笛'],
+        [33, '黄铜扣'],
+        [47, '折扇头'],
+        [14, '深礁'],
+        [15, '余烬'],
+        [16, '断钟人'],
+        [19, '收声婆'],
+        [20, '食言者'],
+        [22, '借命郎'],
+        [0, people[0][0]],
+        [23, '红隼'],
+        [1, people[1][0]],
+        [43, '纸月亮'],
+        [24, '万花筒'],
+        [25, '第三只手'],
+        [6, people[6][0]],
+      ]);
+      const poolNames = [...guestNames.values()],
+        guestIds = [...guestNames.keys()];
+      const cameos = [
+        [
+          '门口堵着一张喘粗气的床，枕头上搁着煎蛋。隔座客人招手：「我的！我说早饭送到床边，没说连床一起送啊。」',
+          '把煎蛋端给那位客人',
+          '拉开两扇门，让床进来歇脚',
+        ],
+        [
+          '一只纸鹤背着厚厚一摞信，扑腾半天也没飞过杯口。客人挠头：「娘只叫我报个平安，写着写着就多了。」',
+          '请他挑一句最想让娘知道的',
+          '把信纸折成一队小鹤分头飞',
+        ],
+        [
+          '茶还烫着，杯底的小火龙却困得直点头。客人问：「我点的是一直热的茶，它得熬到我喝完吗？」',
+          '找个带盖的壶把茶保温',
+          '替小火龙跟客人讨个歇班',
+        ],
+        [
+          '客人刚拧开地狱寄来的罐子，里头就嚷着不许插队。「攒了几十年没发的脾气，怎么还从买票那天算起？」',
+          '问他那天后来买到票没',
+          '借个空包间让它痛快骂完',
+        ],
+        [
+          '客人袖口都冒烟了，还不肯把手伸进水盆。「好容易求来的旺手气，浇灭了怎么办？」',
+          '帮他挽起袖子，离火远点',
+          '拿湿毛巾只裹住袖口',
+        ],
+        [
+          '汤里漂着个月亮。客人拿勺一翻，背面刻着三楼中秋桌的座号。「难怪楼上刚才说天黑了。」',
+          '照着座号把月亮送上去',
+          '先用清水洗去月亮上的油花',
+        ],
+        [
+          '客人光着一只脚，指指门口叼着绣鞋的石狮子。「我刚说它像猫，它就这样了。帮我哄哄？」',
+          '夸它守门比谁都威风',
+          '拿鞋带逗它张嘴',
+        ],
+        [
+          '两道影子正在桌底下抢窗边的位子。客人叹气：「我嫌路上孤单，求个伴。现在倒好，谁都不跟我坐。」',
+          '请两道影子一边坐一个',
+          '把客人的椅子也搬到窗边',
+        ],
+        [
+          '客人要给老家的旱田寄一朵雨云，偏偏云一进屋就干得掉絮。「劳驾，会写个雨字吗？它得看着才想得起来。」',
+          '蘸点茶把雨字写在桌面上',
+          '在起雾的杯壁上写给它看',
+        ],
+        [
+          '寿星把筷子递给我：「长寿面不能咬断，可再这么吸下去，我这副假牙就先掉了。」面条还绕着桌腿呢。',
+          '用筷子卷成一小口喂给他',
+          '问他愿不愿意请全桌分着吃',
+        ],
+        [
+          '跑腿鬼送还一袋借来的胆子，特意嘱咐：「别搁桌底下。它刚陪人走完夜路，这会儿比谁都怕黑。」',
+          '把袋子放到台灯旁边',
+          '隔着袋子轻拍两下，告诉它到家了',
+        ],
+        [
+          '客人买了颗会替人赔礼的糖。对面那位一坐下，糖就嚷：「又不是我先动的手！」客人赶紧把手攥紧了。',
+          '请两边各说一遍刚才的事',
+          '把糖放一边，陪他自己去道歉',
+        ],
+        [
+          '天堂的寻物钟响到第三遍，客人才把单子递给我看。丢的东西那栏写着：我刚才那句话的下半截。',
+          '把他刚才说的上半句念给他听',
+          '陪他去柜台撤掉这张寻物单',
+        ],
+        [
+          '客人说这把伞能让人听见家乡的雨。他刚撑开，伞里就有人喊：「楼上的！你家被单还晾着呢！」',
+          '替楼上应一声，这就收',
+          '请他把伞往我这边挪一点',
+        ],
+        [
+          '小鬼拿着换牙券快哭了。「今天过生日，新换的尖牙太长，我噘不起嘴。蜡烛吹不灭，愿还算数吗？」',
+          '卷个纸筒让他对着蜡烛吹',
+          '等他数到三，招呼大家一起吹',
+        ],
+        [
+          '水壶里传出讨价还价的声音。许愿池的金鱼探出头：「他只投了一枚钱，许了三个愿，还把我舀回来了。你给评评理。」',
+          '请客人挑一个最想实现的愿',
+          '先端着水壶送金鱼回家',
+        ],
+      ];
+      const publicName = (id) => guestNames.get(id);
+      const randomSeat = () => {
+        if (!s.queue.length) s.queue = shuffled([...guestIds]);
+        return s.queue.shift();
+      };
+      const guestButton = (id) => `<button data-guest="${id}">${publicName(id)}</button>`;
+      function pickGuests() {
+        el('sample').innerHTML = shuffled([...guestIds])
+          .slice(0, 5)
+          .map(guestButton)
+          .join('');
+      }
+      el('shuffle').onclick = pickGuests;
+      pickGuests();
+      el('regulars').innerHTML = guestIds.map(guestButton).join('');
+      el('majors').innerHTML = majors
+        .map(
+          ([title, theme, alias, story, skill, desc]) =>
+            `<details><summary><span><b>「${title}」</b>　${theme}</span></summary><p>${story}</p><p class="hook"><b>${skill}</b>　${desc}</p></details>`,
+        )
+        .join('');
+      function showIdentities() {
+        el('identities').innerHTML = majors
+          .map(([title, , alias]) => {
+            const key = {
+              愚者: '友',
+              戏法师: '父',
+              女皇: '母',
+              国王: '班',
+              隐士: '灯',
+              倒吊人: '点',
+              审判者: '账',
+            }[title];
+            return (
+              '<b>「' +
+              title +
+              '」</b>　' +
+              (key ? nameOf(key) : alias) +
+              (key === '父' ? '　·　生父' : key === '母' ? '　·　生母' : '')
+            );
+          })
+          .join('<br>');
+      }
+      el('castbook').onclick = (e) => {
+        const b = e.target.closest('[data-guest]');
+        if (!b || busy) return;
+        changeView('social');
+        visit = +b.dataset.guest;
+        location.hash = 'night';
+      };
+      const regular = [
+        [
+          '他往杯里敲了敲，冰块还跟昨晚一样大。「这儿的冰到底化不化？来，咱俩一人一块，明晚比比。」',
+          '挑块小的，看看它化得快不快',
+          '把杯子推过去，让他先挑',
+        ],
+        [
+          '他数完五枚筹码，顶上那枚就伸出两条小腿往下爬。「我摞一回它爬一回。怕高你早说呀。」',
+          '给它在最底下留个空位',
+          '把五枚排成一排重新数',
+        ],
+        [
+          '他刚拿起外套，椅子就打起了呼噜。「难怪刚才老往后仰。让它睡吧，咱俩换个地方？」',
+          '指给他看窗边的两个空位',
+          '轻手轻脚搬两把椅子过来',
+        ],
+      ];
+      const replies = [
+        [
+          ['拿块糖哄黑马松口', '等它打响鼻，接住那张纸'],
+          ['问小满打算把马养在哪儿', '问马倌，孩子要是来上课呢'],
+        ],
+        [
+          ['托住针线筐，请她先下来', '顺着绳子找另一头拴在哪儿'],
+          ['问她还敢不敢爬梯子', '让小魂试着拉拉她的袖子'],
+        ],
+        [
+          ['按住红线，替他挑出木刺', '对着线那头喊，伤口不深'],
+          ['跟他娘打听回去要走多远', '问他，半夜叫你也去吗'],
+        ],
+        [
+          ['把锁转到亮处认名字', '请铁嘴慢慢说，看哪句会卡住'],
+          ['请铁嘴把原话再念一遍', '问老大为什么想瞒着弟弟'],
+        ],
+        [
+          ['用漏勺把戒指捞到碟里', '比一比七枚戒指上的名字'],
+          ['拿空瓶比划，看看字刻在哪儿', '问她，七次记忆一起回来会怎样'],
+        ],
+        [
+          ['追上老爷，请他留步验箱', '抬起箱角，让老人先抽出手'],
+          ['拿寄存单跟老爷核对签名', '问老管家为何要替儿子换差事'],
+        ],
+        [
+          ['换到侧边座位，往炉旁看', '借他的望远镜看看炉边有谁'],
+          ['指着烛芯，问还剩多久', '在票背写：你舍得离开舞台吗'],
+        ],
+        [
+          ['把珠子举到灯前，辨认孩子的脸', '让瘦鲨听听孩子怎么叫爹'],
+          ['问他，敲开以后靠什么吃饭', '请他摸摸眼角，想想上回哭是什么时候'],
+        ],
+      ];
+      const angles = [
+        [1, 2],
+        [0, 1],
+        [0, 2],
+        [1, 2],
+        [0, 1],
+        [2, 0],
+        [1, 2],
+        [1, 0],
+        [2, 0],
+      ];
+      let current = 0,
+        s,
+        mode = 'social',
+        visit = null,
+        lesson = 0,
+        busy = false,
+        selected = 0,
+        focusQuest = null,
+        reroll = false;
+      function fresh() {
+        return {
+          day: 1,
+          energy: 10,
+          cash: 60,
+          turn: 0,
+          deck: [],
+          queue: [],
+          friends: [],
+          rep: Array(51).fill(0),
+          met: Array(51).fill(0),
+          endings: {},
+          train: [0, 0, 0],
+          levels: Array(9).fill(0),
+          seen: Array(9).fill(false),
+          cd: 0,
+          phase: 0,
+          log: '',
+          stamp: 0,
+        };
+      }
+      function persist() {
+        try {
+          localStorage.setItem(slot + current, JSON.stringify({ ...s, log: '' }));
+          localStorage.setItem(slot + 'active', String(current));
+        } catch {
+          el('storageNote').textContent = '浏览器未允许本地保存。进度只在此页有效。';
+        }
+      }
+      function loadCase(i) {
+        if (busy) return;
+        current = i;
+        try {
+          s = JSON.parse(localStorage.getItem(slot + i));
+        } catch {
+          s = null;
+        }
+        if (!s || !Array.isArray(s.rep)) s = fresh();
+        mode = 'social';
+        visit = null;
+        selected = 0;
+        reroll = false;
+        el('scenario').value = i;
+        prepare();
+      }
+      function prepare() {
+        // 旧试桌可能还排着本轮不出场的人。保留当前席次与剧情席，空位由在场客人补齐。
+        const active = new Set([...guestIds, 8]);
+        if ([...s.deck, ...s.queue, ...s.friends].some((id) => !active.has(id))) {
+          const reserved = new Set([...s.deck, ...s.friends].filter((id) => active.has(id)));
+          const spare = shuffled(guestIds.filter((id) => !reserved.has(id))),
+            sub = new Map();
+          const fill = (id) => {
+            if (active.has(id)) return id;
+            if (!sub.has(id)) sub.set(id, spare.pop());
+            return sub.get(id);
+          };
+          s.deck = s.deck.map(fill);
+          s.friends = s.friends.map(fill);
+          s.queue = s.queue.filter(
+            (id) =>
+              guestNames.has(id) && !sub.has(id) && !s.deck.includes(id) && !s.friends.includes(id),
+          );
+        }
+        if (!s.deck.length) {
+          const group = Math.floor(s.turn / 3);
+          if (!s.friends.length) s.friends = [randomSeat(), randomSeat(), randomSeat()];
+          // 前几桌轮换熟面孔；之后每轮从全池不放回抽取，跨轮也不让同桌重名。
+          const seats = new Set(
+            group < 4
+              ? [8, s.friends[group % 3], s.friends[(group + 1) % 3]]
+              : group % 3 === 0
+                ? [8]
+                : [],
+          );
+          while (seats.size < 3) seats.add(randomSeat());
+          s.deck = shuffled([...seats]);
+        }
+        persist();
+      }
+      const actor = () => visit ?? s.deck[0],
+        nick = (k) => (k === 8 ? nameOf('父') : publicName(k));
+      const fmt = (n) => (n >= 0 ? '+' + n : String(n)),
+        rollGain = (v, margin) =>
+          v === 1 ? 0 : v === 16 ? 20 : margin < 0 ? 0 : margin < 3 ? 5 : margin < 6 ? 10 : 15;
+      const pass = (v, dc, bonus) => v === 16 || (v !== 1 && v + bonus >= dc);
+      const pct = (dc, bonus) =>
+        (100 *
+          Array.from({ length: 16 }, (_, i) => +pass(i + 1, dc, bonus)).reduce((a, b) => a + b)) /
+        16;
+      function price(i) {
+        const idx = i === 0 ? 1 : i >= 6 ? 7 : i >= 3 ? 4 : null;
+        return (
+          movePrices[s.levels[i]] -
+          (idx != null &&
+          idx in s.endings &&
+          s.levels[i] === 0 &&
+          !s.levels.slice(3 * Math.floor(i / 3), 3 * Math.floor(i / 3) + 3).some(Boolean)
+            ? 4
+            : 0)
+        );
+      }
+      function shop() {
+        const upgrade = (what, id, level, cost, allowed) =>
+          level === 3
+            ? '已满级'
+            : `<button data-${what}="${id}" ${!allowed || s.cash < cost + 5 || busy ? 'disabled' : ''}>${cost} 枚 · 升至 ${level + 1} 级</button>`;
+        const known = s.met
+          .map((v, i) => (v && (i === 8 || guestNames.has(i)) ? i : null))
+          .filter((i) => i !== null);
+        el('workshop').innerHTML =
+          `<details id="train"><summary><b>局外成长 · ${s.cash} 枚筹码</b></summary><p>买完要留 5 枚筹码。每升一级，以后用这项能力掷骰时就多加 1 点，最多加 3 点。</p>${skills.map((n, i) => `<div class="line sale"><span>${n} +${s.train[i]} · ${['烙魂指环 · 偷师与出手', '谛听耳坠 · 观察与判断', '金舌圣印 · 应答与谈价'][i]}</span>${upgrade('skill', i, s.train[i], trainPrices[s.train[i]], true)}</div>`).join('')}<p class="hint">在试桌上答对题，才能买下这一招。二级掷骰加 1，三级少等一手。</p>${tricks.map((t, i) => `<div class="line sale"><span>${t[1]} · ${s.levels[i]} 级</span>${s.seen[i] ? upgrade('buy', i, s.levels[i], price(i), true) : `<button data-try="${i}">去偷师</button>`}</div>`).join('')}</details><details><summary><b>熟人录 · 已认识 ${known.length} 人</b></summary>${known.length ? known.map((i) => `<p><b>${nick(i)}</b>　${s.rep[i]} / 100　·　见过 ${s.met[i]} 回　<button data-meet="${i}">再约一手</button><br>${i in s.endings ? text(people[i][8]) + `<br>${text(people[i][7][s.endings[i]])}` : ''}</p>`).join('') : '坐下来聊一回，就能在这里找到对方。'}</details>`;
+      }
+      function plan() {
+        const i = actor(),
+          p = people[i],
+          step = s.met[i],
+          finish = i < 8 && step === 2,
+          hand = mode === 'hand',
+          t = tricks[lesson],
+          cost = hand || i >= 8 || step === 0 || step > 2 ? 1 : 2;
+        const sk = hand ? 0 : (angles[i] || angles[8])[selected],
+          dc = hand ? t[8] : finish ? 10 : 8;
+        const edge = hand
+          ? (s.levels[lesson] >= 2 ? 1 : 0) + (s.rep[t[9]] >= 20 ? 1 : 0)
+          : selected === step % 2
+            ? 1
+            : 0;
+        return { i, p, step, finish, hand, t, cost, sk, dc, edge, bonus: edge + s.train[sk] };
+      }
+      function draw() {
+        const { i, p, step, finish, hand, t, cost, sk, dc, edge, bonus } = plan(),
+          learn = hand && !s.seen[lesson],
+          need = hand && s.seen[lesson] && !s.levels[lesson],
+          cool = hand && !learn && !need && s.cd > 0 && !reroll;
+        el('ledger').innerHTML =
+          `<b>第 ${s.day} 晚　体力 ${s.energy}/10　${s.cash} 枚</b><button id="sleep" ${busy ? 'disabled' : ''}>结束一天</button>`;
+        el('seats').innerHTML =
+          `<div class="hub">${['同桌相识', '偷师残局'].map((n, j) => `<button data-mode="${j}" aria-pressed="${hand === !!j}">${n}</button>`).join('')}${s.phase ? `<button id="readLast">回看线索 ${s.phase}/5</button>` : ''}</div>`;
+        el('tableHint').textContent = hand
+          ? '选一个做法，再看能不能翻盘。点「同桌相识」回去见人。'
+          : visit !== null
+            ? '你单独约了这位牌客。这次能加好感、做委托，不推进主线。'
+            : s.phase < 3
+              ? '再见 ' + (3 - (s.turn % 3)) + ' 位牌友，听下一段故事。'
+              : s.phase < 5
+                ? '已带上【' + keys[current][1] + '】，留意旧相识的反应。'
+                : '故事已揭晓 · 可以继续交朋友。';
+        const talk = i === 8 ? regular[step % 3] : cameos[(i + step) % cameos.length];
+        const choices = finish
+          ? p[6]
+          : i >= 8
+            ? talk.slice(1)
+            : step > 2
+              ? ['再坐一会儿', '再打一手']
+              : replies[i][step];
+        const incident =
+          i >= 8
+            ? talk[0]
+            : step === 0
+              ? p[4]
+              : step === 1
+                ? p[5]
+                : step === 2
+                  ? '「' + p[2] + '」　' + p[5] + ' 现在我得做个选择。'
+                  : p[7][s.endings[i]];
+        el('scene').innerHTML = hand
+          ? `<div class="row"><label for="puzzle">手法</label><select id="puzzle">${tricks.map((x, j) => `<option value="${j}" ${lesson === j ? 'selected' : ''}>${x[0]} · ${x[1]} ${s.levels[j] ? 'Lv.' + s.levels[j] : s.seen[j] ? '可学' : ''}</option>`).join('')}</select></div><p>${learn ? t[2] : '<strong>明牌残局 · ' + nick(t[9]) + '</strong>　失手按原局输 5 枚。'}</p><div class="layout">${cardLine(t[3])}</div><p>${t[4]}</p>${[0, 6].includes(t[9]) && t[9] in s.endings ? `<details><summary>${t[9] === 0 ? '夜瞳' : '幕间烛'} · 看一眼提示</summary><p>${t[11]}</p></details>` : ''}<div class="hub">${buttons(t[5], 'data-pick')}</div>`
+          : `<div class="line"><b>${nick(i)} · ${step === 0 ? '初识' : step === 1 ? '又见面了' : '第 ' + (step + 1) + ' 次同桌'}</b><small>好感 ${s.rep[i]}/100</small></div><p>${text(incident)}</p><div class="hub">${buttons(choices, 'data-pick')}</div>`;
+        $$('[data-pick]').forEach((b, j) => {
+          b.setAttribute('aria-pressed', selected === j);
+          b.disabled = busy || reroll;
+        });
+        const label = hand
+          ? learn
+            ? '重现手法'
+            : reroll
+              ? '再投一次'
+              : '出手'
+          : '回应 ' + nick(i);
+        el('target').innerHTML = learn
+          ? '<b>第一次免费试，不花体力和筹码</b>'
+          : `<b>目标 ${dc}　${skills[sk]} +${s.train[sk]}${edge ? `　${hand ? '熟练' : '回应'} +${edge}` : ''}</b><span>${hand ? '出手成功率' : '好感判定通过率'} ${pct(dc, bonus)}%</span>`;
+        el('d16').hidden = learn || need || cool;
+        const sleep = s.energy < cost && !learn && !reroll,
+          poor = hand && !learn && s.cash < 5;
+        el('control').innerHTML = need
+          ? `<button id="acquire" ${s.cash < price(lesson) + 5 ? 'disabled' : ''}>学会这招 · ${price(lesson)} 枚</button><small>需另留 5 枚本金</small>`
+          : cool
+            ? `<span>再完成 ${s.cd} 次同桌相识，手法恢复。</span><button data-mode="0">回普通桌</button>`
+            : sleep
+              ? '<button id="rest">体力不足 · 结束一天</button>'
+              : poor
+                ? '<button id="recover">免费回本委托 · 补至 5 枚</button>'
+                : `<button class="dark" id="go" ${busy ? 'disabled' : ''}>${busy ? '投掷中…' : learn ? '确认选择' : label + ' · 掷骰' + (reroll ? '' : ' / ' + cost + ' 体力')}</button>${hand && !learn ? '<small>本手最多亏 5 枚</small>' : ''}`;
+        el('outcome').innerHTML = s.log;
+        shop();
+        el('scenario').disabled = busy;
+        el('resetNight').disabled = busy;
+      }
+      function clue() {
+        if (!s.phase) return '';
+        const j = s.phase - 1,
+          [n, key] = keys[current],
+          chapter = routes[current][3][j],
+          move = [
+            [0, 1, 2],
+            [3, 4, 5],
+            [0, 4, 6],
+            [6, 7, 8],
+            [8, 5, 2],
+          ][current][j];
+        return `<details open class="clue"><summary><b>${j === 2 ? n + '递给我' + key : chapter[0]}</b></summary>${paragraphs(chapter[2])}<p class="hook">${text(chapter[3])}</p>${j === 2 ? '<p>东西先收好。等熟面孔再坐过来，看看谁会认得它。</p>' : ''}${j < 3 ? `<p><button data-try="${move}">跟着练一手 · ${tricks[move][1]}</button></p>` : ''}${j === 4 ? `<a data-finale href="#route${current + 1}">读完结局 →</a>` : ''}</details>`;
+      }
+      function result(html) {
+        s.log = html;
+        persist();
+        draw();
+        if (location.hash === '#night') el('outcome').scrollIntoView({ block: 'nearest' });
+      }
+      function payout(i, choice) {
+        s.endings[i] = choice;
+        const p = people[i],
+          idx = p[9];
+        let bonus = 0;
+        if (idx != null) {
+          if (s.train[idx] < 3) s.train[idx]++;
+          else bonus = 6;
+        }
+        const cash = 8 + bonus + (s.rep[i] >= 40 ? 2 : 0);
+        s.cash += cash;
+        return `<p>${text(p[7][choice])}</p><b>委托完成 · +${cash} 枚</b>　${bonus ? '这项能力已经满级，奖励里多算了 6 枚。' : text(p[8])}`;
+      }
+      async function play() {
+        if (busy) return;
+        const { i, p, step, finish, hand, t, cost, sk, dc, bonus } = plan(),
+          choice = selected;
+        if (hand && !s.seen[lesson]) {
+          const ok = choice === t[6];
+          if (ok) s.seen[lesson] = true;
+          result(`<b>${ok ? '答对了，现在可以学这招' : '再试一次'}</b><p>${t[7]}</p>`);
+          return;
+        }
+        if ((hand && (!s.levels[lesson] || s.cd > 0 || s.cash < 5)) || (!reroll && s.energy < cost))
+          return;
+        const v = d16(),
+          once = reroll;
+        busy = true;
+        el('go').disabled = true;
+        el('go').textContent = '投掷中…';
+        el('outcome').innerHTML = '';
+        el('night')
+          .querySelectorAll('button,select')
+          .forEach((b) => (b.disabled = true));
+        el('d16').scrollIntoView({ block: 'center', behavior: 'instant' });
+        await rollDie(v);
+        busy = false;
+        reroll = false;
+        if (!once) s.energy -= cost;
+        const total = v + bonus,
+          formula = `骰面 ${v} + ${bonus} = ${total}　/　目标 ${dc}`;
+        if (hand) {
+          const good = pass(v, dc, bonus),
+            ok = good && choice === t[6];
+          if (!good && !once && s.rep[t[9]] === 100) {
+            reroll = true;
+            result(`${formula}。${nick(t[9])}替我争取了重投。`);
+            return;
+          }
+          const delta = ok ? 5 : -5;
+          s.cash += delta;
+          s.cd = (s.levels[lesson] === 3 ? 2 : 3) - (s.rep[t[9]] >= 75 ? 1 : 0);
+          result(
+            `<b>${formula}</b><p>${good ? (ok ? '这手翻回来了' : '骰子过了，但选错了牌或步骤') : '掷骰没过，原来的牌没变'} · ${fmt(delta)} 枚</p><p>${ok ? t[12] : good ? '这招用出来了，可原来的输赢没变。再看看下面的解法。' : t[13]}</p>${t[7]}`,
+          );
+          return;
+        }
+        const gain = Math.min(100 - s.rep[i], rollGain(v, total - dc));
+        s.rep[i] += gain;
+        s.met[i]++;
+        s.cd = Math.max(0, s.cd - 1);
+        const who = nick(i);
+        let msg = `<b>刚才与${who}同桌 · ${formula}</b><p>${who} · 好感 +${gain}　当前 ${s.rep[i]}/100</p>`;
+        if (finish) msg += payout(i, choice);
+        else {
+          const money = s.rep[i] >= 40 ? 5 : 3;
+          s.cash += money;
+          msg += `见面奖励 +${money} 枚。`;
+        }
+        if (visit === null) {
+          s.turn++;
+          s.deck.shift();
+          let old = s.phase;
+          if (s.turn % 3 === 0 && s.phase < 3) s.phase++;
+          else if (i === 8 && s.met[i] >= 4 && s.phase === 3) s.phase++;
+          else if (s.phase === 4 && i !== 8) s.phase++;
+          if (s.phase !== old) msg += clue();
+          prepare();
+        } else visit = null;
+        selected = 0;
+        result(msg);
+      }
+      function changeView(next, id) {
+        if (busy) return;
+        mode = next;
+        visit = null;
+        selected = 0;
+        reroll = false;
+        if (id != null) lesson = id;
+        s.log = '';
+        draw();
+      }
+      el('night').addEventListener('change', (e) => {
+        if (busy) return;
+        if (e.target.id === 'scenario') {
+          loadCase(+e.target.value);
+          draw();
+        }
+        if (e.target.id === 'puzzle') changeView('hand', +e.target.value);
+      });
+      el('night').addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b || busy || b.disabled) return;
+        const d = b.dataset;
+        if (b.id === 'go') {
+          play();
+          return;
+        }
+        if ('meet' in d) {
+          changeView('social');
+          visit = +d.meet;
+          draw();
+          el('scene').scrollIntoView();
+          return;
+        }
+        if ('mode' in d) {
+          changeView(+d.mode ? 'hand' : 'social');
+          return;
+        }
+        if ('pick' in d) {
+          selected = +d.pick;
+          $$('[data-pick]').forEach((btn, i) => btn.setAttribute('aria-pressed', selected === i));
+          draw();
+          return;
+        }
+        if ('try' in d) {
+          changeView('hand', +d.try);
+          el('scene').scrollIntoView();
+          return;
+        }
+        if (b.id === 'sleep' || b.id === 'rest') {
+          s.day++;
+          s.energy = 10;
+          result('第 ' + s.day + ' 晚，熟人的约定还在。');
+          return;
+        }
+        if (b.id === 'recover' && s.cash < 5) {
+          s.cash = 5;
+          result('你把迷路的梦萤送回天堂。筹码补到了 5 枚，可以再打一手。');
+          return;
+        }
+        if (b.id === 'readLast') {
+          result(clue());
+          return;
+        }
+        if (b.id === 'resetNight') {
+          if (confirm('只重开这条故事的试桌？其他四案和正式游戏不受影响。')) {
+            s = fresh();
+            prepare();
+            loadCase(current);
+            draw();
+          }
+          return;
+        }
+        const training = 'skill' in d,
+          id = training ? +d.skill : b.id === 'acquire' ? lesson : +d.buy;
+        if (!Number.isInteger(id)) return;
+        const levels = training ? s.train : s.levels,
+          cost = training ? trainPrices[levels[id]] : price(id);
+        if (levels[id] >= 3 || (!training && !s.seen[id]) || s.cash - cost < 5) return;
+        s.cash -= cost;
+        levels[id]++;
+        const open = el('train').open;
+        s.log = `${training ? skills[id] : tricks[id][1]} 升至 ${levels[id]} 级 · −${cost} 枚`;
+        persist();
+        draw();
+        el('train').open = open;
+      });
+      el('scenario').innerHTML = routes
+        .map((r, i) => `<option value="${i}">${pad(i + 1)}　${r[0]}</option>`)
+        .join('');
+      let initial = 0;
+      try {
+        initial = +localStorage.getItem(slot + 'active');
+      } catch {}
+      loadCase(Number.isInteger(initial) && initial >= 0 && initial < 5 ? initial : 0);
+      let finale = false;
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest('a');
+        if (!a) return;
+        const d = a.dataset;
+        if (busy && a.hash === '#night') {
+          e.preventDefault();
+          return;
+        }
+        if ('start' in d) loadCase(+d.start);
+        if ('visit' in d) {
+          changeView('social');
+          visit = +d.visit;
+        }
+        if ('practice' in d) changeView('hand', +d.practice);
+        if ('person' in d) focusQuest = +d.person;
+        if ('finale' in d) finale = true;
+      });
+
+      function route() {
+        let dest = location.hash.slice(1);
+        if (!/^(route[1-5]|home|stories|names|people|moves|night|castbook)$/.test(dest))
+          dest = 'home';
+        if (dest === 'names' && lastPage !== 'names') {
+          const prior =
+            lastPage === 'stories'
+              ? '五个故事'
+              : lastPage === 'home'
+                ? '首页'
+                : lastPage === 'castbook'
+                  ? '人物册'
+                  : '刚才的故事';
+          anchor = { page: lastPage, opened: $$('.chapter').map((d) => d.open), y: scrollY };
+          for (const el of [$('#return'), $('#return2')]) {
+            el.href = '#' + lastPage;
+            el.textContent = '← ' + prior;
+          }
+        }
+        const target = dest.startsWith('route') ? 'reader' : dest;
+        $$('main>section').forEach((s) => (s.hidden = s.id !== target));
+        if (target === 'reader') renderRoute(Number(dest.slice(-1)) - 1);
+        if (target === 'stories') home();
+        if (target === 'castbook') showIdentities();
+        if (target === 'night') draw();
+        const title = $('#' + target + ' h1');
+        document.title = title.textContent + ' · 测试版 20261229';
+        title.focus({ preventScroll: true });
+        if (lastPage === 'names' && anchor?.page === dest) {
+          if (target === 'reader') $$('.chapter').forEach((d, j) => (d.open = anchor.opened[j]));
+          scrollTo(0, anchor.y);
+        } else scrollTo(0, 0);
+        lastPage = dest;
+        if (target === 'people' && focusQuest !== null) {
+          const d = $$('.quest')[focusQuest];
+          focusQuest = null;
+          d.open = true;
+          d.scrollIntoView();
+        }
+        if (target === 'reader' && finale) {
+          finale = false;
+          const d = $$('.chapter')[5];
+          d.open = true;
+          d.scrollIntoView();
+        }
+      }
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      renderNames();
+      selection();
+      $$('.style').forEach((d) => (d.ontoggle = syncExpand));
+      window.addEventListener('hashchange', route);
+      route();
+    </script>
+  </body>
+</html>

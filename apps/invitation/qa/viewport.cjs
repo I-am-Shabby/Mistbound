@@ -9,7 +9,7 @@ const { chromium } = require('playwright'),
       errors = [];
     page.on('pageerror', (e) => errors.push(e));
     page.setDefaultTimeout(10000);
-    const url = pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href;
+    const url = pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href + '?classic=1';
     const click = async (name) => page.locator(`[data-act="${name}"]`).first().click();
     for (const [width, height] of [
       [1280, 720],

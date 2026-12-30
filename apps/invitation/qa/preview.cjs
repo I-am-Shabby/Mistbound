@@ -9,7 +9,9 @@ const { chromium } = require('playwright'),
       reducedMotion: 'reduce',
     });
     page.on('pageerror', (e) => console.error('PAGE ERROR', e));
-    await page.goto(pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href);
+    await page.goto(
+      pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href + '?classic=1',
+    );
     if (await page.locator('[data-act="skip-tutorial"]').count())
       await page.locator('[data-act="skip-tutorial"]').click();
     page.setDefaultTimeout(10000);

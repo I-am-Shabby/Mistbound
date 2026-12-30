@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const { Realms, RealmUI } = window;
   const $ = (id) => document.getElementById(id),
     app = $('app'),
     panel = $('panel');
@@ -28,6 +29,25 @@
     Wallet.ensure(s);
     unavailable = true;
   }
+  const classic = new URLSearchParams(location.search).has('classic');
+  if (s.realm || (!classic && fresh && !s.prologuePending)) {
+    if (!s.realm)
+      transact('天堂赌场 · 初到', () => {
+        s = Realms.init();
+      });
+    RealmUI.mount(
+      app,
+      () => s,
+      transact,
+      (state) => {
+        s = state;
+      },
+      () => unavailable,
+      recoveryNotice,
+    );
+    return;
+  }
+  document.title = '老对手的邀约 · 港湾牌厅';
   function transact(reason, fn) {
     let begun = false;
     try {
@@ -406,7 +426,7 @@
       case 'resume':
         return `<p>${Bookmarks.read(bookmark) ? Bookmarks.where(Bookmarks.read(bookmark).state) : '未找到存档'}</p><p>${screen === 'overwrite' ? '这枚书签的旧内容将被替换。' : '会把当前进度放入「上一次离席」，再接着这一页玩。'}</p><div class="row">${btn(screen === 'overwrite' ? 'store' : 'loadbook', '取消')}${btn(screen === 'overwrite' ? 'save-slot' : 'read-slot', '确认', 'primary')}</div>`;
       case 'reset':
-        return `<p>当前进度将自动存入「上一次离席」，替换之前的离席记录。三个手动书签都保留。</p><div class="row">${btn('menu', '取消')}${btn('erase', '从港湾重新开始', 'primary')}</div>`;
+        return `<p>当前进度将自动存入「上一次离席」，替换之前的离席记录。三个手动书签都保留。</p><div class="row">${btn('menu', '取消')}${btn('erase', classic ? '从港湾重新开始' : '从天堂赌场重新开始', 'primary')}</div>`;
     }
   }
   function intro() {
@@ -559,6 +579,7 @@
           transact('load-bookmark', () => {
             s = Save.migrate(slot.state, Game.init);
           });
+          if (s.realm) return location.reload();
           seatedCast = newSeatedCast(false);
           screen = '';
           page = 0;
@@ -619,6 +640,12 @@
         case 'erase':
           if (!Bookmarks.write('previous', s))
             return notify('无法备份当前进度，请检查浏览器存储设置。');
+          if (!classic) {
+            transact('天堂赌场 · 新游戏', () => {
+              s = Realms.init();
+            });
+            return location.reload();
+          }
           transact('reset', () => {
             s = Game.init();
             Wallet.ensure(s);

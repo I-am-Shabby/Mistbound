@@ -58,7 +58,7 @@
     }
   }
   const where = (s) =>
-    `第 ${s.day} 天 · ${s.hall}牌厅 · ${s.chips} 枚${s.match ? ' · 与' + s.match.npc + '同桌' : ''}`;
+    `第 ${s.day} 天 · ${s.realm ? (s.hall === '天幕' ? '地狱赌场' : '天堂赌场') : s.hall + '牌厅'} · ${s.chips} 枚${s.match ? ' · 与' + s.match.npc + '同桌' : ''}`;
   function list(save, btn) {
     return (
       `<p>${save ? '把现在这一刻夹进手记。自动续局仍会继续更新。' : '按时间选择一处接着玩。读档前，当前进度会留在「上一次离席」。'}</p>` +
