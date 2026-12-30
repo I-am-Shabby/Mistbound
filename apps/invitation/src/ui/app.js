@@ -1,4 +1,4 @@
-(() => {
+Save.exclusive(() => {
   'use strict';
   const { Realms, RealmUI } = window;
   const $ = (id) => document.getElementById(id),
@@ -19,53 +19,187 @@
     returnTo = '',
     bondReply = '',
     activeRule = 'bj';
+  const classic = new URLSearchParams(location.search).has('classic');
+  const create = () => (classic ? { ...Game.init(), prologuePending: true } : Realms.init());
+  let stopped = false;
+  let refreshSlots = () => {};
+  const lockNotice = window.navigator?.locks ? '' : '浏览器不支持页面锁，请只开一个游戏页面。';
+  function promptSave(title, text, actions) {
+    stopped = true;
+    const alert = document.createElement('dialog');
+    alert.id = 'save-alert';
+    alert.setAttribute('aria-labelledby', 'save-title');
+    alert.innerHTML = '<h2 id="save-title"></h2><p role="status"></p><div class="row"></div>';
+    alert.querySelector('h2').textContent = title;
+    const message = alert.querySelector('p');
+    message.textContent = text;
+    for (const [label, action] of actions) {
+      const button = document.createElement('button');
+      button.textContent = label;
+      button.addEventListener('click', () => action(message, button));
+      alert.querySelector('.row').append(button);
+    }
+    alert.addEventListener('cancel', (e) => e.preventDefault());
+    alert.addEventListener('keydown', (e) => e.stopPropagation());
+    alert.addEventListener('click', (e) => e.stopPropagation());
+    document.body.append(alert);
+    alert.showModal();
+  }
+  const reload = ['读取最新进度', () => location.reload()];
+  function conflict() {
+    if (stopped) return;
+    promptSave(
+      '另一页更新了进度',
+      '这一页已暂停。想留下这里的进度，可以先存到空书签，再读取最新进度。',
+      [
+        reload,
+        [
+          '另存为书签',
+          (message, button) =>
+            Save.exclusive(() => {
+              if (button.disabled) return;
+              const id = Bookmarks.ids.find((i) => i !== 'previous' && !Bookmarks.occupied(i));
+              if (!id) message.textContent = '三个书签都已满，原来的记录没有改动。';
+              else
+                try {
+                  if (!Bookmarks.write(id, s, null)) {
+                    message.textContent = '书签保存失败。请检查浏览器的存储空间，再试一次。';
+                    return;
+                  }
+                  button.disabled = true;
+                  message.textContent = `这一页已存到书签 ${id}。现在可以读取最新进度了。`;
+                } catch (error) {
+                  if (!error.slotChanged) throw error;
+                  message.textContent = '刚才的空位已被占用，请再试一次。';
+                }
+            }),
+        ],
+      ],
+    );
+  }
+  function guard(fn) {
+    return (...args) =>
+      Save.exclusive(() => {
+        if (stopped) return;
+        if (!unavailable && !Save.current(localStorage, key)) return conflict();
+        try {
+          return fn(...args);
+        } catch (error) {
+          if (error.slotChanged) return refreshSlots();
+          if (error.conflict) return conflict();
+          if (!error.saveFailed) throw error;
+          promptSave(
+            '这一步没能保存',
+            '这一步没有生效。请检查浏览器的存储空间，再读取上次保存的进度。',
+            [reload],
+          );
+        }
+      });
+  }
   try {
-    const loaded = Save.load(localStorage, key, Game.init);
+    const loaded = Save.load(localStorage, key, Game.init, create);
+    if (loaded.status.blocked) {
+      promptSave('暂时读不到进度', '自动存档、检查点、离席记录和书签都无法恢复。原记录还在。', [
+        ['重新读取', () => location.reload()],
+        [
+          '新游戏',
+          (message, button) => {
+            if (!button.dataset.confirm) {
+              message.textContent = '重新开始会替换损坏的自动存档和检查点，保留书签和离席记录。';
+              button.textContent = '确认重新开始';
+              button.dataset.confirm = 'yes';
+              return;
+            }
+            Save.exclusive(() => {
+              try {
+                Save.restart(localStorage, key, create());
+                location.reload();
+              } catch {
+                message.textContent =
+                  '无法开始新游戏。请重新读取，检查其他页面或浏览器的存储空间。';
+              }
+            });
+          },
+        ],
+      ]);
+      return;
+    }
     s = loaded.state;
     fresh = loaded.status.source === 'new' || s.prologuePending === true;
-    if (loaded.status.recovered) recoveryNotice = loaded.status.reason || '上次操作未完整保存';
-  } catch {
-    s = Game.init();
+    if (loaded.status.recovered) recoveryNotice = loaded.status.reason;
+    const check = guard(() => {
+      if (Bookmarks.changed()) refreshSlots();
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key === key || e.key === null || e.key.startsWith(Bookmarks.key)) check();
+    });
+    window.addEventListener('pageshow', check);
+  } catch (error) {
+    if (error.name !== 'SecurityError') {
+      promptSave('无法恢复进度', '请检查浏览器的存储空间，再重新读取。没有开始新游戏。', [reload]);
+      return;
+    }
+    s = create();
     Wallet.ensure(s);
     unavailable = true;
   }
-  const classic = new URLSearchParams(location.search).has('classic');
-  if (s.realm || (!classic && fresh && !s.prologuePending)) {
-    if (!s.realm)
-      transact('天堂赌场 · 初到', () => {
-        s = Realms.init();
-      });
-    RealmUI.mount(
+  if (s.realm) {
+    refreshSlots = RealmUI.mount(
       app,
       () => s,
       transact,
-      (state) => {
-        s = state;
-      },
+      swap,
       () => unavailable,
-      recoveryNotice,
+      recoveryNotice || lockNotice,
+      guard,
     );
     return;
   }
+  refreshSlots = () => {
+    if (!['store', 'loadbook', 'overwrite', 'resume'].includes(screen)) return;
+    screen = ['store', 'overwrite'].includes(screen) ? 'store' : 'loadbook';
+    render();
+    const note = document.createElement('p');
+    note.setAttribute('role', 'status');
+    note.textContent = Bookmarks.updateNotice;
+    panel.prepend(note);
+  };
   document.title = '老对手的邀约 · 港湾牌厅';
-  function transact(reason, fn) {
-    let begun = false;
+  function transact(reason, fn, switching = false) {
+    const before = JSON.stringify(s);
+    let saving = true;
     try {
-      Save.begin(localStorage, key, s, reason);
-      begun = true;
-    } catch {
-      unavailable = true;
-    }
-    const result = fn();
-    Wallet.sync(s, reason);
-    if (begun) {
-      try {
-        Save.commit(localStorage, key, s, reason);
-      } catch {
-        unavailable = true;
+      if (!unavailable) Save.begin(localStorage, key, s, reason, switching);
+      else if (switching) throw new Error('无法备份');
+      saving = false;
+      const result = fn();
+      Wallet.sync(s, reason);
+      saving = true;
+      if (!unavailable) Save.commit(localStorage, key, s, reason);
+      return result;
+    } catch (error) {
+      s = JSON.parse(before);
+      if (!unavailable) {
+        try {
+          Save.abort(localStorage, key);
+        } catch {
+          /* 保留未完成标记，下次加载再恢复。 */
+        }
       }
+      if (!saving) throw error;
+      throw Object.assign(error, { saveFailed: true });
     }
-    return result;
+  }
+  function swap(target) {
+    if (!target) throw Object.assign(new Error('无法读取'), { saveFailed: true });
+    const next = Realms.normalize(Save.migrate(target, Game.init));
+    transact(
+      '换档',
+      () => {
+        s = next;
+      },
+      true,
+    );
   }
   const shapes = {
     brand:
@@ -289,11 +423,13 @@
     const v = Cards.view(m.hand),
       done = v.done,
       last = m.results.length === m.count;
-    const r = done ? m.lastReceipt || Game.settlementBreakdown(m, m.hand, v) : null;
+    const r = done ? Game.settlementBreakdown(m, m.hand, v) : null;
     const settlement =
-      r && m.paid
-        ? `<div class="settlement ${r.outcome}"><span>本手投入 <b>${r.invested}</b></span><span>返还/派奖 <b>${r.returned}</b></span>${r.refund ? `<span>未跟注退款 <b>${r.refund}</b></span>` : ''}<span>实际净变化 <b>${sign(r.net)}</b></span></div>`
-        : '';
+      r && m.paid && game === 'tx'
+        ? `<div class="settlement ${r.outcome}">${Reading.txReceipt(r, sign)}</div>`
+        : r && m.paid
+          ? `<div class="settlement ${r.outcome}"><span>本手投入 <b>${r.invested}</b></span><span>返还/派奖 <b>${r.returned}</b></span><span>实际净变化 <b>${sign(r.net)}</b></span></div>`
+          : '';
     return `<section class="play"><div class="parlor" aria-hidden="true"></div><div class="dealer">${portrait(m.npc, m.npcSeed)}</div>${surface()}
  <div class="matchInfo"><h2>${m.npc}<span> · </span><b>${Game.games[game]}</b></h2><small>${labels[m.kind]}\u3000${idx + 1} / ${m.count} 手<span>\u3000</span><b>${m.paid ? '上限 ' + (m.hand.cap || m.stake) + ' 枚' : '练习筹码'}</b></small></div><div class="extras">${btn('log', icon('journal') + '记录', 'bare')}${btn('rules', icon('help') + '规则', 'bare')}</div>
  <div class="felt ${game}">${zone(v.topLabel, v.top)}${v.board?.length ? zone(v.boardLabel, v.board, 'community') : ''}${zone(v.bottomLabel, v.bottom)}<div class="wager"><div>${m.paid ? m.hand.cap || m.stake : '白'}</div>${m.paid ? (game === 'tx' ? '投入上限' : '本手筹码') : '练习筹码'}</div></div>
@@ -434,12 +570,12 @@
     Prologue.start({
       portrait,
       card,
-      done() {
+      done: guard(() => {
         transact('prologue', () => {
           s.prologuePending = false;
         });
         render();
-      },
+      }),
     });
   }
   function render(keep = false) {
@@ -498,7 +634,8 @@
         dismiss();
     }
   });
-  document.addEventListener('click', (e) => {
+  document.addEventListener('click', guard(handleClick));
+  function handleClick(e) {
     const b = e.target.closest('button');
     if (!b || b.disabled || !b.isConnected) return;
     const d = b.dataset;
@@ -556,29 +693,25 @@
           break;
         case 'write':
           bookmark = v;
-          if (Bookmarks.read(v)) {
+          if (Bookmarks.expected(v) !== null) {
             screen = 'overwrite';
             break;
           }
-          msg = Bookmarks.write(v, s) ? '已存入书签 0' + v : '保存失败，请检查存储空间。';
+          msg = Bookmarks.write(v, s, null) ? '已存入书签 0' + v : '保存失败，请检查存储空间。';
           break;
         case 'save-slot':
-          msg = Bookmarks.write(bookmark, s)
+          msg = Bookmarks.write(bookmark, s, Bookmarks.expected(bookmark))
             ? '已覆盖书签 0' + bookmark
             : '保存失败，请检查存储空间。';
           screen = 'store';
           break;
         case 'load':
+          Bookmarks.expected(v);
           bookmark = v;
           screen = 'resume';
           break;
         case 'read-slot': {
-          const slot = Bookmarks.read(bookmark);
-          if (!slot || !Bookmarks.write('previous', s))
-            return notify('未能读取或备份，当前进度不变。');
-          transact('load-bookmark', () => {
-            s = Save.migrate(slot.state, Game.init);
-          });
+          swap(Bookmarks.decode(Bookmarks.expected(bookmark))?.state);
           if (s.realm) return location.reload();
           seatedCast = newSeatedCast(false);
           screen = '';
@@ -638,20 +771,9 @@
           screen = '';
           break;
         case 'erase':
-          if (!Bookmarks.write('previous', s))
-            return notify('无法备份当前进度，请检查浏览器存储设置。');
-          if (!classic) {
-            transact('天堂赌场 · 新游戏', () => {
-              s = Realms.init();
-            });
-            return location.reload();
-          }
-          transact('reset', () => {
-            s = Game.init();
-            Wallet.ensure(s);
-            s.prologuePending = true;
-            seatedCast = newSeatedCast(true);
-          });
+          swap(create());
+          if (!classic) return location.reload();
+          seatedCast = newSeatedCast(true);
           replayIntro = true;
           screen = '';
           page = 0;
@@ -715,18 +837,13 @@
       Passage.cross(fromHall, s.hall);
     if (replayIntro) intro();
     if (msg) notify(msg);
-  });
+  }
   narrow.addEventListener('change', () => {
     page = 0;
     if (!s.match && !s.prologuePending && screen !== 'talk') render(true);
   });
   render();
-  if (fresh) {
-    transact('arrival', () => {
-      s.prologuePending = true;
-    });
-    intro();
-  }
-  if (recoveryNotice) notify('上次操作未完整保存，已恢复到最近稳定检查点。');
+  if (fresh) intro();
+  if (recoveryNotice || lockNotice) notify(recoveryNotice || lockNotice);
   else if (unavailable) notify('浏览器未允许本地保存。');
-})();
+});

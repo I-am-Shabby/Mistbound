@@ -429,18 +429,32 @@
         net: v.delta,
         outcome: v.delta > 0 ? 'win' : v.delta < 0 ? 'loss' : 'tie',
       };
-    const invested = h.game === 'tx' ? Math.max(0, h.mine || 0) : h.stake || m.stake || 0;
-    const refundLine = [...(h.log || [])].reverse().find((x) => /退还你未被跟上的/.test(x)) || '';
-    const refund = +(refundLine.match(/退还你未被跟上的\s*(\d+)\s*枚/) || [])[1] || 0;
-    const returned = Math.max(0, invested + v.delta);
+    const tx = h.game === 'tx';
+    // 旧版弃牌后只保存了匹配额，退款和实扣只能从当时的公开记录还原。
+    const refund = tx && !h.showdown ? (h.txRefund ?? legacyRefund(h.log)) : 0;
+    const penalty = tx ? (h.txPenalty ?? legacyPenalty(h.result)) : 0;
+    const matched = tx ? h.mine : h.stake || m.stake || 0;
+    const invested = matched + refund;
+    const adjustment = tx ? (h.txAdjustment ?? 0) : 0;
+    const potReturn = Math.max(0, matched + v.delta + penalty - adjustment);
+    const returned = potReturn + refund + adjustment;
     return {
       paid: true,
+      ...(tx && { potReturn, penalty }),
+      ...(adjustment && { adjustment }),
       invested,
       refund,
       returned,
       net: v.delta,
       outcome: v.delta > 0 ? 'win' : v.delta < 0 ? 'loss' : 'tie',
     };
+  }
+  function legacyRefund(log) {
+    const line = log?.find((x) => /^退还你未被跟上的/.test(x));
+    return Number(line?.match(/^退还你未被跟上的\s*(\d+)\s*枚。?$/)?.[1] || 0);
+  }
+  function legacyPenalty(result) {
+    return Number(result?.match(/，暗招实扣 (\d+) 枚/)?.[1] || 0);
   }
   function receipt(game, v) {
     return game === 'tx' ? v.result + ' · ' + v.bottomLabel + '，' + v.topLabel : v.result;

@@ -1,4 +1,5 @@
 'use strict';
+const waitSave = require('./wait-save.cjs');
 const { chromium } = require('playwright'),
   { pathToFileURL } = require('node:url'),
   path = require('node:path'),
@@ -17,6 +18,7 @@ const { chromium } = require('playwright'),
     await page.goto(
       pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href + '?classic=1',
     );
+    await waitSave(page);
     const snap = (name) =>
       page.screenshot({ path: path.join(__dirname, 'shots', name + '.png'), fullPage: true });
     const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('invitation.pve.1')));
@@ -48,6 +50,7 @@ const { chromium } = require('playwright'),
     }
     async function click(name, control = act(name)) {
       await control.click();
+      await waitSave(page);
       if (name === 'say:ticket.go') received = true;
       return checkScene();
     }
@@ -86,6 +89,7 @@ const { chromium } = require('playwright'),
       assert.equal(s.match.kind, kind);
       if (kind === 'first') {
         await page.reload();
+        await waitSave(page);
         assert.deepEqual((await checkScene()).match, s.match, '读档不换牌');
       }
       for (let step = 0; s.match; step++) {

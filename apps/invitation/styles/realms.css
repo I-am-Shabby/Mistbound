@@ -962,3 +962,65 @@
     --y: 34%;
   }
 }
+.r-evidence {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-block: 12px;
+  color: #ffdc98;
+}
+.r-trace {
+  padding: 6px 12px;
+  line-height: 1.6;
+  font-family: var(--serif);
+  color: #ffe0a4;
+  background: linear-gradient(90deg, transparent, #84542255, transparent);
+}
+.lesson-lines {
+  display: grid;
+  gap: 10px;
+}
+.lesson-lines button {
+  text-align: left;
+  white-space: normal;
+  line-height: 1.6;
+  padding: 12px 16px;
+}
+.lesson-lines button:last-child {
+  justify-self: end;
+}
+.lesson-mine {
+  text-align: right;
+  color: #f8cd8c;
+  font-family: var(--serif);
+}
+.lesson-roll {
+  border-block: 1px solid #e8c89840;
+  text-align: center;
+  background: radial-gradient(ellipse at center, #b67e3026, transparent);
+  padding: 18px 10px;
+}
+.lesson-voice {
+  animation: r-rise 0.35s ease-out;
+}
+.lesson-voice p {
+  flex: 1;
+  min-width: 0;
+}
+.lesson-voice .r-face {
+  flex-shrink: 0;
+}
+.r-pages button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.r-pages > button + button {
+  margin: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-voice {
+    animation: none;
+  }
+}

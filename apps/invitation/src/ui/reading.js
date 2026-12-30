@@ -59,10 +59,30 @@
       ? '要是停在上一张，我会更满意吗？'
       : '要是再坐回去，看到那张明牌，我还会在这里停吗？';
   }
+  function txReceipt(r, sign) {
+    const rows = [
+      ['累计投入', r.invested],
+      ['未跟注退款', r.refund],
+      ['匹配底池返还', r.potReturn],
+      ['实际发回', r.returned],
+    ];
+    if (r.adjustment) rows.splice(3, 0, ['千术与契约', sign(r.adjustment)]);
+    if (r.penalty) rows.push(['暗招实扣', r.penalty]);
+    rows.push(['净收益', sign(r.net)]);
+    return rows.map(([label, n]) => `<span>${label}&nbsp;<b>${safe(n)}</b></span>`).join('　');
+  }
   function recap(h, { card, portrait, btn, sign }) {
     if (!h) return '<p>还没记下这一手。</p>';
-    const q = h.snapshot,
-      r = h.receipt;
+    const q = h.snapshot;
+    let r = h.receipt;
+    // 港湾旧手记没有完整手牌，旧账单的 invested 正是匹配额。
+    if (h.game === 'tx' && r?.paid && r.potReturn === undefined)
+      r = w.Game.settlementBreakdown(r, { ...h, mine: r.invested, txRefund: r.refund }, h);
+    const bill = !r?.paid
+      ? ''
+      : h.game === 'tx'
+        ? `<p>${txReceipt(r, sign)}</p>`
+        : `<p>投入 ${r.invested}\u3000发回 ${r.returned}（含退款 ${r.refund}）\u3000净变动 ${sign(r.net)}</p>`;
     const rows = q
       ? ['top', 'board', 'bottom']
           .map((k) =>
@@ -72,7 +92,7 @@
           )
           .join('')
       : '';
-    return `<div class="memory">${portrait(h.npc, h.npcSeed)}<div><small>第 ${h.day} 天\u3000/\u3000${h.hall}\u3000·\u3000${games[h.game]}</small><h3>${h.npc}</h3><p>${safe(h.result)}\u3000${h.paid ? sign(h.delta) + ' 枚' : '练习'}</p></div></div><div class="spread">${rows}</div><blockquote class="thought">${thought(h)}</blockquote>${r?.paid ? `<p>投入 ${r.invested}\u3000发回 ${r.returned}（含退款 ${r.refund}）\u3000净变动 ${sign(r.net)}</p>` : ''}<details class="steps"><summary>按顺序回看桌上的动作</summary>${trace(h.log)}</details>${btn('back-note', '合上这一页', 'wide')}`;
+    return `<div class="memory">${portrait(h.npc, h.npcSeed)}<div><small>第 ${h.day} 天\u3000/\u3000${h.hall}\u3000·\u3000${games[h.game]}</small><h3>${h.npc}</h3><p>${safe(h.result)}\u3000${h.paid ? sign(h.delta) + ' 枚' : '练习'}</p></div></div><div class="spread">${rows}</div><blockquote class="thought">${thought(h)}</blockquote>${bill}<details class="steps"><summary>按顺序回看桌上的动作</summary>${trace(h.log)}</details>${btn('back-note', '合上这一页', 'wide')}`;
   }
   function journal(s, index, { portrait, sign, btn }) {
     const h = s.history[index];
@@ -161,5 +181,5 @@
         : 0,
     );
   }
-  w.Reading = { journal, rules, trace, recap, mount };
+  w.Reading = { journal, rules, trace, recap, mount, txReceipt };
 })(window);

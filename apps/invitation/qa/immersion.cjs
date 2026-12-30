@@ -1,3 +1,4 @@
+const waitSave = require('./wait-save.cjs');
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
@@ -11,7 +12,10 @@ const assert = require('node:assert/strict');
     err.push(e);
   });
   p.setDefaultTimeout(10000);
-  const act = (id) => p.locator(`[data-act="${id}"]`).first().click();
+  const act = async (id) => {
+    await p.locator(`[data-act="${id}"]`).first().click();
+    await waitSave(p);
+  };
   const snap = (name) => p.screenshot({ path: path.resolve(__dirname, `shots/new-${name}.png`) });
   const state = () => p.evaluate(() => JSON.parse(localStorage.getItem('invitation.pve.1')));
   const noPreview = async () => {
@@ -23,6 +27,7 @@ const assert = require('node:assert/strict');
       pathToFileURL(path.resolve(__dirname, process.argv[2] || '../dist/index.html')).href +
         '?classic=1',
     );
+    await waitSave(p);
     await snap('teach');
     await act('prologue-hit');
     await act('prologue-stand');
@@ -30,6 +35,7 @@ const assert = require('node:assert/strict');
     await noPreview();
     await snap('mobile');
     await p.reload();
+    await waitSave(p);
     assert.equal(await p.locator('[data-act=skip-tutorial]').count(), 0);
     for (const tab of ['jobs', 'shop', 'journal', 'bonds', 'menu']) {
       await act(tab);
@@ -64,8 +70,10 @@ const assert = require('node:assert/strict');
     await act('write:1');
     await snap('slots');
     await act('close');
-    for (let i = 0; !(await state()).match.settled && i < 12; i++)
+    for (let i = 0; !(await state()).match.settled && i < 12; i++) {
       await p.locator('.actions button').first().click();
+      await waitSave(p);
+    }
     await snap('result');
     await act('recap:0');
     await snap('recap');
@@ -97,6 +105,7 @@ const assert = require('node:assert/strict');
     await act('load:1');
     await act('read-slot');
     await p.reload();
+    await waitSave(p);
     const resumed = await state();
     assert.deepEqual(resumed.match, saved.match);
     assert.equal(resumed.chips, saved.chips);

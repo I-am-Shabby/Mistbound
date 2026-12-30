@@ -1,3 +1,4 @@
+const waitSave = require('./wait-save.cjs');
 const { chromium } = require('playwright'),
   { pathToFileURL } = require('node:url'),
   path = require('node:path');
@@ -12,6 +13,7 @@ const { chromium } = require('playwright'),
     await page.goto(
       pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href + '?classic=1',
     );
+    await waitSave(page);
     if (await page.locator('[data-act="skip-tutorial"]').count())
       await page.locator('[data-act="skip-tutorial"]').click();
     page.setDefaultTimeout(10000);
@@ -19,7 +21,10 @@ const { chromium } = require('playwright'),
       await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())));
       await page.screenshot({ path: path.join(__dirname, 'shots', name + '.png'), fullPage: true });
     };
-    const click = async (name) => page.locator(`[data-act="${name}"]`).first().click();
+    const click = async (name) => {
+      await page.locator(`[data-act="${name}"]`).first().click();
+      await waitSave(page);
+    };
     const state = () => page.evaluate(() => JSON.parse(localStorage.getItem('invitation.pve.1')));
     await snap('lobby');
     await click('seat:0');
@@ -27,6 +32,7 @@ const { chromium } = require('playwright'),
     await click('start');
     await snap('hand');
     await page.reload();
+    await waitSave(page);
     if (await page.locator('[data-act="skip-tutorial"]').count())
       await page.locator('[data-act="skip-tutorial"]').click();
     await snap('refresh');
@@ -34,6 +40,7 @@ const { chromium } = require('playwright'),
       let n = 0;
       while (!(await state()).match.settled && n++ < 30) {
         await page.locator('.actions button').first().click();
+        await waitSave(page);
       }
       await click('advance');
     }

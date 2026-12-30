@@ -1,3 +1,4 @@
+const waitSave = require('./wait-save.cjs');
 const { chromium } = require('playwright'),
   path = require('node:path'),
   { pathToFileURL } = require('node:url'),
@@ -21,6 +22,7 @@ const { chromium } = require('playwright'),
       });
       await p.addInitScript(() => localStorage.setItem('invitation.seated-art.1', '15'));
       await p.goto(pathToFileURL(path.resolve(__dirname, f)).href + '?classic=1');
+      await waitSave(p);
       if (await p.locator('[data-act="skip-tutorial"]').count())
         await p.locator('[data-act="skip-tutorial"]').click();
       const snap = async (n) => {
@@ -39,6 +41,7 @@ const { chromium } = require('playwright'),
         localStorage.setItem('invitation.pve.1', JSON.stringify(s));
       });
       await p.reload();
+      await waitSave(p);
       if (await p.locator('[data-act="skip-tutorial"]').count())
         await p.locator('[data-act="skip-tutorial"]').click();
       await click('bonds');
@@ -56,13 +59,15 @@ const { chromium } = require('playwright'),
       await snap('play');
       assert.equal(await url('.dealer img'), a);
       await p.reload();
+      await waitSave(p);
       if (await p.locator('[data-act="skip-tutorial"]').count())
         await p.locator('[data-act="skip-tutorial"]').click();
       assert.equal(await url('.dealer img'), a);
       await p.setViewportSize({ width: 390, height: 844 });
       await snap('mobile-hand');
-      await p.evaluate(() => localStorage.removeItem('invitation.pve.1'));
+      await p.evaluate(() => window.Save.clear(localStorage));
       await p.reload();
+      await waitSave(p);
       if (await p.locator('[data-act="skip-tutorial"]').count())
         await p.locator('[data-act="skip-tutorial"]').click();
       await snap('mobile');
@@ -77,6 +82,7 @@ const { chromium } = require('playwright'),
         localStorage.setItem('invitation.pve.1', JSON.stringify(s));
       });
       await p.reload();
+      await waitSave(p);
       if (await p.locator('[data-act="skip-tutorial"]').count())
         await p.locator('[data-act="skip-tutorial"]').click();
       await snap('sky');
